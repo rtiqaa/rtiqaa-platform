@@ -1,0 +1,923 @@
+{
+  "baseline": "design-1.0.0",
+  "sourceBase": "5a4cb6b37f96762d8f68b90519669c41cc3ed511",
+  "requirements": [
+    {
+      "id": "V01",
+      "title": "الحساب ومساحات العمل",
+      "design": "01-identity-security.md",
+      "entities": [
+        "Account",
+        "Membership",
+        "LearningContext"
+      ],
+      "operations": [
+        "getMyAccount",
+        "updateMyAccount",
+        "listWorkspaces",
+        "listLearningContexts"
+      ],
+      "screens": [
+        "S01",
+        "S02"
+      ],
+      "acceptance": [
+        "SEC01",
+        "SEC02",
+        "SEC03",
+        "SEC05",
+        "SG05",
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX04",
+        "UX05",
+        "XD02",
+        "XD04"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V02",
+      "title": "المؤسسات والعضويات",
+      "design": "01-identity-security.md",
+      "entities": [
+        "Organization",
+        "OrganizationUnit",
+        "Membership",
+        "PermissionGrant",
+        "ServicePrincipal",
+        "PolicyVersion"
+      ],
+      "operations": [
+        "createOrganization",
+        "inviteMember",
+        "revokeMember",
+        "createPolicyDraft",
+        "publishPolicyVersion",
+        "grantPermission",
+        "revokePermission"
+      ],
+      "screens": [
+        "S02",
+        "S06",
+        "S07"
+      ],
+      "acceptance": [
+        "RU01",
+        "RU02",
+        "RU03",
+        "RU04",
+        "SEC02",
+        "SEC03",
+        "SEC04",
+        "SEC05",
+        "SEC06",
+        "XD02"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V03",
+      "title": "النظام المدرسي",
+      "design": "02-institution-academics.md",
+      "entities": [
+        "StudentRecord",
+        "Enrollment",
+        "Offering",
+        "AttendanceSession",
+        "GradeEntry"
+      ],
+      "operations": [
+        "createStudentRecord",
+        "transferEnrollment",
+        "assignTeacher",
+        "createSchedule",
+        "createAcademicPeriod",
+        "createOffering",
+        "createAttendanceSession",
+        "saveAttendanceRecord",
+        "completeAttendanceSession",
+        "createInitialEnrollment",
+        "acceptStudentAccountLink",
+        "createStudentLinkGrant",
+        "getOffering"
+      ],
+      "screens": [
+        "S08",
+        "S09",
+        "S10",
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "acceptance": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC06",
+        "AC08",
+        "AS05",
+        "AS06",
+        "AS07",
+        "AS08",
+        "SEC02",
+        "SEC05",
+        "UX01",
+        "XD01",
+        "XD06"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V04",
+      "title": "الجامعات والكليات",
+      "design": "02-institution-academics.md",
+      "entities": [
+        "ProgramVersion",
+        "CatalogueCourse",
+        "UniversityRegistration",
+        "Transcript"
+      ],
+      "operations": [
+        "publishProgramVersion",
+        "registerUniversityOffering",
+        "getTranscript",
+        "createProgramDraft",
+        "createCatalogueCourse",
+        "dropUniversityRegistration",
+        "checkGraduation"
+      ],
+      "screens": [
+        "S18",
+        "S19",
+        "S20"
+      ],
+      "acceptance": [
+        "AC03",
+        "AC04",
+        "AC05",
+        "RU02",
+        "SEC02"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V05",
+      "title": "التدريب والمهارات",
+      "design": "02-institution-academics.md",
+      "entities": [
+        "TrainingCohort",
+        "SkillEvidence"
+      ],
+      "operations": [
+        "createTrainingCohort",
+        "recordSkillEvidence"
+      ],
+      "screens": [
+        "S05",
+        "S11"
+      ],
+      "acceptance": [
+        "AC04",
+        "LE06",
+        "SEC02"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V06",
+      "title": "مناهج الدول",
+      "design": "03-content-learning.md",
+      "entities": [
+        "CurriculumVersion",
+        "LearningOutcome",
+        "ContentOutcomeMapping"
+      ],
+      "operations": [
+        "createCurriculumVersion",
+        "mapContentOutcome",
+        "listCurriculumVersions",
+        "createLearningOutcome",
+        "publishCurriculumVersion"
+      ],
+      "screens": [
+        "S22"
+      ],
+      "acceptance": [
+        "LE02",
+        "LE05",
+        "RU01",
+        "RU02",
+        "RU04",
+        "SEC02"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V07",
+      "title": "المحتوى وحقوقه",
+      "design": "03-content-learning.md",
+      "entities": [
+        "ContentItem",
+        "ContentVersion",
+        "ContentRights",
+        "Asset"
+      ],
+      "operations": [
+        "createContentDraft",
+        "publishContentVersion",
+        "retireContentVersion",
+        "createContentVersion",
+        "createAssetUpload",
+        "finalizeAssetUpload",
+        "requestAssetAccess",
+        "getContentVersion"
+      ],
+      "screens": [
+        "S04",
+        "S21"
+      ],
+      "acceptance": [
+        "AS08",
+        "LE01",
+        "LE02",
+        "LE05",
+        "SEC02"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V08",
+      "title": "التعلم الشخصي",
+      "design": "03-content-learning.md",
+      "entities": [
+        "PersonalEnrollment",
+        "ProgressEvent",
+        "LearningProgress",
+        "LearningPathVersion"
+      ],
+      "operations": [
+        "listLearningCatalog",
+        "enrollPersonally",
+        "recordProgress",
+        "getLearningProgress",
+        "createLearningPath",
+        "restartPersonalEnrollment"
+      ],
+      "screens": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "acceptance": [
+        "LE01",
+        "LE02",
+        "LE03",
+        "LE04",
+        "LE06",
+        "LE07",
+        "LE08",
+        "RU04",
+        "SEC01",
+        "UX03",
+        "XD05"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V09",
+      "title": "التدريس والواجبات",
+      "design": "04-assessment-gradebook.md",
+      "entities": [
+        "Assignment",
+        "SubmissionRevision",
+        "TeachingAssignment"
+      ],
+      "operations": [
+        "createAssignment",
+        "submitAssignment",
+        "gradeAssignmentSubmission"
+      ],
+      "screens": [
+        "S11",
+        "S12"
+      ],
+      "acceptance": [
+        "AC01",
+        "AS06",
+        "AS08",
+        "SEC02",
+        "XD01"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V10",
+      "title": "التقييم والدرجات",
+      "design": "04-assessment-gradebook.md",
+      "entities": [
+        "AssessmentRevision",
+        "QuestionVersion",
+        "Attempt",
+        "AssessmentResult",
+        "GradeEntry"
+      ],
+      "operations": [
+        "publishAssessment",
+        "startAttempt",
+        "saveAttemptAnswers",
+        "submitAttempt",
+        "publishGrade",
+        "correctGrade",
+        "getAttempt",
+        "reviewAttempt",
+        "createAssessmentDraft",
+        "createQuestionDraft",
+        "recordManualAssessmentResult",
+        "createGradeDraft",
+        "setQuestionScoringKey",
+        "getQuestionScoringKey"
+      ],
+      "screens": [
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "acceptance": [
+        "AC01",
+        "AS01",
+        "AS02",
+        "AS03",
+        "AS04",
+        "AS05",
+        "AS06",
+        "AS07",
+        "AS08",
+        "SEC02",
+        "XD01",
+        "XD06"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V11",
+      "title": "الذكاء الاصطناعي",
+      "design": "05-ai.md",
+      "entities": [
+        "AIConversation",
+        "AIExecution"
+      ],
+      "operations": [
+        "startAIExecution",
+        "getAIExecution"
+      ],
+      "screens": [
+        "S23"
+      ],
+      "acceptance": [
+        "AI01",
+        "AI02",
+        "AI03",
+        "AI04",
+        "AI05",
+        "AI06",
+        "XD04"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V12",
+      "title": "الشهادات",
+      "design": "03-content-learning.md",
+      "entities": [
+        "Credential",
+        "CredentialTemplateVersion"
+      ],
+      "operations": [
+        "issueCredential",
+        "verifyCredential",
+        "revokeCredential",
+        "getCredential"
+      ],
+      "screens": [
+        "S24"
+      ],
+      "acceptance": [
+        "AC01",
+        "LE06",
+        "LE07",
+        "RU04",
+        "SEC07",
+        "XD01",
+        "XD05"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V13",
+      "title": "المجتمع والتفاعل",
+      "design": "06-community-competitions.md",
+      "entities": [
+        "PublicProfile",
+        "CommunityPost",
+        "CommunityComment",
+        "SocialRelation",
+        "ModerationCase"
+      ],
+      "operations": [
+        "publishCommunityPost",
+        "setSocialRelation",
+        "reportCommunityTarget",
+        "moderateCase",
+        "appealModeration",
+        "getCommunityFeed",
+        "updatePublicProfile",
+        "commentOnPost",
+        "getCommunityPost",
+        "listCommunityComments"
+      ],
+      "screens": [
+        "S25",
+        "S32"
+      ],
+      "acceptance": [
+        "SEC07",
+        "SG01",
+        "SG02",
+        "SG03",
+        "UX05"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V14",
+      "title": "الألعاب التعليمية",
+      "design": "06-community-competitions.md",
+      "entities": [
+        "GameDefinitionVersion",
+        "GameSession"
+      ],
+      "operations": [
+        "startGameSession",
+        "finishGameSession",
+        "createGameDefinition"
+      ],
+      "screens": [
+        "S26"
+      ],
+      "acceptance": [
+        "RU01",
+        "SG04",
+        "SG05",
+        "SG06",
+        "SG07"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V15",
+      "title": "المسابقات والتحديات",
+      "design": "06-community-competitions.md",
+      "entities": [
+        "Competition",
+        "CompetitionRegistration",
+        "RankingSnapshot"
+      ],
+      "operations": [
+        "registerCompetition",
+        "finalizeCompetition",
+        "createCompetition",
+        "openCompetitionRegistration",
+        "startCompetition",
+        "disputeCompetition"
+      ],
+      "screens": [
+        "S27"
+      ],
+      "acceptance": [
+        "FI04",
+        "RU03",
+        "SEC07",
+        "SG05",
+        "SG06",
+        "XD03",
+        "XD07"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V16",
+      "title": "النقاط والمكافآت",
+      "design": "06-community-competitions.md",
+      "entities": [
+        "RewardEvent"
+      ],
+      "operations": [
+        "recordXPReward",
+        "listMyRewards"
+      ],
+      "screens": [
+        "S28"
+      ],
+      "acceptance": [
+        "SEC01",
+        "SG04",
+        "SG07"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V17",
+      "title": "الجوائز والدخل",
+      "design": "07-commerce-rewards.md",
+      "entities": [
+        "PrizeBudget",
+        "PrizeAward",
+        "Payout",
+        "CreatorStatement",
+        "FinancialObligation",
+        "FundingReservation"
+      ],
+      "operations": [
+        "fundPrizeBudget",
+        "approvePrizeAward",
+        "requestPrizePayout",
+        "computePrizeAwards",
+        "getPayoutStatus",
+        "finalizeCreatorStatement",
+        "requestObligationPayout"
+      ],
+      "screens": [
+        "S28",
+        "S29"
+      ],
+      "acceptance": [
+        "FI01",
+        "FI02",
+        "FI03",
+        "FI04",
+        "FI05",
+        "FI06",
+        "FI07",
+        "XD03",
+        "XD07"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V18",
+      "title": "الأسرة والعمر",
+      "design": "01-identity-security.md",
+      "entities": [
+        "PolicyProfile",
+        "Consent",
+        "GuardianLink"
+      ],
+      "operations": [
+        "grantConsent",
+        "revokeConsent",
+        "linkGuardian",
+        "revokeGuardianLink"
+      ],
+      "screens": [
+        "S01",
+        "S17"
+      ],
+      "acceptance": [
+        "AS07",
+        "SEC03",
+        "SEC07",
+        "SG03"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V19",
+      "title": "مسارات تمكين التعلم",
+      "design": "03-content-learning.md",
+      "entities": [
+        "LearningGoal",
+        "LearningPathVersion",
+        "SkillEvidence"
+      ],
+      "operations": [
+        "createLearningGoal"
+      ],
+      "screens": [
+        "S03",
+        "S05"
+      ],
+      "acceptance": [
+        "LE06",
+        "UX01"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V20",
+      "title": "البحث والتوصيات",
+      "design": "03-content-learning.md",
+      "entities": [
+        "ContentVersion",
+        "LearningGoal"
+      ],
+      "operations": [
+        "searchContent",
+        "requestRecommendations"
+      ],
+      "screens": [
+        "S03",
+        "S22",
+        "S25"
+      ],
+      "acceptance": [
+        "AI05",
+        "LE05",
+        "LE08",
+        "SG01"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V21",
+      "title": "الخدمات المؤسسية الموسعة",
+      "design": "02-institution-academics.md",
+      "entities": [
+        "StaffLeave",
+        "LibraryLoan",
+        "TransportTrip",
+        "ResourceBooking",
+        "StudentCharge"
+      ],
+      "operations": [
+        "requestLeave",
+        "checkoutLibraryCopy",
+        "createTransportTrip",
+        "reserveResource",
+        "createStudentCharge",
+        "approveStaffLeave",
+        "returnLibraryCopy"
+      ],
+      "screens": [
+        "S30",
+        "S31"
+      ],
+      "acceptance": [
+        "AC06",
+        "AC07",
+        "FI02",
+        "FI06",
+        "SEC02",
+        "SEC06"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V22",
+      "title": "التحليلات",
+      "design": "02-institution-academics.md",
+      "entities": [
+        "AnalyticsExport"
+      ],
+      "operations": [
+        "requestAnalyticsExport",
+        "getExportStatus"
+      ],
+      "screens": [
+        "S33"
+      ],
+      "acceptance": [
+        "AC08",
+        "OP02",
+        "OP03",
+        "OP04"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V23",
+      "title": "التكامل والاستيراد والتصدير",
+      "design": "11-operations-quality.md",
+      "entities": [
+        "IntegrationJob"
+      ],
+      "operations": [
+        "createIntegrationJob",
+        "confirmIntegrationJob"
+      ],
+      "screens": [
+        "S07",
+        "S33"
+      ],
+      "acceptance": [
+        "OP02",
+        "OP04",
+        "SEC02"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V24",
+      "title": "التشغيل والتجارة والدعم",
+      "design": "11-operations-quality.md",
+      "entities": [
+        "Subscription",
+        "PaymentIntent",
+        "JournalTransaction",
+        "SupportCase",
+        "Notification",
+        "OutboxEvent"
+      ],
+      "operations": [
+        "createSubscription",
+        "createPaymentIntent",
+        "receivePaymentEvent",
+        "postJournal",
+        "createSupportCase",
+        "getNotifications",
+        "allocatePayment",
+        "cancelSubscription",
+        "getSupportCase",
+        "markNotificationRead",
+        "createSupportElevation"
+      ],
+      "screens": [
+        "S29",
+        "S30",
+        "S34",
+        "S35"
+      ],
+      "acceptance": [
+        "FI01",
+        "FI02",
+        "FI03",
+        "FI05",
+        "FI06",
+        "OP01",
+        "OP02",
+        "OP03",
+        "OP04",
+        "OP05",
+        "SEC03",
+        "SEC06",
+        "UX03",
+        "UX05",
+        "XD02",
+        "XD03"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    },
+    {
+      "id": "V25",
+      "title": "الوصول والاتصال وOffline",
+      "design": "03-content-learning.md",
+      "entities": [
+        "DownloadGrant",
+        "ProgressEvent"
+      ],
+      "operations": [
+        "createDownloadGrant",
+        "syncProgressEvent"
+      ],
+      "screens": [
+        "S04",
+        "S36"
+      ],
+      "acceptance": [
+        "LE03",
+        "LE05",
+        "LE08",
+        "OP04",
+        "UX01",
+        "UX02"
+      ],
+      "status": "DESIGNED_FOR_REVIEW_NOT_IMPLEMENTED",
+      "implementationMapping": "12-migration-delivery.md",
+      "verification": "Acceptance IDs are design cases, not claims of existing test files or passes.",
+      "supportingDesigns": [
+        "14-cross-domain-lifecycles.md"
+      ]
+    }
+  ]
+}

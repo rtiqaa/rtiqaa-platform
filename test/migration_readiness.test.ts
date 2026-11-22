@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { test } from 'node:test';
+import { getMissingMigrations, REQUIRED_MIGRATIONS, REQUIRED_MIGRATION_VERSION } from '../src/db/migrationRequirements.ts';
+
+test('bundled required migrations match every source SQL migration', () => {
+ const source = readdirSync('src/db/migrations').filter(file => file.endsWith('.sql')).sort().map(file => file.slice(0, -4));
+ assert.deepEqual([...REQUIRED_MIGRATIONS], source);
+ assert.equal(REQUIRED_MIGRATION_VERSION, source.at(-1));
+});
+
+test('empty and historical-only histories leave release requirements missing', () => {
+ assert.deepEqual(getMissingMigrations([]), [...REQUIRED_MIGRATIONS]);
+ assert.deepEqual(getMissingMigrations(['001_initial_schema']), REQUIRED_MIGRATIONS.slice(1));
+});
+
+test('latest and unknown markers cannot cover historical holes', () => {
+ const history = REQUIRED_MIGRATIONS.filter(version => version !== '005_attendance_session_integrity');
+ assert.deepEqual(getMissingMigrations([...history, '999_future_fixture']), ['005_attendance_session_integrity']);
+ assert.ok(getMissingMigrations([REQUIRED_MIGRATION_VERSION]).includes('001_initial_schema'));
+});
+
+test('full release history tolerates insertion order, duplicates and later markers', () => {
+ const history = [...REQUIRED_MIGRATIONS].reverse();
+ assert.deepEqual(getMissingMigrations([...history, ...history, '999_future_fixture']), []);
+ assert.equal(history[0], REQUIRED_MIGRATION_VERSION, 'input history is not mutated');
+});
+
+
+test('full R1 production inventory is source-parity checked and read-only', () => {
+  const sql = readFileSync('scripts/sql/r1-migration-inventory-read-only.sql', 'utf8');
+  const migrations = sql.split('WITH expected_migrations(version) AS (VALUES')[1]?.split(')\nSELECT e.version,')[0];
+  assert.ok(migrations, 'expected migrations section is present');
+  for (const version of REQUIRED_MIGRATIONS) {
+    assert.ok(migrations.includes(`('${version}')`), `missing inventory marker: ${version}`);
+  }
+  assert.match(sql, /BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;/);
+  assert.match(sql, /to_regclass\('public\._schema_migrations'\)/);
+  assert.match(sql, /app\.current_tenant_id/);
+  assert.match(sql, /question_bank_policy_contract/);
+  assert.match(sql, /ROLLBACK;\s*$/);
+  assert.doesNotMatch(sql, /^\s*(?:INSERT|UPDATE|DELETE|ALTER|CREATE|DROP|TRUNCATE|GRANT|REVOKE|COMMIT)\b/im);
+});
+
+test('PR183 activity-progress and main reading-progress migrations remain separate', () => {
+  const activitySql = readFileSync('src/db/migrations/012_personal_learning_progress.sql', 'utf8');
+  const readingSql = readFileSync('src/db/migrations/090_personal_learning_progress.sql', 'utf8');
+  const eventSql = readFileSync('src/db/migrations/091_personal_learning_events.sql', 'utf8');
+  assert.match(activitySql, /CREATE TABLE IF NOT EXISTS personal_learning_activity_progress\s*\(/i);
+  assert.match(activitySql, /CREATE TABLE IF NOT EXISTS personal_learning_attempts\s*\(/i);
+  assert.doesNotMatch(activitySql, /CREATE TABLE IF NOT EXISTS personal_learning_progress\s*\(/i);
+  assert.match(readingSql, /CREATE TABLE IF NOT EXISTS personal_learning_progress\s*\(/i);
+  assert.doesNotMatch(readingSql, /CREATE TABLE IF NOT EXISTS personal_learning_activity_progress\s*\(/i);
+  assert.match(eventSql, /CREATE TABLE IF NOT EXISTS personal_learning_events\s*\(/i);
+  assert.match(activitySql, /ALTER TABLE personal_learning_activity_progress FORCE ROW LEVEL SECURITY/i);
+  for (const migration of ['012_personal_learning_progress', '090_personal_learning_progress', '091_personal_learning_events']) {
+    assert.ok(REQUIRED_MIGRATIONS.includes(migration as (typeof REQUIRED_MIGRATIONS)[number]), migration);
+  }
+});

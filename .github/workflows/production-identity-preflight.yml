@@ -1,0 +1,76 @@
+name: Production identity preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  authorize-ref:
+    name: Authorize default-branch revision
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Require main branch dispatch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "Production preflight must be dispatched from the main branch."
+            exit 1
+          fi
+
+  production-preflight:
+    name: Read-only production preflight
+    needs: authorize-ref
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    concurrency:
+      group: production-database-operations
+      cancel-in-progress: false
+    steps:
+      - name: Checkout authorized revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify checked-out revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor c571f3206e152f1350abf8d30074e7e14e12ee63 HEAD
+          printf '%s\n' \
+            'f4961a2ee5ad14b38b0ab330bccd1e7d8479deba7cc648f2662fa1bb8bda5cec  package.json' \
+            '47b895af925dda8ce5b4507a65176abdaeb82a311755fd1e3618828b58680b40  package-lock.json' \
+            '39112b7bfa2fa464194b18fd154c951a77f9ea259b4ef0d85418d9d1f84e19a9  tsconfig.json' \
+            '272ccd1dd4597e68730046f2ed04667b8621bb7bd36a368ca9d878db06215de7  scripts/preflight-identity.ts' \
+            'd5dd3343cb5c89e52e00a2bc37be00d9fc8fc9a44ff6fe79d36e677fbb1bde28  src/db/identityPreflight.ts' \
+            | sha256sum --check --strict --status
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22.23.3'
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Run read-only identity preflight
+        shell: bash
+        env:
+          DIRECT_DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${DIRECT_DATABASE_URL:-}" ]]; then
+            echo "DIRECT_DATABASE_URL is not configured in the production Environment."
+            exit 1
+          fi
+          env -u NODE_OPTIONS -u RUN_MIGRATIONS -u DATABASE_URL PGSSLMODE=require \
+            node node_modules/tsx/dist/cli.mjs scripts/preflight-identity.ts

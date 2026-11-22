@@ -1,0 +1,1102 @@
+{
+  "base": "9b8637556f05ee8a4571b5060e6b0b3c234700c0",
+  "branches": [
+    {
+      "branch": "chore/codespaces-bootstrap",
+      "sha": "9599491ffd6b8359b1c37d2031b103da54b15e9b",
+      "pr": null,
+      "state": "extracted",
+      "ahead": 6,
+      "behind": 1,
+      "mergeBase": "8d64ad7ca91c932930534713562e01c70c2c4a8e",
+      "changedPaths": [
+        ".devcontainer/devcontainer.json",
+        "package.json",
+        "scripts/dev/check.mjs",
+        "scripts/dev/doctor.mjs",
+        "scripts/dev/setup.mjs",
+        "test/dev_tooling.test.ts"
+      ],
+      "reason": "Three-way integrated useful source changes and regression tests; see consolidation plan for adaptations.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "codex/ai-assistant-ui-phase1",
+      "sha": "e1b0ba6933d56baf49661ecfa81cfbac6072a524",
+      "pr": null,
+      "state": "extracted",
+      "ahead": 8,
+      "behind": 3,
+      "mergeBase": "342815e9692ad397c7ec541d9a0db5f34feeb9ad",
+      "changedPaths": [
+        "api/index.js",
+        "docs/ai-conversation-persistence.md",
+        "docs/ai-usage-membership-migration-006.md",
+        "docs/ai-usage-persistence.md",
+        "scripts/test-ai-assistant-browser.mjs",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/ai/aiService.ts",
+        "server/platform/ai/context/contextBuilder.ts",
+        "server/platform/ai/conversationPersistence.ts",
+        "server/platform/ai/usagePersistence.ts",
+        "server/platform/db.ts",
+        "server/platform/identity/postgresRepository.ts",
+        "server/platform/routes/aiRoutes.ts",
+        "src/db/migrations/006_ai_usage_membership_context.sql",
+        "src/db/schema.sql",
+        "src/platform/components/ai/AIChat.tsx",
+        "src/platform/components/ai/AIInput.tsx",
+        "src/platform/components/ai/AIMessage.tsx",
+        "src/platform/components/ai/useAIChat.ts",
+        "src/platform/pages/AIAssistantPage.tsx",
+        "test/ai_academic_context.test.ts",
+        "test/ai_academic_context_postgres.test.ts",
+        "test/ai_assistant_ui.test.ts",
+        "test/ai_conversation_api_postgres.test.ts",
+        "test/ai_conversation_persistence.test.ts",
+        "test/ai_conversation_persistence_postgres.test.ts",
+        "test/ai_engine.test.ts",
+        "test/ai_usage_membership_migration_postgres.test.ts",
+        "test/ai_usage_persistence.test.ts",
+        "test/ai_usage_persistence_postgres.test.ts",
+        "test/attendance_migration_postgres.test.ts",
+        "test/durable_identity.test.ts",
+        "test/membership_lifecycle.test.ts",
+        "test/universal_identity_memberships.test.ts"
+      ],
+      "reason": "Three-way integrated useful source changes and regression tests; see consolidation plan for adaptations.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "codex/fix-library-resource-tenant-boundary",
+      "sha": "704833c1c6d488b78bd1c18eeb95d354e07572bd",
+      "pr": 20,
+      "state": "already-merged",
+      "ahead": 10,
+      "behind": 50,
+      "mergeBase": "c468b6f004ed493fdb06c9811b0eeb7ac3d4f7f9",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/db.ts",
+        "server/platform/libraryResourceSecurity.ts",
+        "server/platform/routes/libraryRoutes.ts",
+        "test/library_resource_security.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #20; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "server/platform/libraryResourceSecurity.ts",
+        "test/library_resource_security.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "codex/improve-ai-assistant",
+      "sha": "894944d025a362070ff10e03e7850b673fa6c9cb",
+      "pr": 37,
+      "state": "superseded",
+      "ahead": 1,
+      "behind": 34,
+      "mergeBase": "24c693b8fe3c1928e33037e205b23f5daba896aa",
+      "changedPaths": [
+        "scripts/test-ai-assistant-browser.mjs",
+        "src/platform/components/ai/AIChat.tsx",
+        "src/platform/components/ai/AIInput.tsx",
+        "src/platform/components/ai/AIMessage.tsx",
+        "src/platform/components/ai/useAIChat.ts",
+        "src/platform/pages/AIAssistantPage.tsx",
+        "test/ai_assistant_ui.test.ts"
+      ],
+      "reason": "Superseded by codex/ai-assistant-ui-phase1. AIInput, AIMessage and assistant page are byte-identical between the source heads; newer chat hook, course context and tests are retained.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "codex/learner-first-entry",
+      "sha": "c997a5093056285f8894496e28779fec489d5628",
+      "pr": 26,
+      "state": "already-merged",
+      "ahead": 8,
+      "behind": 42,
+      "mergeBase": "f047729717f66273245da595050687cba6d3739f",
+      "changedPaths": [
+        "src/platform/AppPlatform.tsx",
+        "src/platform/pages/PersonalSpacePage.tsx"
+      ],
+      "reason": "Already delivered through merged PR #26; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "src/platform/AppPlatform.tsx",
+        "src/platform/pages/PersonalSpacePage.tsx"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "codex/lessons-content-stage",
+      "sha": "a53076f9da73dcdfd948b10dadd896e0ee397fc4",
+      "pr": 51,
+      "state": "already-merged",
+      "ahead": 4,
+      "behind": 6,
+      "mergeBase": "cd55ebec02ac06e9c3b43f49e657221c4f013d3d",
+      "changedPaths": [
+        "api/index.js",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/lessonPersistence.ts",
+        "server/platform/routes/courseRoutes.ts",
+        "server/platform/routes/lessonRoutes.ts",
+        "src/platform/pages/LessonsManagerPage.tsx",
+        "src/platform/services/api.ts",
+        "test/lesson_content_postgres.test.ts",
+        "test/lesson_content_workflow.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #51; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "server/platform/lessonPersistence.ts",
+        "server/platform/routes/courseRoutes.ts",
+        "server/platform/routes/lessonRoutes.ts",
+        "src/platform/pages/LessonsManagerPage.tsx",
+        "src/platform/services/api.ts",
+        "test/lesson_content_postgres.test.ts",
+        "test/lesson_content_workflow.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "codex/protect-graded-assessment-history",
+      "sha": "01949ad61a6362c39d900cd0fae7eed020fb5b8b",
+      "pr": 52,
+      "state": "already-merged",
+      "ahead": 1,
+      "behind": 5,
+      "mergeBase": "e3970cfdb62be011958613ebad6908a3c8b6c534",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/db.ts",
+        "server/platform/gradebookPersistence.ts",
+        "server/platform/routes/gradebookRoutes.ts",
+        "test/academic_persistence.test.ts",
+        "test/gradebook_integrity_postgres.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #52; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "test/academic_persistence.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "codex/scope-storage-file-permissions",
+      "sha": "ba6b5cea77513974c5da519a7a5091e627be28f6",
+      "pr": 21,
+      "state": "already-merged",
+      "ahead": 8,
+      "behind": 49,
+      "mergeBase": "614b27b37583aa4aef7983ffc39875f0946ef1e7",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/routes/storageRoutes.ts",
+        "test/storage_authorization.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #21; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "docs/ai-work-coordination-20261014",
+      "sha": "e3226006360fb2bd9ab6e7d958d8d8ef18bd7b5b",
+      "pr": 53,
+      "state": "extracted",
+      "ahead": 3,
+      "behind": 4,
+      "mergeBase": "6ae40874a29a38a1e37e46933b8b6a6e2cc46350",
+      "changedPaths": [
+        "AGENTS.md",
+        "docs/ACTIVE_WORK.md",
+        "docs/ENGINEERING_WORKFLOW.md"
+      ],
+      "reason": "Three-way integrated useful source changes and regression tests; see consolidation plan for adaptations.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "feature/academic-core-integrity",
+      "sha": "74715ff524f137175a6605b6eb4dc8dfb61ec680",
+      "pr": 39,
+      "state": "already-merged",
+      "ahead": 4,
+      "behind": 31,
+      "mergeBase": "2bb666fbb7bbc63b3b40f3460669cef3d33df402",
+      "changedPaths": [
+        "api/index.js",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/academicPersistence.ts",
+        "server/platform/routes/courseRoutes.ts",
+        "test/academic_structure_persistence.test.ts",
+        "test/course_teacher_integrity.test.ts",
+        "test/course_teacher_integrity_postgres.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #39; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "test/academic_structure_persistence.test.ts",
+        "test/course_teacher_integrity.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "feature/academic-subjects-teaching-assignments",
+      "sha": "b2bf9b062e12768330e7742f8ee3aa87bc38019d",
+      "pr": 50,
+      "state": "already-merged",
+      "ahead": 1,
+      "behind": 7,
+      "mergeBase": "4ce1f1c8b1c5cb8f2ec2a456aa6fbb1d3c3e70c0",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/academicPersistence.ts",
+        "server/platform/attendancePersistence.ts",
+        "server/platform/gradebookPersistence.ts",
+        "server/platform/rbacPersistence.ts",
+        "server/platform/routes/academicRoutes.ts",
+        "server/platform/routes/courseRoutes.ts",
+        "server/platform/types.ts",
+        "src/platform/pages/AcademicStructurePage.tsx",
+        "src/platform/pages/CoursesListPage.tsx",
+        "src/platform/types.ts",
+        "test/academic_core.test.ts",
+        "test/course_teacher_integrity_postgres.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #50; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "server/platform/academicPersistence.ts",
+        "server/platform/types.ts",
+        "src/platform/pages/AcademicStructurePage.tsx",
+        "src/platform/pages/CoursesListPage.tsx",
+        "test/course_teacher_integrity_postgres.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "feature/academic-system-vertical-slice",
+      "sha": "45612dd286cae14d239fa28fb0e2b4def8901f95",
+      "pr": 38,
+      "state": "superseded",
+      "ahead": 1,
+      "behind": 34,
+      "mergeBase": "24c693b8fe3c1928e33037e205b23f5daba896aa",
+      "changedPaths": [
+        "test/attendance_session_vertical_slice.test.ts"
+      ],
+      "reason": "Closed PR #38; formal attendance coverage is already present in main with newer session-integrity behavior and normalized fixtures.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "feature/attendance-005-production-rollout",
+      "sha": "f58c87198b68d56268d4545024699853c73fba5f",
+      "pr": 48,
+      "state": "already-merged",
+      "ahead": 1,
+      "behind": 9,
+      "mergeBase": "34aebf3c540435439f943ff2ff87337cc9b55f6d",
+      "changedPaths": [
+        ".github/workflows/production-attendance-migration-005.yml",
+        "docs/attendance-005-production-rollout.md",
+        "docs/attendance-integrity.md",
+        "scripts/migrate-attendance-integrity-005.ts",
+        "scripts/test-identity-postgres.mjs",
+        "src/db/attendanceMigration005.ts",
+        "test/attendance_migration_005_rollout_postgres.test.ts",
+        "test/attendance_migration_005_workflow_security.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #48; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "docs/attendance-integrity.md",
+        "scripts/migrate-attendance-integrity-005.ts",
+        "src/db/attendanceMigration005.ts",
+        "test/attendance_migration_005_rollout_postgres.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "feature/attendance-integrity",
+      "sha": "bfe3a06a1a041008fbc01ec1fc12483eab5131b4",
+      "pr": 44,
+      "state": "already-merged",
+      "ahead": 2,
+      "behind": 26,
+      "mergeBase": "db22083475cc8c295a4a848a2188a0d63dc32d1d",
+      "changedPaths": [
+        ".github/workflows/production-attendance-preflight.yml",
+        "api/index.js",
+        "docs/attendance-integrity.md",
+        "scripts/preflight-attendance-integrity.ts",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/academicPersistence.ts",
+        "server/platform/attendancePersistence.ts",
+        "server/platform/db.ts",
+        "server/platform/routes/attendanceRoutes.ts",
+        "src/db/attendanceIntegrityPreflight.ts",
+        "src/db/migrations/005_attendance_session_integrity.sql",
+        "src/platform/pages/AttendancePage.tsx",
+        "test/attendance_integrity_postgres.test.ts",
+        "test/attendance_migration_postgres.test.ts",
+        "test/attendance_preflight_workflow_security.test.ts",
+        "test/attendance_session_vertical_slice.test.ts",
+        "test/database_workflow_security.test.ts",
+        "test/durable_identity.test.ts",
+        "test/helpers/attendanceFixtures.ts"
+      ],
+      "reason": "Already delivered through merged PR #44; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "server/platform/routes/attendanceRoutes.ts",
+        "src/db/migrations/005_attendance_session_integrity.sql",
+        "src/platform/pages/AttendancePage.tsx",
+        "test/attendance_session_vertical_slice.test.ts",
+        "test/database_workflow_security.test.ts",
+        "test/durable_identity.test.ts",
+        "test/helpers/attendanceFixtures.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "feature/gradebook-integrity",
+      "sha": "cb66ad44c5a5eeb289b518a5bbf86a9fa279b473",
+      "pr": 42,
+      "state": "already-merged",
+      "ahead": 1,
+      "behind": 28,
+      "mergeBase": "a579a7f44df6d99b0e596d5ed82e74eda72daa03",
+      "changedPaths": [
+        "api/index.js",
+        "docs/gradebook-integrity.md",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/gradebookPersistence.ts",
+        "server/platform/routes/gradebookRoutes.ts",
+        "src/platform/pages/GradebookPage.tsx",
+        "test/gradebook_integrity_postgres.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #42; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "docs/gradebook-integrity.md",
+        "src/platform/pages/GradebookPage.tsx"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "feature/rbac-integrity",
+      "sha": "bce91043f42b884c78159017f53ece6697e5906b",
+      "pr": 43,
+      "state": "already-merged",
+      "ahead": 13,
+      "behind": 27,
+      "mergeBase": "55cff63e027e46fd8c3e8597a2685093866236ab",
+      "changedPaths": [
+        "api/index.js",
+        "docs/rbac-integrity-audit.md",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/notificationService.ts",
+        "server/platform/rbacPersistence.ts",
+        "server/platform/routes/assignmentRoutes.ts",
+        "server/platform/routes/notificationRoutes.ts",
+        "test/rbac_integrity_postgres.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #43; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "docs/rbac-integrity-audit.md",
+        "server/platform/routes/notificationRoutes.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "feature/student-enrollment-integrity",
+      "sha": "ed9b682c5ceb4344a54087eda2d680a47415bff2",
+      "pr": 40,
+      "state": "already-merged",
+      "ahead": 2,
+      "behind": 30,
+      "mergeBase": "7c6cf6acd2a9c4c77cb2251286ad78a681a9887c",
+      "changedPaths": [
+        "api/index.js",
+        "docs/student-enrollment-integrity.md",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/identity/index.ts",
+        "server/platform/identity/postgresRepository.ts",
+        "server/platform/routes/studentRoutes.ts",
+        "server/platform/studentPersistence.ts",
+        "src/platform/pages/StudentsPage.tsx",
+        "test/sis_student_management.test.ts",
+        "test/student_enrollment_postgres.test.ts",
+        "test/student_persistence_integrity.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #40; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "server/platform/identity/index.ts",
+        "server/platform/identity/postgresRepository.ts",
+        "test/sis_student_management.test.ts",
+        "test/student_persistence_integrity.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "feature/student-lifecycle-integrity",
+      "sha": "96554f305dfe773b9c15b4533460b778a8fe206c",
+      "pr": 41,
+      "state": "already-merged",
+      "ahead": 1,
+      "behind": 29,
+      "mergeBase": "35f8e48f6d0e57fc1f8de15b73eb43e4f481d5ed",
+      "changedPaths": [
+        "api/index.js",
+        "docs/student-enrollment-integrity.md",
+        "docs/student-lifecycle-integrity.md",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/routes/studentRoutes.ts",
+        "server/platform/studentLifecycle.ts",
+        "server/platform/studentPersistence.ts",
+        "server/platform/types.ts",
+        "src/platform/pages/StudentsPage.tsx",
+        "src/platform/services/api.ts",
+        "src/platform/types.ts",
+        "test/student_enrollment_postgres.test.ts",
+        "test/student_lifecycle_postgres.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #41; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "docs/student-enrollment-integrity.md",
+        "docs/student-lifecycle-integrity.md",
+        "server/platform/studentLifecycle.ts",
+        "src/platform/pages/StudentsPage.tsx",
+        "test/student_enrollment_postgres.test.ts",
+        "test/student_lifecycle_postgres.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/attendance-005-preverify-only-gate",
+      "sha": "6deaa13ebb984d5cd24b34d9755f7c071be66838",
+      "pr": 49,
+      "state": "already-merged",
+      "ahead": 1,
+      "behind": 8,
+      "mergeBase": "7ee76f18cd1a21eda77f4f88698fe0ce5eaed79f",
+      "changedPaths": [
+        ".github/workflows/production-attendance-migration-005.yml",
+        "docs/attendance-005-production-rollout.md",
+        "test/attendance_migration_005_workflow_security.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #49; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        ".github/workflows/production-attendance-migration-005.yml",
+        "docs/attendance-005-production-rollout.md",
+        "test/attendance_migration_005_workflow_security.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/attendance-migration-004-preflight",
+      "sha": "382f4f6b0f4b5a5d609608ef1bd611a620959a82",
+      "pr": 35,
+      "state": "already-merged",
+      "ahead": 3,
+      "behind": 36,
+      "mergeBase": "d4131e9d0e59b6f033968a85414d4b1cf97d6b49",
+      "changedPaths": [
+        ".github/workflows/production-identity-migration.yml",
+        "scripts/preflight-attendance-notes.ts"
+      ],
+      "reason": "Already delivered through merged PR #35; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        ".github/workflows/production-identity-migration.yml",
+        "scripts/preflight-attendance-notes.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/attendance-preflight-diagnostics",
+      "sha": "8d9e62d4a6a2f7fd798f4c9c9f6e8b387bfd3f3a",
+      "pr": 45,
+      "state": "already-merged",
+      "ahead": 4,
+      "behind": 25,
+      "mergeBase": "4e314f4674dd7e230c79c387dadeb099da3c5588",
+      "changedPaths": [
+        ".github/workflows/production-attendance-preflight.yml",
+        "scripts/preflight-attendance-integrity.ts"
+      ],
+      "reason": "Already delivered through merged PR #45; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/attendance-preflight-tls",
+      "sha": "ae2314c6ad5b1894354393861a93032df2b84ab2",
+      "pr": 46,
+      "state": "already-merged",
+      "ahead": 0,
+      "behind": 10,
+      "mergeBase": "ae2314c6ad5b1894354393861a93032df2b84ab2",
+      "changedPaths": [],
+      "reason": "Already delivered through merged PR #46; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/attendance-preflight-tls-ca",
+      "sha": "64a1bd7ac17ae0f6ec8b54a78efbffa1bf91e58d",
+      "pr": 47,
+      "state": "already-merged",
+      "ahead": 1,
+      "behind": 24,
+      "mergeBase": "3d524abcb772956839fa199d6994d75ef59f948b",
+      "changedPaths": [
+        ".github/workflows/production-attendance-preflight.yml",
+        "scripts/attendance-preflight-tls.ts",
+        "scripts/preflight-attendance-integrity.ts",
+        "test/attendance_migration_postgres.test.ts",
+        "test/attendance_preflight_tls.test.ts",
+        "test/attendance_preflight_workflow_security.test.ts",
+        "test/helpers/attendanceTlsFixture.ts"
+      ],
+      "reason": "Already delivered through merged PR #47; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "scripts/preflight-attendance-integrity.ts",
+        "test/attendance_migration_postgres.test.ts",
+        "test/helpers/attendanceTlsFixture.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/attendance-preflight-uuid-compatibility",
+      "sha": "e2bc76f5e9b47aed36e5e89fb3a37f629308c3da",
+      "pr": null,
+      "state": "superseded",
+      "ahead": 1,
+      "behind": 24,
+      "mergeBase": "3d524abcb772956839fa199d6994d75ef59f948b",
+      "changedPaths": [
+        ".github/workflows/production-attendance-preflight.yml",
+        "scripts/test-identity-postgres.mjs",
+        "src/db/attendanceIntegrityPreflight.ts",
+        "test/attendance_preflight_postgres.test.ts"
+      ],
+      "reason": "UUID preflight implementation matches main exactly and the focused harness flag and regression cases already exist in main; retain newer verified-TLS workflow.",
+      "exactPathsMatchingMain": [
+        "src/db/attendanceIntegrityPreflight.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/auth-context-session-race-20261011",
+      "sha": "daa8da9044c3f3d04bf61687b85c0387d937ffbf",
+      "pr": 32,
+      "state": "extracted",
+      "ahead": 2,
+      "behind": 38,
+      "mergeBase": "d08b4a1c30b3a1bdc4c80649325f65c2ee26e672",
+      "changedPaths": [
+        "src/platform/context/PlatformAuthContext.tsx",
+        "test/onboarding_state.test.ts"
+      ],
+      "reason": "Three-way integrated useful source changes and regression tests; see consolidation plan for adaptations.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/auth-provider-credential-lifecycle",
+      "sha": "9b98afb2cc092406366805f3b341d41d6e3589aa",
+      "pr": null,
+      "state": "extracted",
+      "ahead": 3,
+      "behind": 53,
+      "mergeBase": "27f3b8b5b3f3b0de0a0988d071b5ed531d73b734",
+      "changedPaths": [
+        "server/platform/db.ts",
+        "server/platform/identity/postgresRepository.ts",
+        "test/durable_identity.test.ts"
+      ],
+      "reason": "Three-way integrated useful source changes and regression tests; see consolidation plan for adaptations.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/ci-attendance-migration-004-contract",
+      "sha": "a5e133a5215ccc283d2a5c542c8a1dd6dc71f05e",
+      "pr": 36,
+      "state": "already-merged",
+      "ahead": 1,
+      "behind": 35,
+      "mergeBase": "788fdf791b36924ae90ef18f1868cb2ab9a83362",
+      "changedPaths": [
+        "test/database_workflow_security.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #36; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/dashboard-empty-data-metrics",
+      "sha": "8c9716a8126563c46fc47cb6a6c190db2ee27c8c",
+      "pr": 34,
+      "state": "already-merged",
+      "ahead": 18,
+      "behind": 37,
+      "mergeBase": "919b631337c715323d8b89a7069e8a5e6726e9ae",
+      "changedPaths": [
+        ".github/workflows/production-identity-migration.yml",
+        "api/index.js",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/academicPersistence.ts",
+        "server/platform/routes/academicRoutes.ts",
+        "server/platform/routes/assignmentRoutes.ts",
+        "server/platform/routes/attendanceRoutes.ts",
+        "server/platform/routes/courseRoutes.ts",
+        "server/platform/routes/dashboardRoutes.ts",
+        "src/db/migrations/004_attendance_session_notes.sql",
+        "src/db/schema.sql",
+        "src/platform/components/AcademicAnalyticsPanel.tsx",
+        "src/platform/pages/AdminDashboardPage.tsx",
+        "src/platform/types.ts",
+        "test/academic_structure_persistence.test.ts",
+        "test/database_workflow_security.test.ts",
+        "test/durable_identity.test.ts",
+        "test/platform_contracts.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #34; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "src/db/migrations/004_attendance_session_notes.sql",
+        "src/db/schema.sql",
+        "src/platform/components/AcademicAnalyticsPanel.tsx",
+        "src/platform/pages/AdminDashboardPage.tsx",
+        "test/platform_contracts.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/durable-parent-student-links-55",
+      "sha": "2c7d3b2bc5718880bb317e3b6a78d5d09cf2b6a9",
+      "pr": 56,
+      "state": "extracted",
+      "ahead": 12,
+      "behind": 0,
+      "mergeBase": "9b8637556f05ee8a4571b5060e6b0b3c234700c0",
+      "changedPaths": [
+        "api/index.js",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/parentLinkPersistence.ts",
+        "server/platform/routes/academicRoutes.ts",
+        "server/platform/routes/studentRoutes.ts",
+        "server/platform/studentPersistence.ts",
+        "test/parent_links_persistence_postgres.test.ts",
+        "test/parent_student_integrity_postgres.test.ts",
+        "test/sis_student_management.test.ts"
+      ],
+      "reason": "Three-way integrated useful source changes and regression tests; see consolidation plan for adaptations.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/google-identity-credential-recovery",
+      "sha": "4ca44e8ad919dc642f9326b55a9e58c37fcffda8",
+      "pr": 17,
+      "state": "already-merged",
+      "ahead": 5,
+      "behind": 55,
+      "mergeBase": "7fc8ca6a364367e9d994580055f9b5a501f5e088",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/routes/authRoutes.ts",
+        "test/durable_identity.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #17; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/google-oauth-popup-blocking",
+      "sha": "79ab7c8060f28ca25a21155e01429de0821a9205",
+      "pr": 28,
+      "state": "already-merged",
+      "ahead": 1,
+      "behind": 40,
+      "mergeBase": "78cb7676be09e5777c6cf8949f848a775ecad8fc",
+      "changedPaths": [
+        "src/platform/context/PlatformAuthContext.tsx"
+      ],
+      "reason": "Already delivered through merged PR #28; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "src/platform/context/PlatformAuthContext.tsx"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/google-oauth-popup-state-errors",
+      "sha": "ca10143ebe5069716d307585acc0b7279ff49804",
+      "pr": 27,
+      "state": "already-merged",
+      "ahead": 4,
+      "behind": 41,
+      "mergeBase": "a8a2ceefc973a9428a4c7158386568bc5a680405",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/routes/authRoutes.ts",
+        "test/google_oauth_security.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #27; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "server/platform/routes/authRoutes.ts",
+        "test/google_oauth_security.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/health-vercel-environment-label",
+      "sha": "9dc61d9ebb1e42feb6a8d156ea4315d7ae9453c3",
+      "pr": 31,
+      "state": "already-merged",
+      "ahead": 2,
+      "behind": 39,
+      "mergeBase": "ecc6b8fb02f87ef495278e6aa4bdcb711fed9d6c",
+      "changedPaths": [
+        "api/index.js",
+        "server.ts",
+        "test/api.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #31; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/issue-54-assignment-file-submissions",
+      "sha": "6375fbc3b85694517e9fb09ab20928c93378b021",
+      "pr": 60,
+      "state": "already-merged",
+      "ahead": 8,
+      "behind": 1,
+      "mergeBase": "8d64ad7ca91c932930534713562e01c70c2c4a8e",
+      "changedPaths": [
+        "api/index.js",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/db.ts",
+        "server/platform/rbacPersistence.ts",
+        "server/platform/routes/assignmentRoutes.ts",
+        "server/platform/routes/libraryRoutes.ts",
+        "server/platform/routes/storageRoutes.ts",
+        "server/platform/storage/persistence.ts",
+        "server/platform/storage/service.ts",
+        "src/platform/pages/AssignmentsPage.tsx",
+        "src/platform/types.ts",
+        "test/assignment_submission_storage_postgres.test.ts",
+        "test/e2e_integration.test.ts",
+        "test/rbac_integrity_postgres.test.ts",
+        "test/storage.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #60; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "api/index.js",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/db.ts",
+        "server/platform/rbacPersistence.ts",
+        "server/platform/routes/assignmentRoutes.ts",
+        "server/platform/routes/libraryRoutes.ts",
+        "server/platform/routes/storageRoutes.ts",
+        "server/platform/storage/persistence.ts",
+        "server/platform/storage/service.ts",
+        "src/platform/pages/AssignmentsPage.tsx",
+        "src/platform/types.ts",
+        "test/assignment_submission_storage_postgres.test.ts",
+        "test/e2e_integration.test.ts",
+        "test/rbac_integrity_postgres.test.ts",
+        "test/storage.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/parent-student-access-integrity",
+      "sha": "fc10318ac1ed206a7e53b485d7e45879f00078fa",
+      "pr": 58,
+      "state": "already-merged",
+      "ahead": 5,
+      "behind": 3,
+      "mergeBase": "342815e9692ad397c7ec541d9a0db5f34feeb9ad",
+      "changedPaths": [
+        "api/index.js",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/attendancePersistence.ts",
+        "server/platform/auth.ts",
+        "server/platform/gradebookPersistence.ts",
+        "server/platform/notificationService.ts",
+        "server/platform/parentLinkPersistence.ts",
+        "server/platform/routes/academicRoutes.ts",
+        "server/platform/routes/aiRoutes.ts",
+        "server/platform/routes/dashboardRoutes.ts",
+        "server/platform/routes/gradebookRoutes.ts",
+        "server/platform/routes/storageRoutes.ts",
+        "server/platform/routes/studentRoutes.ts",
+        "server/platform/studentPersistence.ts",
+        "test/academic_core.test.ts",
+        "test/attendance_integrity_postgres.test.ts",
+        "test/gradebook_integrity_postgres.test.ts",
+        "test/parent_student_integrity_postgres.test.ts",
+        "test/storage_authorization.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #58; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "server/platform/attendancePersistence.ts",
+        "server/platform/auth.ts",
+        "server/platform/gradebookPersistence.ts",
+        "server/platform/notificationService.ts",
+        "server/platform/parentLinkPersistence.ts",
+        "server/platform/routes/academicRoutes.ts",
+        "server/platform/routes/gradebookRoutes.ts",
+        "test/academic_core.test.ts",
+        "test/attendance_integrity_postgres.test.ts",
+        "test/gradebook_integrity_postgres.test.ts",
+        "test/storage_authorization.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/scope-storage-lifecycle-actions",
+      "sha": "d81bb11cc44d8dda96cc9f8127cd04ac8a9d5a9f",
+      "pr": 22,
+      "state": "already-merged",
+      "ahead": 3,
+      "behind": 48,
+      "mergeBase": "ff2f9bb5cdb2d23faee43411d89c2b90350c3474",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/storage/service.ts",
+        "test/storage_service_authorization.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #22; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "test/storage_service_authorization.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/session-lifecycle-hardening",
+      "sha": "7966add69913b3811a7694d2a37dafc6c2e0dbc3",
+      "pr": 18,
+      "state": "already-merged",
+      "ahead": 5,
+      "behind": 54,
+      "mergeBase": "f570759ffa735328b8b86ffd05354effe97884fa",
+      "changedPaths": [
+        "src/platform/context/PlatformAuthContext.tsx",
+        "src/platform/services/api.ts",
+        "test/onboarding_state.test.ts",
+        "test/password_login_ui.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #18; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "test/onboarding_state.test.ts",
+        "test/password_login_ui.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/storage-duplicate-case",
+      "sha": "b477d59fcfc4f10acefdaef187294e3f8b5d3d9c",
+      "pr": 57,
+      "state": "already-merged",
+      "ahead": 2,
+      "behind": 4,
+      "mergeBase": "6ae40874a29a38a1e37e46933b8b6a6e2cc46350",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/routes/storageRoutes.ts"
+      ],
+      "reason": "Already delivered through merged PR #57; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/storage-lifecycle-state-transitions",
+      "sha": "3ff85d4bdc1f80aeb35929bcd58f897b854e8df7",
+      "pr": 24,
+      "state": "already-merged",
+      "ahead": 4,
+      "behind": 46,
+      "mergeBase": "8196f5bff1287f58d05df04b7eea1194f9360ca2",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/storage/mockProvider.ts",
+        "server/platform/storage/service.ts",
+        "test/storage_lifecycle_transitions.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #24; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "server/platform/storage/mockProvider.ts",
+        "test/storage_lifecycle_transitions.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/student-behavior-persistence",
+      "sha": "0bcc4ab1474b0f88fd3fa34cc9319aad1d6ec19c",
+      "pr": 59,
+      "state": "already-merged",
+      "ahead": 4,
+      "behind": 2,
+      "mergeBase": "b66a48afa6a6a62fa9a4e0ae41847ef6605d28df",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/routes/aiRoutes.ts",
+        "server/platform/routes/dashboardRoutes.ts",
+        "server/platform/routes/studentRoutes.ts",
+        "server/platform/studentPersistence.ts",
+        "test/parent_advisor_authorization.test.ts",
+        "test/parent_student_integrity_postgres.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #59; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "server/platform/routes/aiRoutes.ts",
+        "server/platform/routes/dashboardRoutes.ts",
+        "server/platform/routes/studentRoutes.ts",
+        "server/platform/studentPersistence.ts",
+        "test/parent_advisor_authorization.test.ts",
+        "test/parent_student_integrity_postgres.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "fix/verify-upload-size-before-download",
+      "sha": "c7ca2477a036ff998305a4d60d6820ddb81a9e90",
+      "pr": 23,
+      "state": "already-merged",
+      "ahead": 3,
+      "behind": 47,
+      "mergeBase": "085051c0ed6105ae9fe821dee9f3f7bfc4886f2b",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/storage/service.ts",
+        "test/storage_size_verification.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #23; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "test/storage_size_verification.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "main",
+      "sha": "9b8637556f05ee8a4571b5060e6b0b3c234700c0",
+      "pr": null,
+      "state": "base",
+      "ahead": 0,
+      "behind": 0,
+      "changedPaths": [],
+      "reason": "Verified integration base; retained without reverting recent work.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "persistence/academic-years-terms",
+      "sha": "f001efcacef0c2cecc071c919330726f7ff53a04",
+      "pr": 30,
+      "state": "superseded",
+      "ahead": 15,
+      "behind": 39,
+      "mergeBase": "ecc6b8fb02f87ef495278e6aa4bdcb711fed9d6c",
+      "changedPaths": [
+        "api/index.js",
+        "scripts/test-identity-postgres.mjs",
+        "server/platform/academicPersistence.ts",
+        "server/platform/routes/academicRoutes.ts",
+        "test/academic_structure_persistence.test.ts",
+        "test/durable_identity.test.ts"
+      ],
+      "reason": "Superseded by current main academicPersistence.ts and its expanded isolated academic structure tests; do not restore the old 246-line adapter over current main.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "persistence/dashboard-school-structure",
+      "sha": "d68a1de87dc88dc4a92bcc81be4f64fe3d4cdac6",
+      "pr": null,
+      "state": "superseded",
+      "ahead": 3,
+      "behind": 37,
+      "mergeBase": "919b631337c715323d8b89a7069e8a5e6726e9ae",
+      "changedPaths": [
+        "api/index.js",
+        "server/platform/academicPersistence.ts",
+        "server/platform/routes/academicRoutes.ts",
+        "server/platform/routes/dashboardRoutes.ts",
+        "src/platform/components/AcademicAnalyticsPanel.tsx",
+        "src/platform/pages/AdminDashboardPage.tsx",
+        "test/academic_structure_persistence.test.ts",
+        "test/platform_contracts.test.ts"
+      ],
+      "reason": "Superseded by merged PR #34 and subsequent persistence changes. Admin dashboard and platform contract tests match main exactly.",
+      "exactPathsMatchingMain": [
+        "src/platform/pages/AdminDashboardPage.tsx",
+        "test/platform_contracts.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "product/account-entry-school-plans",
+      "sha": "8474e2de38c615858ed2c2cae487fa8c93989081",
+      "pr": 29,
+      "state": "extracted",
+      "ahead": 4,
+      "behind": 39,
+      "mergeBase": "ecc6b8fb02f87ef495278e6aa4bdcb711fed9d6c",
+      "changedPaths": [
+        "docs/PRODUCT_ENTRY_AND_SCHOOL_BILLING_DECISIONS.md"
+      ],
+      "reason": "Three-way integrated useful source changes and regression tests; see consolidation plan for adaptations.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "revert/health-vercel-environment-label-20261011",
+      "sha": "27ddeabe4302997a448508b6a064a7d088bfb2b0",
+      "pr": 33,
+      "state": "already-merged",
+      "ahead": 3,
+      "behind": 38,
+      "mergeBase": "d08b4a1c30b3a1bdc4c80649325f65c2ee26e672",
+      "changedPaths": [
+        "api/index.js",
+        "server.ts",
+        "test/api.test.ts"
+      ],
+      "reason": "Already delivered through merged PR #33; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [
+        "server.ts",
+        "test/api.test.ts"
+      ],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "test/auth-session-lifecycle-behavior",
+      "sha": "3650d77ecee6934f75eec9615c55b3505fa08181",
+      "pr": 25,
+      "state": "already-merged",
+      "ahead": 0,
+      "behind": 51,
+      "mergeBase": "3650d77ecee6934f75eec9615c55b3505fa08181",
+      "changedPaths": [],
+      "reason": "Already delivered through merged PR #25; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    },
+    {
+      "branch": "test/session-lifecycle-runtime-20261010",
+      "sha": "d1879845df3e612dc9de86a0d87a72c1dd282902",
+      "pr": 19,
+      "state": "already-merged",
+      "ahead": 0,
+      "behind": 51,
+      "mergeBase": "d1879845df3e612dc9de86a0d87a72c1dd282902",
+      "changedPaths": [],
+      "reason": "Already delivered through merged PR #19; retain newer main implementations, not the old branch tree.",
+      "exactPathsMatchingMain": [],
+      "preservation": "Original head will be retained as a parent of the recovery history commit; deletion is conditional on normal merge, matching live HEAD, and ancestor verification."
+    }
+  ],
+  "recoveryCommit": "8c5cb67887e61e28e7a9fdfb44cfd6b24dbd5cae"
+}

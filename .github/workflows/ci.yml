@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - '**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  branch-context:
+    name: Select one CI run per branch update
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run_ci: ${{ steps.select.outputs.run_ci }}
+    steps:
+      - name: Skip duplicate push verification when an open PR exists
+        id: select
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" != "push" ]]; then
+            echo "run_ci=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if ! open_pr_count="$(gh api "repos/$REPOSITORY/commits/$COMMIT_SHA/pulls" --jq '[.[] | select(.state == "open")] | length' 2>/dev/null)"; then
+            echo "::warning::Could not check for an open PR; running CI on this push."
+            echo "run_ci=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [[ "$open_pr_count" =~ ^[0-9]+$ ]] && (( open_pr_count > 0 )); then
+            echo "An open PR will run the full verification."
+            echo "run_ci=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "No open PR is associated with this commit."
+            echo "run_ci=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-and-test:
+    needs: branch-context
+    if: needs.branch-context.outputs.run_ci == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22.23.3'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Linter & Type Check
+        run: npm run lint
+
+      - name: Run Build
+        run: env -u DATABASE_URL -u DIRECT_DATABASE_URL RUN_MIGRATIONS=false npm run build
+
+      # Validate the production container without pushing or deploying it.
+      - name: Build Docker image (verification only)
+        run: docker build --pull --tag rtiqa-ci-validation:${{ github.sha }} .
+
+      # This artifact is diagnostic only. A full GitHub Actions artifact quota
+      # must not prevent the actual verification steps below from running.
+      - name: Upload generated server bundle for branch verification
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: generated-api-index
+          path: api/index.js
+          retention-days: 1
+
+      - name: Check patch whitespace
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != "0000000000000000000000000000000000000000" ]]; then
+            git diff --check "$BASE_SHA" "$GITHUB_SHA"
+          else
+            git diff-tree --check --root -r "$GITHUB_SHA"
+          fi
+
+      - name: Run Tests
+        run: npm test
+
+      - name: Run focused identity/security tests with isolated PostgreSQL
+        run: node scripts/test-identity-postgres.mjs
+
+      - name: Verify digital library parity with isolated PostgreSQL
+        run: node scripts/test-identity-postgres.mjs test/isolated/library_read_models_postgres.test.ts
+
+      - name: Verify Task 3 quiz gradebook guards with isolated PostgreSQL
+        run: node scripts/test-identity-postgres.mjs --quiz-guards
+
+      - name: Verify PostgreSQL tenant RLS isolation with isolated container
+        run: node scripts/test-identity-postgres.mjs --rls
+
+      - name: Enforce production dependency security audit
+        run: npm audit --omit=dev --audit-level=high
+
+  supabase-preview-reachability:
+    name: Supabase Preview API reachability
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check Supabase Preview API endpoint
+        shell: bash
+        env:
+          SUPABASE_PREVIEW_URL: https://wkmwfbdwradhkvxhvbfb.supabase.co
+        run: |
+          set -euo pipefail
+          if [[ "$SUPABASE_PREVIEW_URL" != "https://wkmwfbdwradhkvxhvbfb.supabase.co" ]]; then
+            echo "::error::Supabase Preview URL does not match the approved Preview project."
+            exit 1
+          fi
+
+          for attempt in 1 2 3 4 5; do
+            status="$(curl --silent --show-error --output /dev/null \
+              --write-out '%{http_code}' --max-time 15 \
+              "$SUPABASE_PREVIEW_URL/auth/v1/health" || true)"
+
+            case "$status" in
+              2??)
+                echo "Supabase Preview API responded successfully."
+                exit 0
+                ;;
+              401)
+                echo "Supabase Preview API is reachable and requires an API key; no key was sent."
+                exit 0
+                ;;
+              5??|000)
+                if [[ "$attempt" -lt 5 ]]; then
+                  sleep 5
+                fi
+                ;;
+              *)
+                echo "::error::Unexpected Supabase Preview API response: HTTP $status"
+                exit 1
+                ;;
+            esac
+          done
+
+          echo "::error::Supabase Preview API did not respond after 5 attempts."
+          exit 1

@@ -1,0 +1,115 @@
+name: Production attendance notes migration 004
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type MIGRATE_PRODUCTION_004 exactly
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  authorize-request:
+    name: Validate migration authorization request
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    env:
+      MIGRATION_CONFIRMATION: ${{ inputs.confirmation }}
+    steps:
+      - name: Require main branch and exact confirmation
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "Production migration must be dispatched from the main branch."
+            exit 1
+          fi
+          if [[ "$MIGRATION_CONFIRMATION" != "MIGRATE_PRODUCTION_004" ]]; then
+            echo "Typed confirmation did not match; no database connection was opened."
+            exit 1
+          fi
+
+  production-migration:
+    name: Approved migration and verification
+    needs: authorize-request
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    concurrency:
+      group: production-database-operations
+      cancel-in-progress: false
+    steps:
+      - name: Checkout authorized revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify checked-out revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor c571f3206e152f1350abf8d30074e7e14e12ee63 HEAD
+          printf '%s\n' \
+            'f4961a2ee5ad14b38b0ab330bccd1e7d8479deba7cc648f2662fa1bb8bda5cec  package.json' \
+            '47b895af925dda8ce5b4507a65176abdaeb82a311755fd1e3618828b58680b40  package-lock.json' \
+            '39112b7bfa2fa464194b18fd154c951a77f9ea259b4ef0d85418d9d1f84e19a9  tsconfig.json' \
+            '29cab87816b830bab85c3fa1c5fbda1cc6752f4e28fe0963be363dc105e25d25  scripts/preflight-attendance-notes.ts' \
+            'd5dd3343cb5c89e52e00a2bc37be00d9fc8fc9a44ff6fe79d36e677fbb1bde28  src/db/identityPreflight.ts' \
+            '21b19728d93685f2ae911756000a2117f42880a444f531b437d91c4541855146  src/db/identityVerification.ts' \
+            '0745480ab1b1b46a6276d228dcca05a6dc7d7101900ff8982a8c99631d2d1b13  src/db/migrate.ts' \
+            '2f58fafe5d472af392625df5bf1d47312c13c7f71531e9c58f46487b143198cb  src/db/postgres.ts' \
+            '80fe76975d65e3346045f98013166c75dd11ce5f1f0c567b6b857ffd60b22a0f  src/db/schema.sql' \
+            'f1ff9bde08a298ef674f1f55b09a27df79592a58d3621d450cda6efd10515b0f  src/db/migrations/001_initial_schema.sql' \
+            '07ca4678f213faf0d2e28660b45ab11e598fd70b82a08de4bf92aaee0153d2dc  src/db/migrations/002_universal_identity_and_sis.sql' \
+            '8a572ebc603d5d1e513efc08521951538a62c3dfd75a10ab3c999402401c4c29  src/db/migrations/003_durable_identity.sql' \
+            'e5a6e548d278e6968806bbe615f087ad51a474f6d6dd3e51392245cb8610af08  src/db/migrations/004_attendance_session_notes.sql' \
+            | sha256sum --check --strict --status
+          migration_files="$(find src/db/migrations -maxdepth 1 -type f -name '*.sql' -printf '%f\n' | sort | tr '\n' ' ')"
+          test "$migration_files" = "001_initial_schema.sql 002_universal_identity_and_sis.sql 003_durable_identity.sql 004_attendance_session_notes.sql "
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22.23.3'
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Re-run read-only attendance-notes preflight
+        shell: bash
+        env:
+          DIRECT_DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${DIRECT_DATABASE_URL:-}" ]]; then
+            echo "DIRECT_DATABASE_URL is not configured in the production Environment."
+            exit 1
+          fi
+          env -u NODE_OPTIONS -u RUN_MIGRATIONS -u DATABASE_URL PGSSLMODE=require \
+            node node_modules/tsx/dist/cli.mjs scripts/preflight-attendance-notes.ts
+
+      - name: Apply reviewed migrations transactionally
+        shell: bash
+        env:
+          DIRECT_DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          env -u NODE_OPTIONS -u DATABASE_URL RUN_MIGRATIONS=true PGSSLMODE=require \
+            node node_modules/tsx/dist/cli.mjs src/db/migrate.ts
+
+      - name: Verify attendance-notes migration read-only
+        shell: bash
+        env:
+          DIRECT_DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          env -u NODE_OPTIONS -u RUN_MIGRATIONS -u DATABASE_URL PGSSLMODE=require \
+            node node_modules/tsx/dist/cli.mjs scripts/preflight-attendance-notes.ts

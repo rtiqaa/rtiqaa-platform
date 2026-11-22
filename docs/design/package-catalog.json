@@ -1,0 +1,1787 @@
+{
+  "version": "1.0-draft",
+  "date": "2026-11-07",
+  "application_sha": "5a4cb6b37f96762d8f68b90519669c41cc3ed511",
+  "status": "PROPOSED_PACKAGE_MAP_NOT_OWNER_RELEASE_APPROVAL",
+  "authority": "ترتيب حزم العمل هنا؛ عقود المجالات في01–19؛ هذا السجل لا يغير API أو schema ولا يثبت تنفيذًا.",
+  "dependency_semantics": "depends_on شرط اكتمال المخرج، ويمكن تحقيقه بدليل موجود بدل إعادة بنائه؛ التحضير المستقل لا يعني بدء تنفيذ متوازٍ. Conditional activation gates apply separately.",
+  "first_wave": [
+    "PK01",
+    "PK02",
+    "PK03",
+    "PK04",
+    "PK05"
+  ],
+  "primary_product_path": [
+    "PK05",
+    "PK07",
+    "PK06"
+  ],
+  "support_candidates": [
+    "PK13",
+    "PK14"
+  ],
+  "default_execution_concurrency": 1,
+  "conditional_release_gates": {
+    "paid_initial_release": [
+      "PK39"
+    ],
+    "recurring_initial_release": [
+      "PK26"
+    ],
+    "initial_creator_payouts": [
+      "PK27",
+      "PK28"
+    ],
+    "initial_cash_awards": [
+      "PK24",
+      "PK27",
+      "PK30"
+    ],
+    "initial_offline": [
+      "PK31"
+    ]
+  },
+  "packages": [
+    {
+      "id": "PK01",
+      "title": "عقد الإصدار والقيمة والمحتوى والموارد",
+      "stage": "A",
+      "depends_on": [],
+      "vision_ids": [
+        "V01",
+        "V02",
+        "V06",
+        "V07",
+        "V08",
+        "V18",
+        "V24"
+      ],
+      "deliverables": [
+        "قائمة قدرات R1 الإلزامية والمؤجلة",
+        "رحلات نجاح ومصدر محتوى وحقوقه ومسؤول مراجعة",
+        "قرار العرض والمجاني والمدفوع وسقف الإنفاق والموارد"
+      ],
+      "excludes": "لا أسعار أو موعد أو عمولات من أمثلة المحادثة ولا اعتماد كل مناهج الدول.",
+      "acceptance": "سجل قرار يربط كل قدرة بعميل ونتيجة ودليل قبول ومالك وموارد؛ المدخل المجهول معلن ولا يعد صفرًا.",
+      "functional_owners": [
+        "قيادة المنتج",
+        "المالك",
+        "مسؤول محتوى"
+      ],
+      "required_inputs": [
+        "الرؤية والتصميم",
+        "محتوى يمكن ترخيصه",
+        "وقت الأشخاص وميزانية يقرها المالك"
+      ],
+      "design_refs": [
+        "18-product-system-and-delivery-map.md",
+        "17-value-and-creator-economy.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK02",
+      "title": "سجل بيئة ومخطط ومزودين وأدلة baseline",
+      "stage": "A",
+      "depends_on": [],
+      "vision_ids": [
+        "V01",
+        "V23",
+        "V24"
+      ],
+      "deliverables": [
+        "ثبت SHA وschema ledger ودور اتصال في بيئة مأذونة",
+        "أدلة الاختبارات الحالية والبوابات",
+        "قائمة مزودين وحدود وصول وبيئة قبول"
+      ],
+      "excludes": "لا اتصال بإنتاج أو migration أو شراء، ولا إعادة تدقيق المصدر كله دون سبب.",
+      "acceptance": "كل ادعاء current state يحمل مصدرًا وSHA وبيئة، والمجهول blocker محدد؛ لا نسخ بيانات طلاب للاختبار.",
+      "functional_owners": [
+        "هندسة",
+        "تشغيل"
+      ],
+      "required_inputs": [
+        "main وCI حاليان",
+        "بيئة اختبار معزولة",
+        "إذن البيئة عند الحاجة"
+      ],
+      "design_refs": [
+        "19-r1-source-map.md",
+        "11-operations-quality.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK03",
+      "title": "الهوية والسياق والعزل وسلامة الوصول",
+      "stage": "A",
+      "depends_on": [
+        "PK01",
+        "PK02"
+      ],
+      "vision_ids": [
+        "V01",
+        "V02",
+        "V18"
+      ],
+      "deliverables": [
+        "اختبار التسجيل والدخول والعضويات والسياق وسحب العلاقة",
+        "تثبيت حدود التفويض الحالية",
+        "إصلاح العيب المثبت فقط",
+        "تطبيق PolicyProfile/Consent وقيود العمر والخصوصية الأساسية للأفراد والمؤسسات؛ الحساب غير المحسوم يبقى restricted قبل خدمة تحتاج أهلية"
+      ],
+      "excludes": "لا إعادة كتابة auth أو فرض مزود هوية جديد.",
+      "acceptance": "سماح صحيح ورفض role/tenant/علاقة مسحوبة وPERSONAL غير مأذون؛ اتصال DB معاد الاستخدام لا يسرب سياقًا. أهلية العمر والموافقة الأساسية تفرض بالخادم حسب سياسة PK01؛ لا ينتظر المتعلم المستقل إكمال دورة ولي أمر مؤسسية.",
+      "functional_owners": [
+        "هندسة أمان",
+        "QA"
+      ],
+      "required_inputs": [
+        "اختبارات auth/RLS",
+        "policy العمر والخصوصية للإصدار من PK01"
+      ],
+      "design_refs": [
+        "01-identity-security.md",
+        "14-cross-domain-lifecycles.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "RF01/RF03 مشروطان بتغيير حد فعلي؛ لا تقسيم authRoutes قبل وجود حاجة واختبار يحميها."
+    },
+    {
+      "id": "PK04",
+      "title": "الملفات والتخزين وحقوق الوصول",
+      "stage": "A",
+      "depends_on": [
+        "PK02",
+        "PK03"
+      ],
+      "vision_ids": [
+        "V07",
+        "V23",
+        "V25"
+      ],
+      "deliverables": [
+        "إثبات upload-finalize-download وإبطال grant",
+        "حفظ metadata ورفض الملف غير المؤهل",
+        "قياس النقل وفشل مزود اختبار"
+      ],
+      "excludes": "لا مكتبة عامة أو مزامنة كاملة ولا اعتبار mock قبول مزود.",
+      "acceptance": "فشل ونجاح وملكية وعزل وملف مسحوب؛ مزود وبيئة معلومان وقبول دون بيانات إنتاج.",
+      "functional_owners": [
+        "هندسة",
+        "تشغيل"
+      ],
+      "required_inputs": [
+        "مزود اختبار مؤهل",
+        "سياسة أحجام وحقوق ملفات واحتفاظ"
+      ],
+      "design_refs": [
+        "03-content-learning.md",
+        "11-operations-quality.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK05",
+      "title": "حد نشر المحتوى المرخص وإصداراته",
+      "stage": "B",
+      "depends_on": [
+        "PK01",
+        "PK03",
+        "PK04"
+      ],
+      "vision_ids": [
+        "V06",
+        "V07",
+        "V09"
+      ],
+      "deliverables": [
+        "مصدر وترخيص ومالك وإصدار ومراجعة ونشر وسحب",
+        "حد قراءة منشور للأفراد",
+        "توافق الدروس والمكتبة المؤسسية"
+      ],
+      "excludes": "لا تحويل PUBLIC_SCHOOL إلى public عالمي ولا سوق مدفوع ضمنيًا.",
+      "acceptance": "محتوى متاح بحقوقه يقرأ عبر حد شخصي مأذون؛ الخاص يبقى محجوبًا وسحب الإصدار يعالج وفق سياسة منشورة.",
+      "functional_owners": [
+        "هندسة",
+        "مسؤول محتوى ومراجعة تربوية"
+      ],
+      "required_inputs": [
+        "مادة مرخصة حقيقية",
+        "قرار النشر والتحديث والسحب"
+      ],
+      "design_refs": [
+        "03-content-learning.md",
+        "19-r1-source-map.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "RF02/RF07 عند الحاجة فقط؛ يفضل حد publication مستقل وإعادة استخدام facade بدل نقل academicPersistence كله."
+    },
+    {
+      "id": "PK06",
+      "title": "تعلم مستقل وتقدم واستئناف",
+      "stage": "B",
+      "depends_on": [
+        "PK05",
+        "PK07"
+      ],
+      "vision_ids": [
+        "V08",
+        "V19",
+        "V25"
+      ],
+      "deliverables": [
+        "هدف ومسار وتسجيل شخصي",
+        "درس وتدريب وتقدم بإصدار",
+        "استئناف بعد إعادة الدخول وتبديل السياق"
+      ],
+      "excludes": "لا اعتبار نشاط مكتبة أو XP دليل إتقان ولا إنشاء مؤسسة وهمية للمتعلم.",
+      "acceptance": "شخص بلا عضوية يتعلم ويستعيد تقدمه ولا يصل لخاص المؤسسة؛ تبقى الأدلة منفصلة عن الدرجات الرسمية.",
+      "functional_owners": [
+        "هندسة واجهات وخادم",
+        "QA",
+        "محتوى"
+      ],
+      "required_inputs": [
+        "محتوى PK05",
+        "سياسة الإكمال والتقدم",
+        "عينة رحلات معتمدة"
+      ],
+      "design_refs": [
+        "03-content-learning.md",
+        "08-user-experience.md",
+        "14-cross-domain-lifecycles.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "RF05 عند إضافة client مجال؛ الحفاظ على transport والسياق، ولا توسع PersonalSpacePage إلى ملف مركزي جديد."
+    },
+    {
+      "id": "PK07",
+      "title": "تقييم مشترك وتدريب ومحاولات مؤهلة",
+      "stage": "B",
+      "depends_on": [
+        "PK03",
+        "PK05"
+      ],
+      "vision_ids": [
+        "V09",
+        "V10"
+      ],
+      "deliverables": [
+        "عقود سؤال/إصدار ومحاولة ونتيجة",
+        "إعادة استخدام محرك quiz الحالي بسياق مأذون",
+        "تدريب شخصي لا يمنح مفاتيح التصحيح"
+      ],
+      "excludes": "لا نسخ محرك اختبار آخر ولا تحويل كل نتيجة إلى Gradebook.",
+      "acceptance": "تكرار/مهلة/submit ومراجعة ورفض تسرب answer keys؛ توافق الاختبارات المؤسسية و007/008 مثبت.",
+      "functional_owners": [
+        "هندسة",
+        "QA",
+        "مراجع تربوي"
+      ],
+      "required_inputs": [
+        "سياسة التصحيح والمحاولات",
+        "mapping schema وfeature gates"
+      ],
+      "design_refs": [
+        "04-assessment-gradebook.md",
+        "13-rule-policies.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "RF08 إن تغيرت واجهة التكليف؛ استخراج محكوم دون نقل transaction أو حراس إلى موضع يغير السلوك."
+    },
+    {
+      "id": "PK08",
+      "title": "الدورة المؤسسية الأساسية والسجل",
+      "stage": "B",
+      "depends_on": [
+        "PK01",
+        "PK02",
+        "PK03"
+      ],
+      "vision_ids": [
+        "V02",
+        "V03",
+        "V09"
+      ],
+      "deliverables": [
+        "تهيئة ودعوات وهيكل أكاديمي",
+        "طالب وتكليف معلم وتسجيل فعال وتاريخ",
+        "إثبات الدروس والتكليفات الموجودة"
+      ],
+      "excludes": "لا إعادة بناء SIS ولا تعميم دورة مدرسية على جامعة كاملة.",
+      "acceptance": "Admin → Teacher → Student ببيانات محفوظة وعلاقات صحيحة؛ نقل/تعليق/استرجاع لا يمحو التاريخ.",
+      "functional_owners": [
+        "هندسة",
+        "QA",
+        "مسؤول مؤسسة"
+      ],
+      "required_inputs": [
+        "عينة مؤسسة",
+        "مصطلحات وتقويم وسياسة تسجيل",
+        "سجل schema"
+      ],
+      "design_refs": [
+        "02-institution-academics.md",
+        "19-r1-source-map.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "RF02/RF06 تفصلان الجزء المستهدف من الهيكل/التسجيل إذا عرقل التغيير؛ تحفظ guards وfacades الحالية."
+    },
+    {
+      "id": "PK09",
+      "title": "الجداول وحجز الموارد والتعارضات",
+      "stage": "C",
+      "depends_on": [
+        "PK08"
+      ],
+      "vision_ids": [
+        "V03",
+        "V04",
+        "V05",
+        "V21"
+      ],
+      "deliverables": [
+        "جلسات وتوافر معلم/مجموعة/مكان",
+        "كشف تعارض ونشر وجدول متعلم",
+        "استثناء وتغيير بتوقيت المؤسسة",
+        "حجز مورد مؤسسي عام بإتاحة وسعة وصيانة وإلغاء مأذون، منفصل عن timetable عند عدم ارتباطه بحصة"
+      ],
+      "excludes": "ليست شرط R1 تلقائيًا؛ لا محرك حجز عام لكل الصناعات.",
+      "acceptance": "تعارض معلم أو مكان أو مجموعة يرفض؛ DST وتاريخ اليوم المحلي وتعديل جلسة منشورة لها دليل. حجز متداخل أو مورد تحت الصيانة أو تجاوز سعة يرفض؛ سجل الحجز والإلغاء معزول بالمؤسسة.",
+      "functional_owners": [
+        "هندسة",
+        "مسؤول أكاديمي",
+        "QA"
+      ],
+      "required_inputs": [
+        "قواعد جدول وتقويم وموارد حقيقية"
+      ],
+      "design_refs": [
+        "02-institution-academics.md",
+        "13-rule-policies.md"
+      ],
+      "release_role": "OPTIONAL_BEFORE_OR_AFTER_R1",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "RF06 قبل توسيع شاشة الهيكل إلى timetable إذا أثبت التصميم تشابكًا يعوق المراجعة."
+    },
+    {
+      "id": "PK10",
+      "title": "الحضور والتكليفات والدرجات المنشورة",
+      "stage": "B",
+      "depends_on": [
+        "PK07",
+        "PK08"
+      ],
+      "vision_ids": [
+        "V03",
+        "V09",
+        "V10",
+        "V22"
+      ],
+      "deliverables": [
+        "قبول المسارات الحالية للحضور والتسليم والتصحيح",
+        "نشر نتيجة وتصحيح تاريخي",
+        "حفظ صحيح تحت الفشل والتزامن"
+      ],
+      "excludes": "لا تغيير صيغة تقييم رسمية بلا قرار ولا اعتبار source test قبول إنتاج.",
+      "acceptance": "إدخال ونشر وقراءة متطابقة للأدوار؛ صفر ليس missing؛ تصحيح ورفض cross-tenant محفوظان.",
+      "functional_owners": [
+        "هندسة",
+        "QA",
+        "مسؤول أكاديمي"
+      ],
+      "required_inputs": [
+        "قواعد التقييم والنشر",
+        "مهاجرات004/005/007 عند انطباقها"
+      ],
+      "design_refs": [
+        "04-assessment-gradebook.md",
+        "13-rule-policies.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "RF04/RF08 قبل أو أثناء تغيير محدد فقط، مع احتفاظ hooks بإبطال الطلبات وترتيب locks."
+    },
+    {
+      "id": "PK11",
+      "title": "الأسرة والعلاقات والعمر",
+      "stage": "B",
+      "depends_on": [
+        "PK03",
+        "PK08",
+        "PK10"
+      ],
+      "vision_ids": [
+        "V18"
+      ],
+      "deliverables": [
+        "ربط ولي الأمر المتحقق ومتابعة المنشور",
+        "سياسات العمر والمشاركة",
+        "سحب العلاقة مع بقاء سجل الطالب"
+      ],
+      "excludes": "لا إظهار مالية/صحة/خاص طفل لغير المؤهل ولا تواصل اجتماعي مفتوح. قيود العمر والموافقة الأساسية في PK03؛ هذه الحزمة توسع العلاقات الأسرية والمتابعة ولا تحتكر أهلية الأفراد.",
+      "acceptance": "طفل مختار فقط ورفض بعد unlink؛ استجابة قديمة لا تظهر بيانات الطفل السابق؛ سياسة العمر تطبق بالخادم.",
+      "functional_owners": [
+        "هندسة أمان",
+        "QA",
+        "مسؤول سياسة منتج"
+      ],
+      "required_inputs": [
+        "قواعد علاقة أسرية وموافقة وعمر معتمدة للأسواق والخدمات المعنية"
+      ],
+      "design_refs": [
+        "01-identity-security.md",
+        "08-user-experience.md",
+        "14-cross-domain-lifecycles.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK12",
+      "title": "مساعد AI شخصي ومؤسسي مأذون",
+      "stage": "B",
+      "depends_on": [
+        "PK03",
+        "PK05",
+        "PK06",
+        "PK07"
+      ],
+      "vision_ids": [
+        "V11"
+      ],
+      "deliverables": [
+        "أفعال شرح وتدريب ومساعدة معلم مختارة",
+        "ملكية محادثة واسترجاع مأذون",
+        "ميزانية واستخدام وحدود وفشل وتقييم جودة"
+      ],
+      "excludes": "لا إزالة requireOrg من المسار القديم ولا استخدام AI كحاكم نهائي للدرجات.",
+      "acceptance": "لا استرجاع خاص أو كشف مفاتيح؛ فشل المزود واضح؛ قياس جودة وكلفة وقيود تنفيذ قبل الإتاحة.",
+      "functional_owners": [
+        "هندسة AI",
+        "QA",
+        "مراجع تربوي",
+        "تشغيل"
+      ],
+      "required_inputs": [
+        "سقف AI",
+        "مزود مؤهل وتجربة اختبار",
+        "أفعال وتقييم معتمدان"
+      ],
+      "design_refs": [
+        "05-ai.md",
+        "14-cross-domain-lifecycles.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK13",
+      "title": "حفظ IN_APP الدائم — N1",
+      "stage": "B",
+      "depends_on": [
+        "PK02",
+        "PK03"
+      ],
+      "vision_ids": [
+        "V24"
+      ],
+      "deliverables": [
+        "جدول إشعارات وعزل مؤسسة/مستلم",
+        "حفظ بث داخل الاتصال نفسه",
+        "واجهة عدد وأخطاء وسياق صحيحة"
+      ],
+      "excludes": "لا outbox شامل أو ضمان بريد أو SMS/WhatsApp ولا جعله أول حزمة تلقائيًا.",
+      "acceptance": "معايير N01–N10 في مواصفة N1، ومنها restart وpool=1 وSQL failure وواجهة تتجاهل نتائج السياق القديم.",
+      "functional_owners": [
+        "هندسة خادم وواجهة",
+        "QA"
+      ],
+      "required_inputs": [
+        "بيئة PostgreSQL معزولة",
+        "مراجعة نطاق مواصفة N1"
+      ],
+      "design_refs": [
+        "../superpowers/specs/2026-11-07-durable-in-app-notifications-design.md",
+        "../superpowers/plans/2026-11-07-durable-in-app-notifications.md"
+      ],
+      "release_role": "R1_CANDIDATE_SUPPORT",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "PREPARED_N1_NOT_IMPLEMENTED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "RF01 غير مطلوب مسبقًا: persistence مستقلة مع بقاء db.ts adapter تطوير/اختبار؛ لا تقسيم5059 سطرًا لأجل N1."
+    },
+    {
+      "id": "PK14",
+      "title": "تدقيق دائم للأفعال الحرجة",
+      "stage": "B",
+      "depends_on": [
+        "PK02",
+        "PK03"
+      ],
+      "vision_ids": [
+        "V03",
+        "V24"
+      ],
+      "deliverables": [
+        "حصر أفعال الإصدار الحساسة",
+        "ربط الأدلة بـSQL والتاريخ",
+        "اختبار فشل/قراءة وتكامل مع فعل المصدر"
+      ],
+      "excludes": "لا إعادة بناء audit الموجود ولا الادعاء بأن كل db.logAction دائم.",
+      "acceptance": "كل فعل حساس معتمد له أثر دائم واختبار runtime لا regex فقط؛ يعرف هل فشل التدقيق يمنع الفعل أم يعاد بمحرك موثوق حسب المواصفة.",
+      "functional_owners": [
+        "هندسة أمان",
+        "QA",
+        "تشغيل"
+      ],
+      "required_inputs": [
+        "قائمة أحداث لازمة",
+        "سياسة فشل واحتفاظ ومالك مراجعة"
+      ],
+      "design_refs": [
+        "01-identity-security.md",
+        "11-operations-quality.md",
+        "19-r1-source-map.md"
+      ],
+      "release_role": "R1_CANDIDATE_SUPPORT",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "RF01/RF04 عند استبدال نقطة فعل محددة؛ لا إزالة façade أو إعادة ترتيب locks."
+    },
+    {
+      "id": "PK15",
+      "title": "اللغة والهاتف والوصول والزمن",
+      "stage": "B",
+      "depends_on": [
+        "PK06",
+        "PK10",
+        "PK11",
+        "PK12"
+      ],
+      "vision_ids": [
+        "V06",
+        "V18",
+        "V25"
+      ],
+      "deliverables": [
+        "تعريب/إنجليزية الرحلات المختارة واتجاهان",
+        "مناطق زمنية وتقويم مناسب",
+        "هاتف ولوحة مفاتيح وأدوات مساعدة واتصال ضعيف"
+      ],
+      "excludes": "لا وعد بكل لغات العالم أو Offline شامل.",
+      "acceptance": "رحلات مرشح R1 تنجح باللغتين على profile معلن؛ لا نصوص ثابتة تكسر اختيار اللغة ولا زمن يعيد تفسير تاريخ قديم.",
+      "functional_owners": [
+        "واجهة",
+        "QA وصول",
+        "محتوى وترجمة"
+      ],
+      "required_inputs": [
+        "لغات معتمدة",
+        "نصوص مترجمة ومراجعة",
+        "أجهزة/شبكات اختبار"
+      ],
+      "design_refs": [
+        "08-user-experience.md",
+        "11-operations-quality.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK16",
+      "title": "التشغيل والدعم والاستعادة والخصوصية",
+      "stage": "B",
+      "depends_on": [
+        "PK01",
+        "PK02",
+        "PK03"
+      ],
+      "vision_ids": [
+        "V18",
+        "V23",
+        "V24",
+        "V25"
+      ],
+      "deliverables": [
+        "مراقبة وحد تكلفة وخطة حادث ودعم",
+        "نسخ واستعادة مثبتة",
+        "سياسة حفظ وتصدير/حذف وطلبات مستخدم قابلة للتشغيل"
+      ],
+      "excludes": "لا افتراض فريق أو SLA أو مزود مدفوع أو امتثال عالمي مثبت.",
+      "acceptance": "restore drill آمن ومالك دعم فعلي وميزانية وحدود؛ إجراءات طلبات بيانات لا تسرب مؤسسة أخرى؛ الأداء النهائي يقبل في PK17.",
+      "functional_owners": [
+        "تشغيل",
+        "هندسة",
+        "دعم",
+        "مختص سياسة عند الحاجة"
+      ],
+      "required_inputs": [
+        "أشخاص متاحون وسقف إنفاق",
+        "سياسة سوق واحتفاظ",
+        "بيئة استعادة"
+      ],
+      "design_refs": [
+        "11-operations-quality.md",
+        "17-value-and-creator-economy.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK17",
+      "title": "قبول الإطلاق العالمي R1",
+      "stage": "B",
+      "depends_on": [
+        "PK01",
+        "PK02",
+        "PK03",
+        "PK04",
+        "PK05",
+        "PK06",
+        "PK07",
+        "PK08",
+        "PK10",
+        "PK11",
+        "PK12",
+        "PK13",
+        "PK14",
+        "PK15",
+        "PK16"
+      ],
+      "vision_ids": [
+        "V01",
+        "V02",
+        "V03",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V18",
+        "V24",
+        "V25"
+      ],
+      "deliverables": [
+        "مصفوفة إلزامي/مؤجل نهائية",
+        "أدلة CI وPreview/schema/providers/load/restore",
+        "قرار جاهزية ونشر وخطة متابعة"
+      ],
+      "excludes": "لا إطلاق تلقائي بمجرد اكتمال الوثائق أو نجاح CI.",
+      "acceptance": "كل شرط بالنطاق المعتمد له دليل SHA/بيئة ومالك؛ لا required مجهول؛ موافقة نشر مستقلة ومتابعة بعده.",
+      "functional_owners": [
+        "المالك",
+        "قيادة المنتج والهندسة",
+        "QA وتشغيل"
+      ],
+      "required_inputs": [
+        "أدلة الحزم المطلوبة",
+        "سياسة وخطة دعم",
+        "اعتماد الإصدار"
+      ],
+      "design_refs": [
+        "../global/RELEASE_GATES.md",
+        "18-product-system-and-delivery-map.md"
+      ],
+      "release_role": "R1_CANDIDATE_GATE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK18",
+      "title": "برامج الجامعة والتسجيل والسجل والتخرج",
+      "stage": "C",
+      "depends_on": [
+        "PK08",
+        "PK10",
+        "PK11"
+      ],
+      "vision_ids": [
+        "V04"
+      ],
+      "deliverables": [
+        "برنامج وخطة بإصدار وساعات ومتطلبات",
+        "تسجيل/انسحاب/انتظار وسعة",
+        "سجل وتصحيح وفحص تخرج"
+      ],
+      "excludes": "لا إعادة تسمية الصف المدرسي كجامعة ولا ادعاء اعتماد رسمي.",
+      "acceptance": "تمنع المتطلبات والدورات والتعارضات والتجاوزات غير المأذونة؛ السجل والتخرج يعكسان الخطة والإصدار والتصحيح.",
+      "functional_owners": [
+        "هندسة",
+        "خبير تعليم عال",
+        "QA"
+      ],
+      "required_inputs": [
+        "نظام أكاديمي محدد وقواعده وعينة جامعة/كلية"
+      ],
+      "design_refs": [
+        "02-institution-academics.md",
+        "13-rule-policies.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "RF02/RF06 مشروطان؛ حزم فرعية: خطة ثم تسجيل ثم سجل/تخرج؛ لا PR جامعة عملاق."
+    },
+    {
+      "id": "PK19",
+      "title": "التدريب والمهارات والتعلم مدى الحياة",
+      "stage": "C",
+      "depends_on": [
+        "PK05",
+        "PK06",
+        "PK07"
+      ],
+      "vision_ids": [
+        "V05",
+        "V19"
+      ],
+      "deliverables": [
+        "برامج قصيرة ومجموعات وأهداف مهارية",
+        "مسارات تيسير ومحو أمية/مهن حسب الشركاء",
+        "أدلة تحقق من المهارة"
+      ],
+      "excludes": "لا فصل مصطنع للنساء/الرجال كمنتجين ولا شهادة مهنية معتمدة بلا جهة.",
+      "acceptance": "برنامج حقيقي مناسب للجمهور ومراجع تربويًا؛ إنجاز ومهارة لهما دليل لا مدة مشاهدة فقط.",
+      "functional_owners": [
+        "محتوى ومدربون",
+        "هندسة",
+        "QA"
+      ],
+      "required_inputs": [
+        "طلب ومحتوى وشريك تعليمي مؤهل"
+      ],
+      "design_refs": [
+        "02-institution-academics.md",
+        "03-content-learning.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK20",
+      "title": "استوديو المحتوى ومناهج الدول",
+      "stage": "C",
+      "depends_on": [
+        "PK05",
+        "PK08"
+      ],
+      "vision_ids": [
+        "V06",
+        "V07",
+        "V09"
+      ],
+      "deliverables": [
+        "تأليف ومراجعة وترجمة",
+        "دولة/جهة/إصدار/مرحلة/مادة وأهداف",
+        "تحديث منهج وربط المحتوى وإبطال ما فقد حقه"
+      ],
+      "excludes": "لا رفع كل المناهج دون حقوق ولا ختم اعتماد وزارة افتراضي.",
+      "acceptance": "إصدار جديد لا يغير تاريخ دراسة قديم بصمت؛ النشر المأذون والترخيص ومراجع المادة قابل للتتبع.",
+      "functional_owners": [
+        "ناشر ومراجع مناهج",
+        "هندسة",
+        "QA"
+      ],
+      "required_inputs": [
+        "حقوق محتوى ومناهج محددة ومراجع مسؤول"
+      ],
+      "design_refs": [
+        "03-content-learning.md",
+        "08-user-experience.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "RF07 عند توسعة units/resources؛ المكتبة الطلابية المستخرجة في #171 تحفظ ولا يعاد بناؤها."
+    },
+    {
+      "id": "PK21",
+      "title": "شهادات الإكمال والتحقق والإبطال",
+      "stage": "C",
+      "depends_on": [
+        "PK06",
+        "PK07"
+      ],
+      "vision_ids": [
+        "V12"
+      ],
+      "deliverables": [
+        "جهة إصدار ومصدر أهلية",
+        "إصدار ثابت وتحقق عام محدود",
+        "إبطال وتصحيح دون تكرار استحقاق"
+      ],
+      "excludes": "لا اعتماد أكاديمي أو مهني خارجي بلا إثبات.",
+      "acceptance": "issuanceKey ثابت؛ الإبطال ظاهر والتحقق لا يكشف بيانات طالب غير لازمة؛ الشهادة تعكس نوعها الحقيقي.",
+      "functional_owners": [
+        "هندسة",
+        "جهة إصدار",
+        "QA"
+      ],
+      "required_inputs": [
+        "سياسة إكمال وهوية جهة",
+        "قرار اعتماد إن ادعي"
+      ],
+      "design_refs": [
+        "03-content-learning.md",
+        "14-cross-domain-lifecycles.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK22",
+      "title": "البحث والاكتشاف والتوصيات",
+      "stage": "C",
+      "depends_on": [
+        "PK05",
+        "PK06",
+        "PK03"
+      ],
+      "vision_ids": [
+        "V20"
+      ],
+      "deliverables": [
+        "بحث ومرشحات وتوصيات ملائمة",
+        "فهرسة وتحديث وسحب مأذون",
+        "إشارات جودة تعليمية"
+      ],
+      "excludes": "لا محرك بحث مدفوع أو تتبع إعلاني بلا حاجة وقرار.",
+      "acceptance": "لا نتائج خاصة أو مسحوبة؛ قياس ملاءمة واحتفاظ بحقوق المحتوى؛ لا توصية تعلم لمجرد قابلية الإدمان.",
+      "functional_owners": [
+        "هندسة",
+        "منتج ومحتوى",
+        "QA"
+      ],
+      "required_inputs": [
+        "معيار جودة وعينة استعلامات",
+        "قياس حمل"
+      ],
+      "design_refs": [
+        "03-content-learning.md",
+        "05-ai.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK23",
+      "title": "ألعاب تعليمية وأنشطة تفاعلية",
+      "stage": "D",
+      "depends_on": [
+        "PK06",
+        "PK07"
+      ],
+      "vision_ids": [
+        "V14"
+      ],
+      "deliverables": [
+        "قالب لعبة مرتبط بهدف",
+        "جلسة فرد/فريق ونتيجة قابلة للتتبع",
+        "تيسير ومقاومة تلاعب"
+      ],
+      "excludes": "لا جائزة نقدية أو شراء عملة شرطًا للعب.",
+      "acceptance": "قواعد ثابتة ونتيجة لا تتكرر بإعادة request؛ نشاط يقدم تغذية راجعة مرتبطة بالتعلم.",
+      "functional_owners": [
+        "منتج وتربية",
+        "هندسة",
+        "QA"
+      ],
+      "required_inputs": [
+        "هدف ونموذج لعبة ومحتوى وعمر مناسب"
+      ],
+      "design_refs": [
+        "06-community-competitions.md",
+        "13-rule-policies.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK24",
+      "title": "تحديات ومنافسات ونقاط غير نقدية",
+      "stage": "D",
+      "depends_on": [
+        "PK06",
+        "PK07"
+      ],
+      "vision_ids": [
+        "V15",
+        "V16"
+      ],
+      "deliverables": [
+        "مسابقة وقواعد بإصدار",
+        "فرق وترتيب وتعادل ونزاع",
+        "XP وشارات ومستويات من أحداث صحيحة"
+      ],
+      "excludes": "لا تحويل XP إلى مال ولا جائزة مالية ضمنية. المسابقة المبنية على اختبار لا تحتاج محرك ألعاب؛ المبنية على لعبة تضيف PK23.",
+      "acceptance": "احتساب مكرر/غش/تصحيح/تعادل له أثر مدقق؛ نتيجة المنافسة منفصلة عن السجل الرسمي.",
+      "functional_owners": [
+        "منتج",
+        "هندسة",
+        "إشراف نزاهة وQA"
+      ],
+      "required_inputs": [
+        "قواعد وأهلية ومراجعة ومحتوى"
+      ],
+      "design_refs": [
+        "06-community-competitions.md",
+        "13-rule-policies.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل.",
+      "conditional_dependencies": {
+        "game_based_challenge": [
+          "PK23"
+        ]
+      }
+    },
+    {
+      "id": "PK25",
+      "title": "مجتمع تعليمي بإشراف مناسب",
+      "stage": "D",
+      "depends_on": [
+        "PK03",
+        "PK05",
+        "PK11",
+        "PK16"
+      ],
+      "vision_ids": [
+        "V13",
+        "V18"
+      ],
+      "deliverables": [
+        "نشر تعليمي ومجموعات وتعليقات وعلاقات مأذونة",
+        "بلاغ وحظر ومراجعة واستئناف",
+        "حدود عمر وتواصل"
+      ],
+      "excludes": "لا بث ودردشة خاصة مفتوحة تلقائيًا ولا كشف بيانات مؤسسة.",
+      "acceptance": "قرار عمر وخصوصية مطبق؛ بلاغ يصل لمسؤول متاح؛ حظر وسحب ونزاع وتجربة إساءة استخدام مقبولة.",
+      "functional_owners": [
+        "مشرفون فعليون",
+        "هندسة أمان",
+        "QA ومنتج"
+      ],
+      "required_inputs": [
+        "قدرة إشراف وساعات استجابة",
+        "سياسات أسواق ومشاركة"
+      ],
+      "design_refs": [
+        "06-community-competitions.md",
+        "11-operations-quality.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK26",
+      "title": "اشتراكات واستحقاقات استخدام",
+      "stage": "E",
+      "depends_on": [
+        "PK39"
+      ],
+      "vision_ids": [
+        "V24"
+      ],
+      "deliverables": [
+        "عرض وخطة بإصدار وفاتورة وحالة اشتراك",
+        "تحقق دفع وفشل وتجديد واسترجاع",
+        "استحقاق مستقل عن صلاحية البيانات"
+      ],
+      "excludes": "لا مزود أو سعر معتمد بهذه الخريطة ولا حذف درجات عند تعثر الدفع.",
+      "acceptance": "webhook مكرر لا يكرر حقًا أو إيرادًا؛ عدم دفع لا يمحو السجل؛ نفس الحق لا يباع للعضو مرتين.",
+      "functional_owners": [
+        "هندسة",
+        "منتج ومالية",
+        "QA"
+      ],
+      "required_inputs": [
+        "عرض معتمد",
+        "سعر وتكلفة",
+        "مزود وأهلية سوق"
+      ],
+      "design_refs": [
+        "07-commerce-rewards.md",
+        "17-value-and-creator-economy.md"
+      ],
+      "release_role": "IF_RECURRING_R1_MOVE_BEFORE_RELEASE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK27",
+      "title": "دفتر وتسوية وصرف مشترك",
+      "stage": "E",
+      "depends_on": [
+        "PK01",
+        "PK02",
+        "PK03",
+        "PK16"
+      ],
+      "vision_ids": [
+        "V17",
+        "V24"
+      ],
+      "deliverables": [
+        "دفتر متوازن والتزام وحجز وإثبات مصدر",
+        "تسوية ونزاع وصرف",
+        "مطابقة وتعامل مع SENT/UNKNOWN"
+      ],
+      "excludes": "لا عملة افتراضية أو محفظة عامة أو تحويل XP ولا صرف بلا أهلية.",
+      "acceptance": "عملة ومعاملة متوازنتان ومنع double spend؛ لا تحرير حجز عملية مجهولة ولا payout مكرر.",
+      "functional_owners": [
+        "هندسة مالية",
+        "مسؤول مالية",
+        "QA"
+      ],
+      "required_inputs": [
+        "قرار خدمة مالية وعقود وأهلية مزود",
+        "ميزانية وسيولة وسياسة نزاع"
+      ],
+      "design_refs": [
+        "07-commerce-rewards.md",
+        "14-cross-domain-lifecycles.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK28",
+      "title": "تعليم مدفوع ودخل مقدمي المحتوى",
+      "stage": "E",
+      "depends_on": [
+        "PK05",
+        "PK27",
+        "PK39"
+      ],
+      "vision_ids": [
+        "V07",
+        "V09",
+        "V17"
+      ],
+      "deliverables": [
+        "عرض دورة/جلسة وعقد مقدمها",
+        "شراء وتسليم واسترجاع",
+        "حصة وبيان واستحقاق وصرف موثق"
+      ],
+      "excludes": "لا يشترط مجتمعًا عامًا أو جوائز ولا نسبة أو حد دخل من أمثلة الحديث.",
+      "acceptance": "كل مستحق له صفقة وعقد وحقوق وتاريخ؛ حصة المعلم والرسوم والاسترجاع لا تحتسب مرتين.",
+      "functional_owners": [
+        "منتج ومالية",
+        "محتوى",
+        "هندسة وQA"
+      ],
+      "required_inputs": [
+        "طلب مثبت",
+        "عقود وتسعير وكلفة وتحصيل/صرف مؤهل"
+      ],
+      "design_refs": [
+        "07-commerce-rewards.md",
+        "17-value-and-creator-economy.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK29",
+      "title": "رعايات وشراكات تعليمية",
+      "stage": "E",
+      "depends_on": [
+        "PK01",
+        "PK03",
+        "PK16"
+      ],
+      "vision_ids": [
+        "V17",
+        "V19",
+        "V24"
+      ],
+      "deliverables": [
+        "برنامج أو مقاعد برعاية معلنة",
+        "خدمة شريك ومخرجات وعقد",
+        "صلاحيات مستقلة وعمولة إن اعتمدت"
+      ],
+      "excludes": "لا وكالات هدايا مفروضة ولا عمولات لضم أشخاص أو السيطرة على مال الأعضاء.",
+      "acceptance": "قيمة وعقد ومصدر تمويل ومسؤولية؛ لا بيع بيانات طلاب ولا عمولة مزدوجة؛ الصرف إن وجد لا يفتح قبل PK27.",
+      "functional_owners": [
+        "شراكات",
+        "منتج ومالية",
+        "هندسة"
+      ],
+      "required_inputs": [
+        "شريك وخدمة حقيقية",
+        "عقد وقرار عمولة/تمويل عند وجوده"
+      ],
+      "design_refs": [
+        "17-value-and-creator-economy.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل.",
+      "conditional_dependencies": {
+        "partner_cash_settlement": [
+          "PK27"
+        ]
+      }
+    },
+    {
+      "id": "PK30",
+      "title": "جوائز ممولة اختيارية",
+      "stage": "E",
+      "depends_on": [
+        "PK24",
+        "PK27"
+      ],
+      "vision_ids": [
+        "V17"
+      ],
+      "deliverables": [
+        "ميزانية مخصصة وحجز قبل إعلان",
+        "أهلية وترتيب ومراجعة",
+        "تخصيص للفائز وصرف وتسوية ونزاع"
+      ],
+      "excludes": "خيار قد يستبعد؛ لا دخول مدفوع أو سحب عشوائي أو تحويل نقاط لمال بهذه الحزمة.",
+      "acceptance": "لا وعد مشترك من الميزانية نفسها ولا إعادة صرف؛ تصحيح بعد الدفع له مسار لا يمحو الدفتر.",
+      "functional_owners": [
+        "منظم ومالية",
+        "هندسة",
+        "مراجعة أهلية وQA"
+      ],
+      "required_inputs": [
+        "قرار منتج ومبرر تعليمي",
+        "تمويل مثبت",
+        "سياسة سوق وعمر ومزود"
+      ],
+      "design_refs": [
+        "07-commerce-rewards.md",
+        "14-cross-domain-lifecycles.md"
+      ],
+      "release_role": "OPTIONAL_NOT_ADOPTED",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK31",
+      "title": "تنزيل ومزامنة مؤهلة دون اتصال",
+      "stage": "F",
+      "depends_on": [
+        "PK03",
+        "PK04",
+        "PK06"
+      ],
+      "vision_ids": [
+        "V25"
+      ],
+      "deliverables": [
+        "تنزيل مرخص وتخزين جهاز",
+        "قائمة عمليات بإصدارات",
+        "مزامنة/تعارض/إبطال وصول وفق نوع السجل"
+      ],
+      "excludes": "لا last-write-wins للدرجات والحضور ولا نسخ كل الخاص للجهاز.",
+      "acceptance": "انقطاع واستئناف وتكرار وسحب صلاحيات وتعارض لها نتائج محددة؛ لا إعلان Offline قبل اجتيازها.",
+      "functional_owners": [
+        "هندسة أجهزة وخادم",
+        "QA"
+      ],
+      "required_inputs": [
+        "نوع بيانات مسموح",
+        "حقوق تنزيل",
+        "أجهزة وسيناريوهات انقطاع"
+      ],
+      "design_refs": [
+        "03-content-learning.md",
+        "12-migration-delivery.md"
+      ],
+      "release_role": "OPTIONAL_BEFORE_OR_AFTER_R1",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK32",
+      "title": "تكاملات واستيراد وتصدير مؤسسي موسع",
+      "stage": "F",
+      "depends_on": [
+        "PK03",
+        "PK08",
+        "PK16"
+      ],
+      "vision_ids": [
+        "V23"
+      ],
+      "deliverables": [
+        "تنسيق وعقد وإصدار واستيراد dry-run",
+        "تصدير مأذون ووظائف خلفية",
+        "ربط نظام محدد بمصالحة وأخطاء"
+      ],
+      "excludes": "لا API مفتوح يقرأ كل المؤسسات؛ متطلبات حقوق البيانات الأساسية لا تنتظر هذه الحزمة.",
+      "acceptance": "عينة معروفة تتنقل دون فقد/تكرار أو عبور tenant؛ فشل جزئي له تقرير وإعادة آمنة.",
+      "functional_owners": [
+        "هندسة تكامل",
+        "مسؤول مؤسسة",
+        "QA"
+      ],
+      "required_inputs": [
+        "نظام/تنسيق شريك محدد",
+        "صلاحيات ومطابقة بيانات"
+      ],
+      "design_refs": [
+        "02-institution-academics.md",
+        "11-operations-quality.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK33",
+      "title": "رسوم المؤسسة والتحصيل التعليمي",
+      "stage": "F",
+      "depends_on": [
+        "PK08",
+        "PK27"
+      ],
+      "vision_ids": [
+        "V21"
+      ],
+      "deliverables": [
+        "رسوم طالب ومنح وإعفاء وتقسيط",
+        "تخصيص تحصيل ومستندات",
+        "تقارير ومطابقة مؤسسة"
+      ],
+      "excludes": "ليست رسوم SaaS للمنصة ولا إذن حجب أو محو السجل الأكاديمي.",
+      "acceptance": "الدائن والعملة والخصم والتحصيل محددة؛ لا خلط مالية مؤسسة بأخرى أو بإيراد رتقاء.",
+      "functional_owners": [
+        "مالية مؤسسة",
+        "هندسة",
+        "QA"
+      ],
+      "required_inputs": [
+        "قواعد رسوم وعقود وسوق ومزود إن فُعل الدفع"
+      ],
+      "design_refs": [
+        "02-institution-academics.md",
+        "07-commerce-rewards.md"
+      ],
+      "release_role": "OPTIONAL_NOT_ADOPTED",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل.",
+      "conditional_dependencies": {
+        "online_collection": [
+          "PK39"
+        ]
+      }
+    },
+    {
+      "id": "PK34",
+      "title": "الموارد البشرية المؤسسية",
+      "stage": "F",
+      "depends_on": [
+        "PK08",
+        "PK03"
+      ],
+      "vision_ids": [
+        "V21"
+      ],
+      "deliverables": [
+        "ملف موظف وعقد وإجازة وصلاحيات",
+        "إجراءات مؤسسية محددة",
+        "تكامل رواتب فقط بعد دراسة مستقلة"
+      ],
+      "excludes": "لا محرك ضرائب/رواتب عالمي تلقائيًا ولا كشف بيانات موظفين للمعلمين.",
+      "acceptance": "سجل وإجراءات وأهلية حسب المؤسسة؛ بيانات حساسة محجوبة وتاريخ تغيير محفوظ.",
+      "functional_owners": [
+        "مسؤول HR",
+        "هندسة أمان وQA"
+      ],
+      "required_inputs": [
+        "طلب وقواعد مؤسسة ومراجعة سوق للجزء المعني"
+      ],
+      "design_refs": [
+        "02-institution-academics.md"
+      ],
+      "release_role": "OPTIONAL_NOT_ADOPTED",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK35",
+      "title": "مكتبة إعارة ومخزون مؤسسي",
+      "stage": "F",
+      "depends_on": [
+        "PK04",
+        "PK08"
+      ],
+      "vision_ids": [
+        "V21"
+      ],
+      "deliverables": [
+        "فهرس نسخ ومقتنيات",
+        "إعارة وإرجاع وحجز",
+        "تقارير تلف/تأخر وفق سياسة"
+      ],
+      "excludes": "لا إعادة بناء مكتبة المحتوى الرقمي ولا غرامات أو تتبع أشخاص ضمني.",
+      "acceptance": "النسخة لا تعار مرتين بالتزامن؛ الوصول والتاريخ والمؤسسة محفوظة.",
+      "functional_owners": [
+        "مسؤول مكتبة",
+        "هندسة وQA"
+      ],
+      "required_inputs": [
+        "طلب ومقتنيات وسياسة إعارة"
+      ],
+      "design_refs": [
+        "02-institution-academics.md"
+      ],
+      "release_role": "OPTIONAL_NOT_ADOPTED",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK36",
+      "title": "نقل وخدمات حرم مؤسسية",
+      "stage": "F",
+      "depends_on": [
+        "PK08",
+        "PK11",
+        "PK03"
+      ],
+      "vision_ids": [
+        "V21"
+      ],
+      "deliverables": [
+        "خدمة ومسار/اشتراك وطاقة استيعاب",
+        "تفويض ولي أمر/مشغل مناسب",
+        "تشغيل وتصعيد للمؤسسة"
+      ],
+      "excludes": "لا تتبع موقع طفل أو مزود نقل فعلي أو دفع تلقائي.",
+      "acceptance": "قبول خدمة محددة بطلب مثبت وأهلية وخصوصية ومسؤول تشغيل؛ لا تسويق تشغيل خدمات لم تثبت.",
+      "functional_owners": [
+        "مسؤول خدمات",
+        "منتج وأمان",
+        "هندسة وQA"
+      ],
+      "required_inputs": [
+        "طلب مؤسسة وقواعد خدمة وشريك إن لزم"
+      ],
+      "design_refs": [
+        "02-institution-academics.md"
+      ],
+      "release_role": "OPTIONAL_NOT_ADOPTED",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK37",
+      "title": "تحليلات تعلم وجودة مؤهلة",
+      "stage": "C",
+      "depends_on": [
+        "PK06",
+        "PK10",
+        "PK16"
+      ],
+      "vision_ids": [
+        "V22"
+      ],
+      "deliverables": [
+        "مقاييس تقدم وأداء وجودة",
+        "تعريف مقياس وإصدار ومصدر",
+        "تقارير محدودة وقرارات تحسين"
+      ],
+      "excludes": "لا قياس نقرات كأنه تحسن تعلم أو تسويق ذكاء يتنبأ بدقة غير مقاسة.",
+      "acceptance": "المقياس قابل لإعادة الحساب والتفسير دون كشف tenant/طفل؛ zero/missing والبيانات المتأخرة واضحة.",
+      "functional_owners": [
+        "تربية وتحليل",
+        "هندسة وQA"
+      ],
+      "required_inputs": [
+        "أسئلة قياس وعينة وموافقة استخدام بيانات وحدودها"
+      ],
+      "design_refs": [
+        "04-assessment-gradebook.md",
+        "11-operations-quality.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK38",
+      "title": "توسع السعة وفصل التشغيل عند القياس",
+      "stage": "F",
+      "depends_on": [
+        "PK16",
+        "PK17"
+      ],
+      "vision_ids": [
+        "V23",
+        "V24",
+        "V25"
+      ],
+      "deliverables": [
+        "قياس حمل واختناق وكلفة",
+        "تحسين query/cache/worker محدد",
+        "فصل خدمة فقط إن حقق عائدًا مثبتًا"
+      ],
+      "excludes": "لا microservices أو Redis أو إعادة كتابة مسبقة لمجرد الطموح العالمي.",
+      "acceptance": "مقارنة قبل/بعد بالحمل نفسه وأهداف معلنة وكلفة واستعادة؛ لا انخفاض أمان أو ديمومة.",
+      "functional_owners": [
+        "هندسة أداء وتشغيل",
+        "QA"
+      ],
+      "required_inputs": [
+        "قياسات فعلية",
+        "هدف وسقف إنفاق معتمدان"
+      ],
+      "design_refs": [
+        "11-operations-quality.md",
+        "12-migration-delivery.md"
+      ],
+      "release_role": "EXPANSION",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    },
+    {
+      "id": "PK39",
+      "title": "عرض تجاري وشراء واستحقاق وفوترة أساسية",
+      "stage": "E",
+      "depends_on": [
+        "PK01",
+        "PK03",
+        "PK16",
+        "PK27"
+      ],
+      "vision_ids": [
+        "V07",
+        "V17",
+        "V24"
+      ],
+      "deliverables": [
+        "عرض محدد بإصدار وسعر وحقوق استخدام",
+        "طلب شراء وفاتورة وتحقق تحصيل واسترجاع",
+        "استحقاق خدمة مستقل عن تفويض بيانات"
+      ],
+      "excludes": "لا اشتراك متكرر أو سوق صناع محتوى أو صرف أو عملة افتراضية تلقائيًا.",
+      "acceptance": "دفع موثق يمنح الحق مرة واحدة؛ webhook/retry لا يضاعف معاملة؛ فشل واسترجاع يطبقان العقد دون محو سجل تعلم.",
+      "functional_owners": [
+        "منتج ومالية",
+        "هندسة",
+        "QA"
+      ],
+      "required_inputs": [
+        "عرض وسعر وتكلفة معتمدة",
+        "أهلية قناة ومزود",
+        "عقد استرجاع"
+      ],
+      "design_refs": [
+        "07-commerce-rewards.md",
+        "17-value-and-creator-economy.md"
+      ],
+      "release_role": "IF_PAID_R1_MOVE_BEFORE_RELEASE",
+      "status": "PACKAGE_DEFINED_NOT_IMPLEMENTED",
+      "detailed_plan": "NOT_PREPARED",
+      "estimate": "UNESTIMATED_UNTIL_SOURCE_AND_RESOURCES",
+      "structural_work": "فصل أصغر حد مطلوب فقط إذا أثبت تصميم الشريحة حاجته؛ لا refactor شامل."
+    }
+  ],
+  "refactors": [
+    {
+      "id": "RF01",
+      "source_paths": [
+        "server/platform/db.ts"
+      ],
+      "packages": [
+        "PK03",
+        "PK13",
+        "PK14"
+      ],
+      "trigger": "تغيير مجال ما زال يستدعي Map/SQL في الملف أو عدم القدرة على مراجعة أثره منعزلًا.",
+      "action": "تثبيت facade ثم إخراج مجال واحد إلى persistence مملوكة؛ يظل adapter الذاكرة للاختبارات ولا تهاجر كل الأنواع دفعة واحدة.",
+      "acceptance": "اختبارات المجال والديمومة والمنع وواجهات التوافق قبل/بعد؛ N1 لا يتطلب هذا الفصل الشامل.",
+      "status": "CONDITIONAL_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RF02",
+      "source_paths": [
+        "server/platform/academicPersistence.ts"
+      ],
+      "packages": [
+        "PK05",
+        "PK08",
+        "PK09",
+        "PK18"
+      ],
+      "trigger": "تغيير قاعدة أكاديمية يتشابك مع قراءات الحضور/التسليم أو معاملة لا يمكن تتبعها.",
+      "action": "استخراج read model أو repository لمجال واحد مع facade academicPersistence محفوظة واتصال/transaction مملوك واضح.",
+      "acceptance": "نفس SQL/locks/tenant وشكل النتيجة؛ دليل التزامن والعزل والرحلات التي تستعمله.",
+      "status": "CONDITIONAL_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RF03",
+      "source_paths": [
+        "server/platform/routes/authRoutes.ts"
+      ],
+      "packages": [
+        "PK03"
+      ],
+      "trigger": "تغيير خاص بوسيلة دخول أو دعوة يتداخل مع سياق أو provider callbacks.",
+      "action": "استخراج handler محدد مع تسجيل route والترتيب والـlimiter والحراسات كما هي؛ لا تغيير token format أو مزود الهوية.",
+      "acceptance": "اختبارات الجلسة والدخول والسياق والدعوات والفشل؛ لا نقل helpers مشتركة لمجرد تقليل الأسطر.",
+      "status": "CONDITIONAL_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RF04",
+      "source_paths": [
+        "src/platform/pages/GradebookPage.tsx",
+        "server/platform/gradebookPersistence.ts"
+      ],
+      "packages": [
+        "PK10",
+        "PK14"
+      ],
+      "trigger": "تعديل نشر/تصحيح لا يمكن مراجعته دون state أو locks غير مرتبطة.",
+      "action": "فصل view أو modal أو read projection أولًا؛ container يحافظ على invalidation والنسخ، والخادم يحتفظ بترتيب الأقفال.",
+      "acceptance": "مصفوفة درجات وصفر/مفقود ونشر/تصحيح وأخطاء وrequests متأخرة وSQL integrity قبل/بعد.",
+      "status": "CONDITIONAL_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RF05",
+      "source_paths": [
+        "src/platform/services/api.ts"
+      ],
+      "packages": [
+        "PK05",
+        "PK06",
+        "PK12",
+        "PK13"
+      ],
+      "trigger": "إضافة client مجال تزيد تشابك طرق النقل ومستهلكين لا يخصهم التغيير.",
+      "action": "حد client صغير فوق request/response الحالي مع façade compatible؛ إعادة استخدام apiResponse/studentBehaviorApi المستخرجين في #171.",
+      "acceptance": "contract envelope/meta/errors والسياق والرابط الحالي؛ لا this binding مكسور أو نسخة transport جديدة.",
+      "status": "CONDITIONAL_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RF06",
+      "source_paths": [
+        "src/platform/pages/AcademicStructurePage.tsx",
+        "server/platform/routes/academicRoutes.ts",
+        "server/platform/routes/studentRoutes.ts"
+      ],
+      "packages": [
+        "PK08",
+        "PK09",
+        "PK18"
+      ],
+      "trigger": "ميزة تقويم/تسجيل/جدول تتداخل مع عدة نماذج وحراسات غير متصلة.",
+      "action": "استخراج form/view أو مجموعة routes لمجال واحد؛ تسجيل guards وترتيبها قبل الوصول للمجموعة الجديدة.",
+      "acceptance": "نفس حدود الأدوار والعلاقات والاستيراد/التسجيل والمخرجات؛ لا إعادة فصل views الطلاب المنجزة في #171.",
+      "status": "CONDITIONAL_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RF07",
+      "source_paths": [
+        "server/platform/libraryPersistence.ts"
+      ],
+      "packages": [
+        "PK05",
+        "PK20"
+      ],
+      "trigger": "تغيير حقوق/إصدار منشور يصعب عزله عن units/resources/activities الحالية.",
+      "action": "publication module مستقل، أو repository واحد إن لزم؛ قراءة مكتبة المؤسسة تبقى محمية ويعاد استخدام libraryReadModels.",
+      "acceptance": "حقوق ونشر/سحب وإصدار وعزل وربط ملفات؛ لا تغيير معنى PUBLIC_SCHOOL أو استيراد مورد خاص.",
+      "status": "CONDITIONAL_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RF08",
+      "source_paths": [
+        "src/platform/pages/LessonsManagerPage.tsx",
+        "src/platform/pages/AssignmentsPage.tsx",
+        "src/platform/pages/AttendancePage.tsx"
+      ],
+      "packages": [
+        "PK07",
+        "PK08",
+        "PK10"
+      ],
+      "trigger": "شاشة مستهدفة فيها تداخل يؤدي لتغيير بيانات/استجابة سياق قديم.",
+      "action": "استخراج جزء تفاعل واحد مع props وحالة واضحة؛ لا تفريق state عبر hooks يفقد request guards أو تزامن upload.",
+      "acceptance": "اختبارات UI وأخطاء وتنقل وبدل سياق/مقرر والطلبات المعلقة؛ لا قياس النجاح بعدد ملفات أصغر.",
+      "status": "CONDITIONAL_NOT_IMPLEMENTED"
+    }
+  ],
+  "source_inventory": [
+    {
+      "path": "server/platform/academicPersistence.ts",
+      "bytes": 79816,
+      "lines": 1472,
+      "blob_sha": "551fae701f824bd7c57dde4f00419707bf9fe3ff"
+    },
+    {
+      "path": "server/platform/db.ts",
+      "bytes": 191850,
+      "lines": 5059,
+      "blob_sha": "fac50b66a18fb87382faeef3e8d8de7592a44359"
+    },
+    {
+      "path": "server/platform/gradebookPersistence.ts",
+      "bytes": 49927,
+      "lines": 777,
+      "blob_sha": "86594a714de3131279101421924c934bca6c12dc"
+    },
+    {
+      "path": "server/platform/libraryPersistence.ts",
+      "bytes": 38030,
+      "lines": 975,
+      "blob_sha": "133e40c71c149f7d9674e18390981360c8d66fa7"
+    },
+    {
+      "path": "server/platform/routes/academicRoutes.ts",
+      "bytes": 48574,
+      "lines": 1072,
+      "blob_sha": "c0803fd33bef0df53de7ea5ba65df21956e73671"
+    },
+    {
+      "path": "server/platform/routes/authRoutes.ts",
+      "bytes": 73962,
+      "lines": 1756,
+      "blob_sha": "9172c91f50b7cb976654d8387c3f3f15cd9ce940"
+    },
+    {
+      "path": "server/platform/routes/studentRoutes.ts",
+      "bytes": 45326,
+      "lines": 862,
+      "blob_sha": "d48f1db451d303474a0593d388ce3b087c0aa52e"
+    },
+    {
+      "path": "src/platform/pages/AcademicStructurePage.tsx",
+      "bytes": 74531,
+      "lines": 1689,
+      "blob_sha": "052e14dee8c119fe9d968e9b12d0ea96be362063"
+    },
+    {
+      "path": "src/platform/pages/AssignmentsPage.tsx",
+      "bytes": 42149,
+      "lines": 921,
+      "blob_sha": "ad45bfbf0ed3b965f15aae504e79323056da7d88"
+    },
+    {
+      "path": "src/platform/pages/AttendancePage.tsx",
+      "bytes": 41422,
+      "lines": 906,
+      "blob_sha": "950e2d9bd1d021d564f6fa570f98037fbc236832"
+    },
+    {
+      "path": "src/platform/pages/GradebookPage.tsx",
+      "bytes": 73595,
+      "lines": 1482,
+      "blob_sha": "7158ca6444f71d216776613a937bea34a0ec9ec4"
+    },
+    {
+      "path": "src/platform/pages/LessonsManagerPage.tsx",
+      "bytes": 43017,
+      "lines": 766,
+      "blob_sha": "08eeaa2685709a2a4ed4e685d1e36dba679d672b"
+    },
+    {
+      "path": "src/platform/services/api.ts",
+      "bytes": 51908,
+      "lines": 1600,
+      "blob_sha": "d2cceed3424b270c009b913bf5c377c4485f7d66"
+    }
+  ]
+}
