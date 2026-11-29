@@ -168,6 +168,7 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
         timeout: 10000,
       });
       if (result.error) throw result.error;
+      if (result.status !== 0) console.error('[workflow fixture diagnostic]', { status: result.status, stdout: result.stdout, stderr: result.stderr, script });
       return result.status;
     };
     check(directory, run, files);
