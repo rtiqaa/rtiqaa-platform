@@ -1,8 +1,7 @@
-# Route all changes through the repository maintainer for review.
+# The repository maintainer owns all source and policy changes.
 * @rtiqa
 
-# Security, CI, and database changes always require maintainer review.
-.github/ @rtiqa
-src/db/ @rtiqa
-server/platform/auth/ @rtiqa
-server/platform/ @rtiqa
+# Sensitive surfaces receive explicit owner review.
+.github/** @rtiqa
+src/db/** @rtiqa
+server/platform/** @rtiqa
