@@ -4,8 +4,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-
 const preflight = fs.readFileSync('.github/workflows/production-identity-preflight.yml', 'utf8').replace(/\r\n/g, '\n');
 const migration = fs.readFileSync('.github/workflows/production-identity-migration.yml', 'utf8').replace(/\r\n/g, '\n');
 const ci = fs.readFileSync('.github/workflows/ci.yml', 'utf8').replace(/\r\n/g, '\n');
@@ -142,12 +140,8 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.copyFileSync(file, destination);
     }
-    // Rebuild the fixture's checksum manifest from the exact copied bytes. This tests
-    // the fail-closed guard independently from production's separately pinned snapshot.
-    script = script.replace(/([a-f0-9]{64})  ([A-Za-z0-9_./-]+)/g, (_match, _hash, file) => {
-      const digest = createHash('sha256').update(fs.readFileSync(path.join(directory, file))).digest('hex');
-      return `${digest}  ${file}`;
-    });
+    // Keep the workflow's reviewed SHA-256 manifest unchanged in the fixture.
+    // Recomputing it from copied files would let an unreviewed file attest to itself.
     // The positive fixture contains only the reviewed manifest. A separate
     // negative test adds unreviewed migrations and proves Production is blocked.
     if (script.includes('migration_files=')) {
@@ -168,7 +162,6 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
         timeout: 10000,
       });
       if (result.error) throw result.error;
-      if (result.status !== 0) console.error('[workflow fixture diagnostic]', { status: result.status, stdout: result.stdout, stderr: result.stderr, script });
       return result.status;
     };
     check(directory, run, files);
