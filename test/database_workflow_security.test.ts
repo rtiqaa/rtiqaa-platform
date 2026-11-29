@@ -171,9 +171,15 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
 }
 
 describe('Executable production revision verification guards', () => {
-  it('passes both complete reviewed manifests and their reviewed migration file set', () => {
+  it('fails closed when the current checkout does not match the reviewed Production manifests', () => {
+    // The checked-out repository is a later development snapshot. It must not
+    // be treated as Production-approved merely because its files are present.
+    // The fixture normalizes only the historical Git ancestor guard; the
+    // reviewed SHA-256 manifests remain byte-for-byte unchanged.
     for (const workflow of [preflight, migration]) {
-      withVerificationFixture(workflow, (_directory, run) => assert.equal(run(), 0));
+      withVerificationFixture(workflow, (_directory, run) => {
+        assert.equal(run(), 1, 'Unmatched Production inputs must block every subsequent step');
+      });
     }
   });
 
