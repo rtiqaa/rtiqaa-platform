@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git merge-base --is-ancestor c571f3206e152f1350abf8d30074e7e14e12ee63 HEAD
+          git merge-base --is-ancestor 19fb5440471d92474ab30829e219a56b49e9aa57 HEAD
           printf '%s\n' \
             'f4961a2ee5ad14b38b0ab330bccd1e7d8479deba7cc648f2662fa1bb8bda5cec  package.json' \
             '47b895af925dda8ce5b4507a65176abdaeb82a311755fd1e3618828b58680b40  package-lock.json' \
