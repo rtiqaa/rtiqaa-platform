@@ -1,7 +1,7 @@
 # GitHub repository security baseline
 
-**Repository:** `rtiqaa/rtiqaa-platform`  
-**Review date:** 2026-11-29  
+**Repository:** `rtiqaa/rtiqaa-platform`
+**Review date:** 2026-11-29
 **Reviewed branch:** `security/repository-governance` based on PR #1 head `5f05b5665aefb048edea49252dd670263741673c`
 
 This is a control register, not a claim that every GitHub account-level setting is already enabled. The available GitHub integration can inspect repository metadata, files, pull requests, and workflow runs, but it does not expose repository Settings, branch protection/ruleset, secret-scanning, or Dependabot-alert configuration APIs. Those controls must be verified in the GitHub web UI by an administrator.
