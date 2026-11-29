@@ -86,7 +86,7 @@ jobs:
           test "$GITHUB_REF" = "refs/heads/main"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$GITHUB_SHA" = "$AUTHORIZED_SHA"
-          git merge-base --is-ancestor 6f9d5822a73e701ae8bce9aef68613d4ad26bc7b HEAD
+          git merge-base --is-ancestor 19fb5440471d92474ab30829e219a56b49e9aa57 HEAD
           printf '%s\n' \
             '4682933e41655721ce4304b356f6149f4b96ea01d62017d8f0ad23196cec4107  package.json' \
             '5b987c2517709e663009d29366f23d6e1733ccdc0b23922a7ed9bcffb261b633  package-lock.json' \
@@ -160,7 +160,7 @@ jobs:
           test "$GITHUB_REF" = "refs/heads/main"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$GITHUB_SHA" = "$AUTHORIZED_SHA"
-          git merge-base --is-ancestor 6f9d5822a73e701ae8bce9aef68613d4ad26bc7b HEAD
+          git merge-base --is-ancestor 19fb5440471d92474ab30829e219a56b49e9aa57 HEAD
           printf '%s\n' \
             '4682933e41655721ce4304b356f6149f4b96ea01d62017d8f0ad23196cec4107  package.json' \
             '5b987c2517709e663009d29366f23d6e1733ccdc0b23922a7ed9bcffb261b633  package-lock.json' \
