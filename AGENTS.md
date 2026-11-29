@@ -1,4 +1,4 @@
-# Rtiqa Website — Agent Working Agreement
+# Rtiqa Platform — Agent Working Agreement
 
 Applies to all AI coding agents and contributors working in this repository.
 
