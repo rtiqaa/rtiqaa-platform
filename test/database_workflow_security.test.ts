@@ -153,14 +153,30 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
       }
     }
     const run = (sha = head) => {
+      const env = {
+        PATH: process.env.PATH,
+        GIT_DIR: gitDirectory,
+        GIT_WORK_TREE: process.cwd(),
+        GITHUB_SHA: sha,
+      };
       const result = spawnSync(resolveBashBinary(), ['--noprofile', '--norc', '-c', script], {
         cwd: directory,
-        env: { PATH: process.env.PATH, GIT_DIR: gitDirectory, GITHUB_SHA: sha },
+        env,
         encoding: 'utf8',
         timeout: 10000,
       });
       if (result.error) throw result.error;
-      if (result.status !== 0) console.error('[workflow fixture diagnostic]', { status: result.status, stdout: result.stdout, stderr: result.stderr, script });
+      if (result.status !== 0) {
+        // Re-run only the secret-free revision/checksum guard with shell tracing
+        // so a failed assertion identifies the exact failing command in CI logs.
+        const trace = spawnSync(resolveBashBinary(), ['--noprofile', '--norc', '-x', '-c', script], {
+          cwd: directory, env, encoding: 'utf8', timeout: 10000,
+        });
+        console.error('[workflow fixture diagnostic]', {
+          status: result.status, stdout: result.stdout, stderr: result.stderr,
+          trace: trace.stderr, script,
+        });
+      }
       return result.status;
     };
     check(directory, run, files);
