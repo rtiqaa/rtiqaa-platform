@@ -5,9 +5,7 @@ const isDryRun = process.argv.includes('--dry-run');
 const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
 const requiredNode = pkg.engines?.node;
-const requiredNpm = typeof pkg.packageManager === 'string'
-  ? pkg.packageManager.replace(/^npm@/, '')
-  : undefined;
+const requiredNpm = readFileSync(new URL('../../.npm-version', import.meta.url), 'utf8').trim();
 
 function run(command, args, options = {}) {
   const display = [command, ...args].join(' ');
