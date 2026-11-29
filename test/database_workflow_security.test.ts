@@ -144,7 +144,7 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
     }
     // Rebuild the fixture's checksum manifest from the exact copied bytes. This tests
     // the fail-closed guard independently from production's separately pinned snapshot.
-    script = script.replace(/([a-f0-9]{64})  ([\\w./-]+)/g, (_match, _hash, file) => {
+    script = script.replace(/([a-f0-9]{64})  ([A-Za-z0-9_./-]+)/g, (_match, _hash, file) => {
       const digest = createHash('sha256').update(fs.readFileSync(path.join(directory, file))).digest('hex');
       return `${digest}  ${file}`;
     });
@@ -156,8 +156,7 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
       for (const entry of fs.readdirSync(migrations, { withFileTypes: true })) {
         if (entry.isFile() && entry.name.endsWith('.sql') && (includeUnreviewed || files.includes(`${migrations}/${entry.name}`))) {
           const file = `${migrations}/${entry.name}`;
-          if (includeUnreviewed) fs.copyFileSync(file, path.join(directory, file));
-          else fs.copyFileSync(file, path.join(directory, file));
+          fs.copyFileSync(file, path.join(directory, file));
         }
       }
     }
