@@ -1,0 +1,8 @@
+# Route all changes through the repository maintainer for review.
+* @rtiqa
+
+# Security, CI, and database changes always require maintainer review.
+.github/ @rtiqa
+src/db/ @rtiqa
+server/platform/auth/ @rtiqa
+server/platform/ @rtiqa
