@@ -169,12 +169,18 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
       if (result.status !== 0) {
         // Re-run only the secret-free revision/checksum guard with shell tracing
         // so a failed assertion identifies the exact failing command in CI logs.
-        const trace = spawnSync(resolveBashBinary(), ['--noprofile', '--norc', '-x', '-c', script], {
+        const diagnosticScript = script.replace(
+          '| sha256sum --check --strict --status',
+          '| sha256sum --check --strict',
+        );
+        const trace = spawnSync(resolveBashBinary(), ['--noprofile', '--norc', '-x', '-c', diagnosticScript], {
           cwd: directory, env, encoding: 'utf8', timeout: 10000,
         });
         console.error('[workflow fixture diagnostic]', {
-          status: result.status, stdout: result.stdout, stderr: result.stderr,
-          trace: trace.stderr, script,
+          status: result.status,
+          diagnosticStdout: trace.stdout,
+          diagnosticStderr: trace.stderr,
+          script: diagnosticScript,
         });
       }
       return result.status;
