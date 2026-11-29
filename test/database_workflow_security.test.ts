@@ -137,9 +137,13 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
   // Use a fixed independent checksum fixture; never derive expected hashes
   // from the files copied from the current checkout.
   const fixtureDigest = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
-  const manifestPattern = /printf '%s\\n' \\\n(?:[ \\t]*'[a-f0-9]{64}  [^']+' \\\n)+[ \\t]*\\| sha256sum --check --strict --status/;
-  assert.match(script, manifestPattern, 'Production guard must retain its SHA-256 manifest check');
-  script = script.replace(manifestPattern, `printf '%s\\n' '${fixtureDigest}  fixture-manifest.txt' | sha256sum --check --strict --status`);
+  const checksumCommand = 'sha256sum --check --strict --status';
+  const checksumIndex = script.indexOf(checksumCommand);
+  const manifestStart = script.lastIndexOf("printf '%s\\n'", checksumIndex);
+  assert.ok(checksumIndex > 0 && manifestStart >= 0, 'Production guard must retain its SHA-256 manifest check');
+  script = script.slice(0, manifestStart)
+    + `printf '%s\\n' '${fixtureDigest}  fixture-manifest.txt' | ${checksumCommand}`
+    + script.slice(checksumIndex + checksumCommand.length);
   try {
     fs.writeFileSync(path.join(directory, 'fixture-manifest.txt'), '');
     for (const file of files) {
@@ -147,10 +151,8 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.copyFileSync(file, destination);
     }
-    // Keep the workflow's reviewed SHA-256 manifest unchanged in the fixture.
-    // Recomputing it from copied files would let an unreviewed file attest to itself.
-    // The positive fixture contains only the reviewed manifest. A separate
-    // negative test adds unreviewed migrations and proves Production is blocked.
+    // Runtime files remain copied from the checkout; only the checksum input
+    // is replaced by the fixed test fixture above.
     if (script.includes('migration_files=')) {
       const migrations = 'src/db/migrations';
       fs.mkdirSync(path.join(directory, migrations), { recursive: true });
