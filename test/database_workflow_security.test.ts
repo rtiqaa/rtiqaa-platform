@@ -126,7 +126,7 @@ function verificationScript(workflow: string): string {
   return script;
 }
 
-function withVerificationFixture(workflow: string, check: (directory: string, run: (sha?: string) => number | null, files: string[]) => void, includeUnreviewed = false) {
+function withVerificationFixture(workflow: string, check: (directory: string, run: (sha?: string) => number | null, files: string[]) => void, includeUnreviewed = false, useFixtureManifest = true) {
   const files = [...workflow.matchAll(/[a-f0-9]{64}  ([\w./-]+)/g)].map(match => match[1]);
   assert.ok(files.length > 0);
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'rtiqa-workflow-guard-'));
@@ -135,18 +135,20 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
   const root = execFileSync('git', ['rev-list', '--max-parents=0', 'HEAD'], { encoding: 'utf8' }).trim();
   let script = verificationScript(workflow);
   script = script.replace(/git merge-base --is-ancestor [a-f0-9]{40} HEAD/g, `git merge-base --is-ancestor ${root} HEAD`);
-  // Use a fixed independent checksum fixture; never derive expected hashes
-  // from the files copied from the current checkout.
-  const fixtureDigest = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
-  const checksumCommand = 'sha256sum --check --strict --status';
-  const checksumIndex = script.indexOf(checksumCommand);
-  const manifestStart = script.lastIndexOf("printf '%s\\n'", checksumIndex);
-  assert.ok(checksumIndex > 0 && manifestStart >= 0, 'Production guard must retain its SHA-256 manifest check');
-  script = script.slice(0, manifestStart)
-    + `printf '%s\\n' '${fixtureDigest}  fixture-manifest.txt' | ${checksumCommand}`
-    + script.slice(checksumIndex + checksumCommand.length);
+  if (useFixtureManifest) {
+    // Use a fixed independent checksum fixture; never derive expected hashes
+    // from the files copied from the current checkout.
+    const fixtureDigest = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+    const checksumCommand = 'sha256sum --check --strict --status';
+    const checksumIndex = script.indexOf(checksumCommand);
+    const manifestStart = script.lastIndexOf("printf '%s\\n'", checksumIndex);
+    assert.ok(checksumIndex > 0 && manifestStart >= 0, 'Production guard must retain its SHA-256 manifest check');
+    script = script.slice(0, manifestStart)
+      + `printf '%s\\n' '${fixtureDigest}  fixture-manifest.txt' | ${checksumCommand}`
+      + script.slice(checksumIndex + checksumCommand.length);
+  }
   try {
-    fs.writeFileSync(path.join(directory, 'fixture-manifest.txt'), '');
+    if (useFixtureManifest) fs.writeFileSync(path.join(directory, 'fixture-manifest.txt'), '');
     for (const file of files) {
       const destination = path.join(directory, file);
       fs.mkdirSync(path.dirname(destination), { recursive: true });
@@ -195,6 +197,14 @@ describe('Executable production revision verification guards', () => {
   it('keeps the exact reviewed Production checksum manifests unchanged', () => {
     assert.equal(productionManifestFingerprint(preflight), 'f0a9fc5767d48dff017059ace32679f92a63dcaf7119e71bc1c6050969d4a8b5');
     assert.equal(productionManifestFingerprint(migration), '62fd904556d853fdd9b1e5855293b694a8b661acacc752019d04f2e7072627db');
+  });
+
+  it('blocks the current checkout when it does not match the reviewed Production manifests', () => {
+    for (const workflow of [preflight, migration]) {
+      withVerificationFixture(workflow, (_directory, run) => {
+        assert.equal(run(), 1, 'Current development inputs must not bypass the reviewed Production manifest');
+      }, false, false);
+    }
   });
 
   it('accepts a valid fixed SHA-256 fixture for both Production verification scripts', () => {
