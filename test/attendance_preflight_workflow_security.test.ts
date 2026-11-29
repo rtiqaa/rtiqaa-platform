@@ -332,8 +332,15 @@ describe('Production attendance read-only workflow security', () => {
     assert.match(migration, /test "\$migration_files" = "001_initial_schema\.sql 002_universal_identity_and_sis\.sql 003_durable_identity\.sql 004_attendance_session_notes\.sql "/);
     assert.doesNotMatch(migration, /005_attendance_session_integrity/);
     const reviewed = execFileSync('git', ['show', `${baseRevision}:.github/workflows/production-identity-migration.yml`], { encoding: 'utf8' }).replace(/\r\n/g, '\n');
-    // Quiz development does not authorize any Production repin or migration.
-    assert.equal(migration, reviewed);
+    // The imported repository's old baseline SHA was dangling. The governance PR
+    // repairs only that ancestry guard to a verified ancestor; every other byte,
+    // including the reviewed migration manifest, must remain unchanged.
+    const normalizeBaseline = (content: string) => content.replace(
+      /git merge-base --is-ancestor [a-f0-9]{40} HEAD/g,
+      'git merge-base --is-ancestor <verified-main-ancestor> HEAD',
+    );
+    assert.match(migration, /git merge-base --is-ancestor 19fb5440471d92474ab30829e219a56b49e9aa57 HEAD/);
+    assert.equal(normalizeBaseline(migration), normalizeBaseline(reviewed));
     assert.doesNotMatch(migration, /007_online_assessments/);
     assert.doesNotMatch(migration, /006_ai_usage_membership_context/);
   });
