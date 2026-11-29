@@ -4,13 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 
 const preflight = fs.readFileSync('.github/workflows/production-identity-preflight.yml', 'utf8').replace(/\r\n/g, '\n');
 const migration = fs.readFileSync('.github/workflows/production-identity-migration.yml', 'utf8').replace(/\r\n/g, '\n');
 const ci = fs.readFileSync('.github/workflows/ci.yml', 'utf8').replace(/\r\n/g, '\n');
-// The repository was imported as a snapshot; tests construct an isolated manifest fixture
-// from the checked-out tree instead of relying on an unavailable pre-import commit.
 
 const resolveBashBinary = (): string => {
   if (process.platform === 'win32') {
@@ -133,21 +130,16 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'rtiqa-workflow-guard-'));
   const gitDirectory = execFileSync('git', ['rev-parse', '--absolute-git-dir'], { encoding: 'utf8' }).trim();
   const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-  const root = execFileSync('git', ['rev-list', '--max-parents=0', 'HEAD'], { encoding: 'utf8' }).trim();
-  let script = verificationScript(workflow);
-  script = script.replace(/git merge-base --is-ancestor [a-f0-9]{40} HEAD/g, `git merge-base --is-ancestor ${root} HEAD`);
+  const script = verificationScript(workflow);
   try {
     for (const file of files) {
       const destination = path.join(directory, file);
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.copyFileSync(file, destination);
     }
-    // Rebuild the fixture's checksum manifest from the exact copied bytes. This tests
-    // the fail-closed guard independently from production's separately pinned snapshot.
-    script = script.replace(/([a-f0-9]{64})  ([A-Za-z0-9_./-]+)/g, (_match, _hash, file) => {
-      const digest = createHash('sha256').update(fs.readFileSync(path.join(directory, file))).digest('hex');
-      return `${digest}  ${file}`;
-    });
+    // Keep the workflow's reviewed SHA-256 values unchanged. Recomputing expected
+    // hashes from the same copied bytes would make this test self-fulfilling and
+    // would no longer prove that Production inputs are pinned.
     // The positive fixture contains only the reviewed manifest. A separate
     // negative test adds unreviewed migrations and proves Production is blocked.
     if (script.includes('migration_files=')) {
