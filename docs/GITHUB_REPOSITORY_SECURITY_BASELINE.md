@@ -30,7 +30,8 @@ Apply these in **Repository → Settings**. Verify the resulting state after sav
 ### 1. General
 
 - Keep visibility **Public** only while public source availability is intentional.
-- Disable unnecessary features that are not actively used (for example Wikis or Projects) to reduce unmanaged surfaces.
+- Current metadata shows forking is allowed. If the owner keeps the all-rights-reserved/source-available posture, consider disabling the GitHub one-click fork feature. This is only friction: it does not prevent cloning, screenshots, or copying and is not an IP enforcement mechanism. If an approved open-source license is later adopted, keep forking enabled.
+- Current metadata shows Wiki and Projects enabled. Disable either if it is not actively used and maintained; keep Issues enabled for project tracking/security triage.
 - Keep merge methods to **Squash** and/or **Rebase** according to the team's history policy; disable merge commits if a linear history is required.
 - Do not enable automatic deletion of head branches until the owner is comfortable with the branch-retention workflow.
 
