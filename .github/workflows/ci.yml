@@ -129,7 +129,7 @@ jobs:
         run: node scripts/test-identity-postgres.mjs --quiz-guards
 
       - name: Verify PostgreSQL tenant RLS isolation with isolated container
-        run: node scripts/test-identity-postgres.mjs --rls
+        run: node scripts/test-identity-postgres.mjs test/isolated/postgres_tenant_rls_isolation.test.ts
 
       - name: Enforce complete dependency security audit
         run: npm audit --audit-level=high
