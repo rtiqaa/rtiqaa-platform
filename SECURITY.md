@@ -6,7 +6,7 @@ Rtiqa handles multi-tenant education workflows and potentially sensitive student
 
 Do not publish exploit details, credentials, personal data, or tenant-specific information in a public issue, PR, discussion, screenshot, or log.
 
-Report suspected vulnerabilities privately to the repository owner/maintainers with:
+Use GitHub's **Report a vulnerability** private advisory flow when it is enabled for this repository. If private reporting is not enabled, contact the repository owner through a verified private channel; do not create a public issue. The repository owner must enable private vulnerability reporting in Settings → Security → Advisories. Report suspected vulnerabilities with:
 
 - affected component/path;
 - impact and prerequisites;
