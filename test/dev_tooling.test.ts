@@ -25,9 +25,9 @@ describe('development bootstrap tooling', () => {
     const dockerfile = readFileSync('Dockerfile', 'utf8');
 
     assert.strictEqual(npmVersion, '11.9.0');
-    assert.match(ci, /npm install --global \\\"npm@\\$\\(cat \.npm-version\\)\\\"/);
-    assert.match(ci, /test \\\"\\$\\(npm --version\\)\\\" = \\\"\\$\\(cat \.npm-version\\)\\\"/);
-    assert.equal((dockerfile.match(/npm install --global \\\"npm@\\$\\(cat \.npm-version\\)\\\"/g) ?? []).length, 2);
+    assert.match(ci, /npm install --global "npm@\\$\\(cat \.npm-version\\)"/);
+    assert.match(ci, /test "\\$\\(npm --version\\)" = "\\$\\(cat \.npm-version\\)"/);
+    assert.equal((dockerfile.match(/npm install --global "npm@\\$\\(cat \.npm-version\\)"/g) ?? []).length, 2);
   });
 
   it('doctor reports the runtime versions required by the repository', () => {
