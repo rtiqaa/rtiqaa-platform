@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 const preflight = fs.readFileSync('.github/workflows/production-identity-preflight.yml', 'utf8').replace(/\r\n/g, '\n');
 const migration = fs.readFileSync('.github/workflows/production-identity-migration.yml', 'utf8').replace(/\r\n/g, '\n');
 const ci = fs.readFileSync('.github/workflows/ci.yml', 'utf8').replace(/\r\n/g, '\n');
@@ -179,7 +180,19 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
   }
 }
 
+function productionManifestFingerprint(workflow: string): string {
+  const entries = [...workflow.matchAll(/^\\s*'([a-f0-9]{64}  [\\w./-]+)' \\\\\\s*$/gm)]
+    .map(match => match[1]);
+  assert.ok(entries.length > 0, 'Production workflow must contain reviewed SHA-256 entries');
+  return createHash('sha256').update(entries.join('\\n')).digest('hex');
+}
+
 describe('Executable production revision verification guards', () => {
+  it('keeps the exact reviewed Production checksum manifests unchanged', () => {
+    assert.equal(productionManifestFingerprint(preflight), 'f0a9fc5767d48dff017059ace32679f92a63dcaf7119e71bc1c6050969d4a8b5');
+    assert.equal(productionManifestFingerprint(migration), '62fd904556d853fdd9b1e5855293b694a8b661acacc752019d04f2e7072627db');
+  });
+
   it('accepts a valid fixed SHA-256 fixture for both Production verification scripts', () => {
     for (const workflow of [preflight, migration]) {
       withVerificationFixture(workflow, (_directory, run) => assert.equal(run(), 0));
