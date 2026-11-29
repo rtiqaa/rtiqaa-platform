@@ -151,7 +151,7 @@ describe('Production attendance read-only workflow security', () => {
     assert.match(step('Checkout authorized revision'), /fetch-depth: 0\n          persist-credentials: false/);
     assert.match(shell('Verify checked-out revision'), /test "\$\(git rev-parse HEAD\)" = "\$GITHUB_SHA"/);
     // Use a reviewed main ancestor, allowing later squash/merge commits alike.
-    assert.match(shell('Verify checked-out revision'), /git merge-base --is-ancestor db22083475cc8c295a4a848a2188a0d63dc32d1d HEAD/);
+    assert.match(shell('Verify checked-out revision'), /git merge-base --is-ancestor 6f9d5822a73e701ae8bce9aef68613d4ad26bc7b HEAD/);
     assert.ok(workflow.indexOf('Verify checked-out revision') < workflow.indexOf('Install locked dependencies'));
   });
 
