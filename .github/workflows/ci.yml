@@ -119,6 +119,12 @@ jobs:
       - name: Verify digital library parity with isolated PostgreSQL
         run: node scripts/test-identity-postgres.mjs test/isolated/library_read_models_postgres.test.ts
 
+      - name: Verify academic read models with isolated PostgreSQL
+        run: node scripts/test-identity-postgres.mjs test/isolated/academic_read_models_postgres.test.ts
+
+      - name: Verify curriculum unit domain with isolated PostgreSQL
+        run: node scripts/test-identity-postgres.mjs test/isolated/curriculum_unit_domain_postgres.test.ts
+
       - name: Verify Task 3 quiz gradebook guards with isolated PostgreSQL
         run: node scripts/test-identity-postgres.mjs --quiz-guards
 
