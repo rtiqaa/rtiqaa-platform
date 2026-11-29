@@ -19,6 +19,9 @@ This is a control register, not a claim that every GitHub account-level setting 
 | Copyright notice | Added in this branch | No outbound license is granted |
 | Dependabot configuration | Added in this branch | Confirm alerts/security updates in Settings |
 | Code owners | Added in this branch | Confirm `@rtiqa` resolves to the intended maintainer |
+| Existing repository ruleset | One active ruleset: Copilot code review on the default branch only | It does not require PR approvals, CI checks, conversation resolution, or block force pushes/deletion |
+| Other repository features | Issues enabled; Projects and Wiki enabled; Discussions and Downloads disabled; forking allowed | Decide whether Wiki/Projects are needed and keep fork policy intentional |
+| License metadata | GitHub reports `license: null` | No license is currently selected |
 
 ## Required repository settings
 
@@ -105,6 +108,8 @@ For stronger ownership provenance:
 - Register/secure relevant Rtiqa trademarks and domains separately; repository settings cannot create trademark rights.
 
 ## Verification record
+
+The current ruleset list was readable. It contains only the active **Copilot review for default branch** rule; this is not a branch-protection ruleset. The branch-protection endpoint returned 403 to the integration, so legacy branch protection cannot be confirmed. No CI-required status checks or PR merge gates were visible in the ruleset list.
 
 The following remain **not verified** from the current integration and must not be reported as enabled until checked in GitHub Settings:
 
