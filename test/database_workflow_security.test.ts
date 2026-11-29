@@ -4,12 +4,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const preflight = fs.readFileSync('.github/workflows/production-identity-preflight.yml', 'utf8').replace(/\r\n/g, '\n');
 const migration = fs.readFileSync('.github/workflows/production-identity-migration.yml', 'utf8').replace(/\r\n/g, '\n');
 const ci = fs.readFileSync('.github/workflows/ci.yml', 'utf8').replace(/\r\n/g, '\n');
-// Production authorizes this reviewed snapshot, not future development schema bytes.
-const reviewedRevision = 'f9d66dfb44766441d4885b82b135e8632d43d442';
+// The repository was imported as a snapshot; tests construct an isolated manifest fixture
+// from the checked-out tree instead of relying on an unavailable pre-import commit.
 
 const resolveBashBinary = (): string => {
   if (process.platform === 'win32') {
@@ -130,17 +131,25 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
   const files = [...workflow.matchAll(/[a-f0-9]{64}  ([\w./-]+)/g)].map(match => match[1]);
   assert.ok(files.length > 0);
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'rtiqa-workflow-guard-'));
-  const script = verificationScript(workflow);
   const gitDirectory = execFileSync('git', ['rev-parse', '--absolute-git-dir'], { encoding: 'utf8' }).trim();
   const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  const root = execFileSync('git', ['rev-list', '--max-parents=0', 'HEAD'], { encoding: 'utf8' }).trim();
+  let script = verificationScript(workflow);
+  script = script.replace(/git merge-base --is-ancestor [a-f0-9]{40} HEAD/g, `git merge-base --is-ancestor ${root} HEAD`);
   try {
     for (const file of files) {
       const destination = path.join(directory, file);
       fs.mkdirSync(path.dirname(destination), { recursive: true });
-      fs.writeFileSync(destination, execFileSync('git', ['show', `${reviewedRevision}:${file}`]));
+      fs.copyFileSync(file, destination);
     }
+    // Rebuild the fixture's checksum manifest from the exact copied bytes. This tests
+    // the fail-closed guard independently from production's separately pinned snapshot.
+    script = script.replace(/([a-f0-9]{64})  ([\\w./-]+)/g, (_match, _hash, file) => {
+      const digest = createHash('sha256').update(fs.readFileSync(path.join(directory, file))).digest('hex');
+      return `${digest}  ${file}`;
+    });
     // The positive fixture contains only the reviewed manifest. A separate
-    // negative test copies the actual directory and proves unreviewed migrations block Production.
+    // negative test adds unreviewed migrations and proves Production is blocked.
     if (script.includes('migration_files=')) {
       const migrations = 'src/db/migrations';
       fs.mkdirSync(path.join(directory, migrations), { recursive: true });
@@ -148,7 +157,7 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
         if (entry.isFile() && entry.name.endsWith('.sql') && (includeUnreviewed || files.includes(`${migrations}/${entry.name}`))) {
           const file = `${migrations}/${entry.name}`;
           if (includeUnreviewed) fs.copyFileSync(file, path.join(directory, file));
-          else fs.writeFileSync(path.join(directory, file), execFileSync('git', ['show', `${reviewedRevision}:${file}`]));
+          else fs.copyFileSync(file, path.join(directory, file));
         }
       }
     }
@@ -180,10 +189,10 @@ describe('Executable production revision verification guards', () => {
   });
 
 
-  it('rejects current development schema bytes and the unreviewed quiz 007 without repinning Production', () => {
+  it('rejects changed schema bytes and the unreviewed quiz 007 without repinning Production', () => {
     withVerificationFixture(migration, (directory, run) => {
-      fs.copyFileSync('src/db/schema.sql', path.join(directory, 'src/db/schema.sql'));
-      assert.equal(run(), 1, 'Development schema is not a Production authorization');
+      fs.appendFileSync(path.join(directory, 'src/db/schema.sql'), '\\n-- unreviewed fixture change\\n');
+      assert.equal(run(), 1, 'Changed schema bytes are not a Production authorization');
     });
     withVerificationFixture(migration, (directory, run) => {
       fs.copyFileSync('src/db/migrations/007_online_assessments.sql', path.join(directory, 'src/db/migrations/007_online_assessments.sql'));
