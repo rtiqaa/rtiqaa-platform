@@ -1,6 +1,6 @@
 # Rtiqa Engineering Delivery Workflow
 
-**Applies to:** all human and AI contributors to `rtiqa/rtiqa-website`
+**Applies to:** all human and AI contributors to `rtiqaa/rtiqaa-platform`
 **Goal:** ship a secure, testable, auditable education platform without uncontrolled Production changes or parallel-work collisions.
 
 ## 1. Sources of truth
