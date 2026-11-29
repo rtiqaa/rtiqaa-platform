@@ -102,6 +102,8 @@ if (args.length === 1 && args[0].startsWith("--")) {
       "test/ai_conversation_persistence_postgres.test.ts",
       "test/ai_conversation_api_postgres.test.ts",
       "test/ai_usage_persistence_postgres.test.ts",
+      // Legacy pgvector/RLS integration suite is safe only in this disposable container.
+      "test/pg_integration.test.ts",
     ];
 }
 
@@ -201,7 +203,7 @@ try {
           : []),
         testFile,
       ],
-      { env, stdio: "inherit" },
+      { env: testFile === "test/pg_integration.test.ts" ? { ...env, TEST_DATABASE_URL: url } : env, stdio: "inherit" },
     );
     if (result.status !== 0) {
       process.exitCode = result.status ?? 1;
