@@ -78,8 +78,8 @@ Under **Settings → Actions → General**:
 
 ### 5. Environments and secrets
 
-- Create separate `preview` and `production` environments only when their workflows and credentials are ready.
-- Require owner approval for Production deployments.
+- Four existing production preflight/migration workflows reference the GitHub environment named `production`. The environment's existence, required reviewers, branch restrictions, and secret scope are not readable through the current integration; verify them under Settings → Environments → production rather than recreating it.
+- Require at least one trusted owner approval for Production migrations and any deployment-capable workflow. If the current single-maintainer model prevents independent approval, keep Production workflows manual and do not store live credentials in general CI.
 - Scope secrets to the minimum environment and job.
 - Prefer OIDC/short-lived credentials over long-lived cloud keys.
 - Never store student/parent data, database dumps, or Production credentials as Actions artifacts.
