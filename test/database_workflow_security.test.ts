@@ -181,10 +181,14 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
 }
 
 function productionManifestFingerprint(workflow: string): string {
-  const entries = [...workflow.matchAll(/^\\s*'([a-f0-9]{64}  [\\w./-]+)' \\\\\\s*$/gm)]
-    .map(match => match[1]);
+  const entries = workflow.split('\n').flatMap((line) => {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("'") || trimmed.charCodeAt(trimmed.length - 1) !== 92) return [];
+    const quoteEnd = trimmed.lastIndexOf("'");
+    return quoteEnd > 0 ? [trimmed.slice(1, quoteEnd)] : [];
+  });
   assert.ok(entries.length > 0, 'Production workflow must contain reviewed SHA-256 entries');
-  return createHash('sha256').update(entries.join('\\n')).digest('hex');
+  return createHash('sha256').update(entries.join('\n')).digest('hex');
 }
 
 describe('Executable production revision verification guards', () => {
