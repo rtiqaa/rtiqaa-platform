@@ -13,6 +13,7 @@ export function isAllowedApiOrigin(
   appUrl: string | undefined,
   configuredOrigins: string | undefined,
   isProduction: boolean,
+  deploymentUrl?: string,
 ): boolean {
   // Requests without Origin are same-origin, server-to-server, or non-browser requests.
   if (!origin) return true;
@@ -22,6 +23,7 @@ export function isAllowedApiOrigin(
 
   const allowed = [
     appUrl || '',
+    deploymentUrl || '',
     ...(configuredOrigins || '').split(','),
   ]
     .map((value) => value.trim())

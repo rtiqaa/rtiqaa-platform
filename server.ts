@@ -65,7 +65,13 @@ export async function createApp(options: { identityRepository?: IdentityReposito
     const origin = req.headers.origin;
     res.vary('Origin');
 
-    if (!isAllowedApiOrigin(origin, process.env.APP_URL, process.env.APP_ALLOWED_ORIGINS, process.env.NODE_ENV === 'production')) {
+    if (!isAllowedApiOrigin(
+      origin,
+      process.env.APP_URL,
+      process.env.APP_ALLOWED_ORIGINS,
+      process.env.NODE_ENV === 'production',
+      process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+    )) {
       return res.status(403).json({ success: false, error: 'ORIGIN_NOT_ALLOWED' });
     }
 

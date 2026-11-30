@@ -26,6 +26,30 @@ test('normalizes origins and rejects insecure configured production origins', ()
   assert.equal(isAllowedApiOrigin('http://app.rtiqa.com', 'http://app.rtiqa.com', undefined, true), false);
 });
 
+
+test('allows only the current Vercel deployment origin in addition to the configured app origin', () => {
+  assert.equal(
+    isAllowedApiOrigin(
+      'https://preview-123.vercel.app',
+      'https://app.rtiqa.com',
+      undefined,
+      true,
+      'https://preview-123.vercel.app',
+    ),
+    true,
+  );
+  assert.equal(
+    isAllowedApiOrigin(
+      'https://another-preview.vercel.app',
+      'https://app.rtiqa.com',
+      undefined,
+      true,
+      'https://preview-123.vercel.app',
+    ),
+    false,
+  );
+});
+
 test('allows requests without an Origin header', () => {
   assert.equal(isAllowedApiOrigin(undefined, 'https://app.rtiqa.com', undefined, true), true);
 });
