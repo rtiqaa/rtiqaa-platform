@@ -24,6 +24,7 @@ test('tenant-scoped academic year FK preserves legacy rows but rejects new cross
   const legacyTerm = `term_fk_legacy_${suffix}`;
   const rejectedTerm = `term_fk_rejected_${suffix}`;
   const validTerm = `term_fk_valid_${suffix}`;
+  const validBTerm = `term_fk_valid_b_${suffix}`;
 
   try {
     await pool.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public');
@@ -82,6 +83,11 @@ test('tenant-scoped academic year FK preserves legacy rows but rejects new cross
        VALUES ($1,$2,$3,'Valid tenant term','2026-01-01','2026-06-30')`,
       [validTerm, orgA, yearA],
     );
+    await pool.query(
+      `INSERT INTO terms (id, organization_id, academic_year_id, name, start_date, end_date)
+       VALUES ($1,$2,$3,'Valid tenant B term','2026-01-01','2026-06-30')`,
+      [validBTerm, orgB, yearB],
+    );
 
     const legacy = await pool.query('SELECT id FROM terms WHERE id = $1 AND organization_id = $2', [legacyTerm, orgA]);
     assert.equal(legacy.rowCount, 1, 'The NOT VALID rollout must preserve existing rows for explicit remediation');
@@ -96,6 +102,8 @@ test('tenant-scoped academic year FK preserves legacy rows but rejects new cross
     );
     assert.equal(preservedLegacy.rowCount, 1);
     assert.equal(preservedLegacy.rows[0].academic_year_id, yearB);
+    const deletedSameTenantTerm = await pool.query('SELECT id FROM terms WHERE id = $1', [validBTerm]);
+    assert.equal(deletedSameTenantTerm.rowCount, 0, 'Same-tenant cascade behavior must remain intact');
   } finally {
     await pool.query('DELETE FROM organizations WHERE id = ANY($1::varchar[])', [[orgA, orgB]]).catch(() => undefined);
     await pool.end();
