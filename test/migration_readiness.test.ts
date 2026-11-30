@@ -48,6 +48,8 @@ test('tenant academic relationship migration protects new term writes without va
   assert.match(migration, /FOREIGN KEY \(organization_id, academic_year_id\)/i);
   assert.match(migration, /REFERENCES academic_years \(organization_id, id\)/i);
   assert.match(migration, /NOT VALID/i);
+  assert.match(migration, /DROP CONSTRAINT IF EXISTS terms_academic_year_id_fkey/i);
+  assert.match(migration, /ON DELETE RESTRICT/i);
   assert.match(schema, /fk_terms_academic_year_tenant/i);
   assert.match(schema, /FOREIGN KEY \(organization_id, academic_year_id\)/i);
   const inventory = readFileSync('scripts/sql/r1-migration-inventory-read-only.sql', 'utf8');
