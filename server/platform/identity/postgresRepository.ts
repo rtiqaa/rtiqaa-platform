@@ -653,6 +653,7 @@ export class PostgresIdentityRepository {
     );
   }
   async addMembership(data: Omit<OrganizationMembership, "id" | "joinedAt">) {
+    if (data.role === "SUPER_ADMIN") throw new Error("INVALID_TENANT_ROLE");
     return this.transaction(
       async (repo) => {
         await repo.validateClassroom(data.classroomId, data.organizationId);
@@ -705,6 +706,7 @@ export class PostgresIdentityRepository {
     updates: Partial<OrganizationMembership>,
     organizationId?: string,
   ) {
+    if (updates.role === "SUPER_ADMIN") throw new Error("INVALID_TENANT_ROLE");
     return this.transaction(async (repo) => {
       const member = await repo.one<OrganizationMembership>(
         `SELECT * FROM organization_memberships WHERE id=$1${organizationId ? " AND organization_id=$2" : ""} FOR UPDATE`,
