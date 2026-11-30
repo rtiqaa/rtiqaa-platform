@@ -59,6 +59,22 @@ test('tenant academic relationship migration protects new term writes without va
   assert.match(inventory, /AND term_row\.organization_id <> year_row\.organization_id/);
 });
 
+test('core academic tenant migration uses scoped keys and preserves legacy rows for preflight', () => {
+  const migration = readFileSync('src/db/migrations/014_academic_core_tenant_relationships.sql', 'utf8');
+  const inventory = readFileSync('scripts/sql/r1-migration-inventory-read-only.sql', 'utf8');
+  assert.match(migration, /uq_grade_levels_org_id/);
+  assert.match(migration, /fk_classrooms_grade_level_tenant/);
+  assert.match(migration, /fk_courses_teacher_membership/);
+  assert.match(migration, /fk_teacher_assignments_course_tenant/);
+  assert.match(migration, /fk_student_enrollments_student_membership/);
+  assert.match(migration, /NOT VALID/i);
+  assert.match(migration, /ON DELETE SET NULL \(academic_year_id\)/i);
+  assert.match(inventory, /014_academic_core_tenant_relationships/);
+  assert.match(inventory, /classroom_grade_level_mismatches/);
+  assert.match(inventory, /course_teacher_membership_mismatches/);
+  assert.match(inventory, /student_enrollment_membership_mismatches/);
+});
+
 test('PR183 activity-progress and main reading-progress migrations remain separate', () => {
   const activitySql = readFileSync('src/db/migrations/012_personal_learning_progress.sql', 'utf8');
   const readingSql = readFileSync('src/db/migrations/090_personal_learning_progress.sql', 'utf8');
