@@ -143,5 +143,13 @@ FROM pg_policies
 WHERE schemaname='public' AND tablename='question_bank_items'
   AND policyname='question_bank_tenant_isolation';
 
+-- Count legacy cross-tenant term/year references before validating migration 013.
+-- A non-zero result requires an approved remediation plan; do not delete or rewrite rows here.
+SELECT count(*)::bigint AS cross_tenant_term_year_links
+FROM public.terms term_row
+JOIN public.academic_years year_row
+  ON year_row.id = term_row.academic_year_id
+WHERE term_row.organization_id <> year_row.organization_id;
+
 -- Explicit rollback even though the transaction is read only.
 ROLLBACK;
