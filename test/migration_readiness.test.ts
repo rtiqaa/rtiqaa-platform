@@ -42,6 +42,16 @@ test('full R1 production inventory is source-parity checked and read-only', () =
   assert.doesNotMatch(sql, /^\s*(?:INSERT|UPDATE|DELETE|ALTER|CREATE|DROP|TRUNCATE|GRANT|REVOKE|COMMIT)\b/im);
 });
 
+test('tenant academic relationship migration protects new term writes without validating legacy rows', () => {
+  const migration = readFileSync('src/db/migrations/013_tenant_relationship_integrity.sql', 'utf8');
+  const schema = readFileSync('src/db/schema.sql', 'utf8');
+  assert.match(migration, /FOREIGN KEY \(organization_id, academic_year_id\)/i);
+  assert.match(migration, /REFERENCES academic_years \(organization_id, id\)/i);
+  assert.match(migration, /NOT VALID/i);
+  assert.match(schema, /fk_terms_academic_year_tenant/i);
+  assert.match(schema, /FOREIGN KEY \(organization_id, academic_year_id\)/i);
+});
+
 test('PR183 activity-progress and main reading-progress migrations remain separate', () => {
   const activitySql = readFileSync('src/db/migrations/012_personal_learning_progress.sql', 'utf8');
   const readingSql = readFileSync('src/db/migrations/090_personal_learning_progress.sql', 'utf8');
