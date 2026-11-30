@@ -502,6 +502,7 @@ class PlatformDatabase {
   }
 
   addMembership(data: Omit<OrganizationMembership, 'id' | 'joinedAt'>): OrganizationMembership {
+    if (data.role === 'SUPER_ADMIN') throw new Error('INVALID_TENANT_ROLE');
     this.assertMembershipClassroom(data.classroomId, data.organizationId);
     const existing = Array.from(this.organizationMemberships.values()).find(
       m => m.userId === data.userId && m.organizationId === data.organizationId
@@ -531,6 +532,7 @@ class PlatformDatabase {
   }
 
   updateMembership(id: string, updates: Partial<OrganizationMembership>, organizationId?: string): OrganizationMembership | undefined {
+    if (updates.role === 'SUPER_ADMIN') throw new Error('INVALID_TENANT_ROLE');
     const mem = this.organizationMemberships.get(id);
     if (!mem || (organizationId && mem.organizationId !== organizationId)) return undefined;
     this.assertMembershipClassroom(updates.classroomId, mem.organizationId);
