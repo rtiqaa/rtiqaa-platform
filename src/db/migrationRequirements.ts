@@ -13,6 +13,7 @@ export const REQUIRED_MIGRATIONS = [
  '010_background_jobs',
  '011_content_publication',
  '012_personal_learning_progress',
+ '013_tenant_relationship_integrity',
  '090_personal_learning_progress',
  '091_personal_learning_events',
  '092_global_feature_interest',
