@@ -91,11 +91,13 @@ test('identity and SIS profile tenant migration binds classroom, parent, student
     'fk_parent_link_tokens_profile_tenant',
     'fk_parent_link_tokens_used_user_membership',
     'fk_parent_link_tokens_created_by_membership',
+    'ck_memberships_no_platform_super_admin',
   ]) assert.ok(migration.includes(constraint), `missing tenant constraint: ${constraint}`);
   assert.match(migration, /NOT VALID/i);
   assert.match(migration, /ON DELETE SET NULL \(classroom_id\)/i);
   assert.match(migration, /ON DELETE SET NULL \(claimed_by_user_id\)/i);
   assert.match(preflight, /BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;/);
+  assert.match(preflight, /legacy_platform_admin_memberships/);
   assert.match(preflight, /parent_student_membership_mismatches/);
   assert.match(preflight, /student_profile_relationship_mismatches/);
   assert.match(preflight, /ROLLBACK;\s*$/);
