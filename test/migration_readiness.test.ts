@@ -54,6 +54,8 @@ test('tenant academic relationship migration protects new term writes without va
   assert.match(schema, /FOREIGN KEY \(organization_id, academic_year_id\)/i);
   const inventory = readFileSync('scripts/sql/r1-migration-inventory-read-only.sql', 'utf8');
   assert.match(inventory, /cross_tenant_term_year_links/);
+  assert.match(inventory, /missing_academic_year_links/);
+  assert.match(inventory, /LEFT JOIN public\.academic_years year_row/);
   assert.match(inventory, /WHERE term_row\.organization_id <> year_row\.organization_id/);
 });
 
