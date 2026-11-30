@@ -1154,3 +1154,20 @@ BEGIN
     EXECUTE format('CREATE POLICY %I ON %I USING (organization_id = NULLIF(current_setting(''app.current_tenant_id'',true),'''')) WITH CHECK (organization_id = NULLIF(current_setting(''app.current_tenant_id'',true),''''))','tenant_isolation_' || target,target);
   END LOOP;
 END $$;
+
+-- Enforce tenant ownership on the academic year referenced by each term.
+-- The matching composite unique key is established by the online-assessment
+-- schema section above; this closes the legacy ID-only relationship.
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'terms'::regclass
+      AND conname = 'fk_terms_academic_year_tenant'
+  ) THEN
+    ALTER TABLE terms
+      ADD CONSTRAINT fk_terms_academic_year_tenant
+      FOREIGN KEY (organization_id, academic_year_id)
+      REFERENCES academic_years (organization_id, id);
+  END IF;
+END $$;
