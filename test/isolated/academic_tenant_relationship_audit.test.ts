@@ -97,6 +97,29 @@ describe('Academic tenant relationship catalog audit (read-only PostgreSQL)', ()
       assert.equal(runtimeRole.rows.length, 1, 'The audit must report the effective database role');
       assert.equal(typeof runtimeRole.rows[0].is_superuser, 'boolean');
       assert.equal(typeof runtimeRole.rows[0].bypasses_rls, 'boolean');
+
+      const policyTables = new Set(policies.rows.map((row) => row.table_name));
+      const missingPolicies = rlsTables.rows
+        .filter((row) => !policyTables.has(row.table_name))
+        .map((row) => row.table_name);
+      assert.deepEqual(missingPolicies, [], 'Every tenant-bearing table must have a catalog-visible RLS policy');
+
+      const relationshipCounts = foreignKeys.rows.reduce(
+        (counts, row) => {
+          counts[row.integrity_status] = (counts[row.integrity_status] || 0) + 1;
+          return counts;
+        },
+        {} as Record<string, number>,
+      );
+      console.log('[tenant-relationship-postgres-audit]', JSON.stringify({
+        foreignKeyCount: foreignKeys.rows.length,
+        relationshipCounts,
+        unvalidatedForeignKeys: foreignKeys.rows.filter((row) => row.constraint_validated !== true).length,
+        tenantTables: rlsTables.rows.length,
+        policyCount: policies.rows.length,
+        uniqueKeysWithOrganizationAndId: uniqueKeys.rows.filter((row) => row.contains_organization_and_id).length,
+        runtimeRole: runtimeRole.rows[0],
+      }));
     } finally {
       await client.query('ROLLBACK').catch(() => undefined);
       client.release();
