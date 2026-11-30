@@ -49,7 +49,7 @@ CREATE INDEX IF NOT EXISTS idx_academic_years_org ON academic_years(organization
 CREATE TABLE IF NOT EXISTS terms (
     id VARCHAR(64) PRIMARY KEY,
     organization_id VARCHAR(64) NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
-    academic_year_id VARCHAR(64) NOT NULL REFERENCES academic_years(id) ON DELETE CASCADE,
+    academic_year_id VARCHAR(64) NOT NULL,
     name VARCHAR(128) NOT NULL,
     start_date DATE NOT NULL,
     end_date DATE NOT NULL,
@@ -1153,4 +1153,22 @@ BEGIN
     EXECUTE format('DROP POLICY IF EXISTS %I ON %I','tenant_isolation_' || target,target);
     EXECUTE format('CREATE POLICY %I ON %I USING (organization_id = NULLIF(current_setting(''app.current_tenant_id'',true),'''')) WITH CHECK (organization_id = NULLIF(current_setting(''app.current_tenant_id'',true),''''))','tenant_isolation_' || target,target);
   END LOOP;
+END $$;
+
+-- Enforce tenant ownership on the academic year referenced by each term.
+-- The matching composite unique key is established by the online-assessment
+-- schema section above; this closes the legacy ID-only relationship.
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'terms'::regclass
+      AND conname = 'fk_terms_academic_year_tenant'
+  ) THEN
+    ALTER TABLE terms
+      ADD CONSTRAINT fk_terms_academic_year_tenant
+      FOREIGN KEY (organization_id, academic_year_id)
+      REFERENCES academic_years (organization_id, id)
+      ON DELETE CASCADE;
+  END IF;
 END $$;

@@ -36,6 +36,7 @@ WITH expected_migrations(version) AS (VALUES
   ('010_background_jobs'),
   ('011_content_publication'),
   ('012_personal_learning_progress'),
+  ('013_tenant_relationship_integrity'),
   ('090_personal_learning_progress'),
   ('091_personal_learning_events'),
   ('092_global_feature_interest')
@@ -112,6 +113,7 @@ JOIN pg_namespace n ON n.oid=c.relnamespace
 WHERE n.nspname='public' AND c.relname IN (
   'ai_usage','organization_memberships','assessment_grades','assessment_quizzes',
   'quiz_questions','quiz_attempts','quiz_attempt_answers','question_bank_items',
+  'terms',
   'personal_learning_activity_progress','personal_learning_attempts',
   'personal_learning_progress','personal_learning_events'
 )
@@ -140,6 +142,18 @@ SELECT CASE
 FROM pg_policies
 WHERE schemaname='public' AND tablename='question_bank_items'
   AND policyname='question_bank_tenant_isolation';
+
+-- Count legacy cross-tenant term/year references before validating migration 013.
+-- A non-zero result requires an approved remediation plan; do not delete or rewrite rows here.
+SELECT
+  count(*) FILTER (WHERE year_row.id IS NULL)::bigint AS missing_academic_year_links,
+  count(*) FILTER (
+    WHERE year_row.id IS NOT NULL
+      AND term_row.organization_id <> year_row.organization_id
+  )::bigint AS cross_tenant_term_year_links
+FROM public.terms term_row
+LEFT JOIN public.academic_years year_row
+  ON year_row.id = term_row.academic_year_id;
 
 -- Explicit rollback even though the transaction is read only.
 ROLLBACK;
