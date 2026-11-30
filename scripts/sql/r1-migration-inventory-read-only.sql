@@ -37,6 +37,7 @@ WITH expected_migrations(version) AS (VALUES
   ('011_content_publication'),
   ('012_personal_learning_progress'),
   ('013_tenant_relationship_integrity'),
+  ('014_academic_core_tenant_relationships'),
   ('090_personal_learning_progress'),
   ('091_personal_learning_events'),
   ('092_global_feature_interest')
@@ -154,6 +155,70 @@ SELECT
 FROM public.terms term_row
 LEFT JOIN public.academic_years year_row
   ON year_row.id = term_row.academic_year_id;
+
+-- Read-only preflight for migration 014. Each count is a legacy relationship
+-- that cannot be validated by its new tenant-scoped composite foreign key.
+SELECT
+  (SELECT count(*) FROM public.classrooms child
+   LEFT JOIN public.grade_levels parent ON parent.id = child.grade_level_id
+   WHERE parent.id IS NULL OR parent.organization_id <> child.organization_id)::bigint
+    AS classroom_grade_level_mismatches,
+  (SELECT count(*) FROM public.courses child
+   LEFT JOIN public.subjects parent ON parent.id = child.subject_id
+   WHERE parent.id IS NULL OR parent.organization_id <> child.organization_id)::bigint
+    AS course_subject_mismatches,
+  (SELECT count(*) FROM public.courses child
+   LEFT JOIN public.terms parent ON parent.id = child.term_id
+   WHERE parent.id IS NULL OR parent.organization_id <> child.organization_id)::bigint
+    AS course_term_mismatches,
+  (SELECT count(*) FROM public.courses child
+   LEFT JOIN public.classrooms parent ON parent.id = child.classroom_id
+   WHERE parent.id IS NULL OR parent.organization_id <> child.organization_id)::bigint
+    AS course_classroom_mismatches,
+  (SELECT count(*) FROM public.courses child
+   LEFT JOIN public.organization_memberships membership
+     ON membership.user_id = child.teacher_id
+    AND membership.organization_id = child.organization_id
+   WHERE membership.id IS NULL)::bigint
+    AS course_teacher_membership_mismatches,
+  (SELECT count(*) FROM public.teacher_assignments child
+   LEFT JOIN public.organization_memberships membership
+     ON membership.user_id = child.teacher_id
+    AND membership.organization_id = child.organization_id
+   WHERE membership.id IS NULL)::bigint
+    AS teacher_assignment_membership_mismatches,
+  (SELECT count(*) FROM public.teacher_assignments child
+   LEFT JOIN public.courses parent ON parent.id = child.course_id
+   WHERE child.course_id IS NOT NULL
+     AND (parent.id IS NULL OR parent.organization_id <> child.organization_id))::bigint
+    AS teacher_assignment_course_mismatches,
+  (SELECT count(*) FROM public.teacher_assignments child
+   LEFT JOIN public.subjects parent ON parent.id = child.subject_id
+   WHERE parent.id IS NULL OR parent.organization_id <> child.organization_id)::bigint
+    AS teacher_assignment_subject_mismatches,
+  (SELECT count(*) FROM public.teacher_assignments child
+   LEFT JOIN public.classrooms parent ON parent.id = child.classroom_id
+   WHERE parent.id IS NULL OR parent.organization_id <> child.organization_id)::bigint
+    AS teacher_assignment_classroom_mismatches,
+  (SELECT count(*) FROM public.teacher_assignments child
+   LEFT JOIN public.academic_years parent ON parent.id = child.academic_year_id
+   WHERE child.academic_year_id IS NOT NULL
+     AND (parent.id IS NULL OR parent.organization_id <> child.organization_id))::bigint
+    AS teacher_assignment_year_mismatches,
+  (SELECT count(*) FROM public.student_enrollments child
+   LEFT JOIN public.organization_memberships membership
+     ON membership.user_id = child.student_id
+    AND membership.organization_id = child.organization_id
+   WHERE membership.id IS NULL)::bigint
+    AS student_enrollment_membership_mismatches,
+  (SELECT count(*) FROM public.student_enrollments child
+   LEFT JOIN public.classrooms parent ON parent.id = child.classroom_id
+   WHERE parent.id IS NULL OR parent.organization_id <> child.organization_id)::bigint
+    AS student_enrollment_classroom_mismatches,
+  (SELECT count(*) FROM public.student_enrollments child
+   LEFT JOIN public.academic_years parent ON parent.id = child.academic_year_id
+   WHERE parent.id IS NULL OR parent.organization_id <> child.organization_id)::bigint
+    AS student_enrollment_year_mismatches;
 
 -- Explicit rollback even though the transaction is read only.
 ROLLBACK;
