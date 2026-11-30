@@ -118,6 +118,15 @@ describe('Academic tenant relationship catalog audit (read-only PostgreSQL)', ()
         tenantTables: rlsTables.rows.length,
         policyCount: policies.rows.length,
         uniqueKeysWithOrganizationAndId: uniqueKeys.rows.filter((row) => row.contains_organization_and_id).length,
+        idOnlyRelationships: foreignKeys.rows
+          .filter((row) => row.integrity_status === 'ID_ONLY_REVIEW_REQUIRED')
+          .map((row) => ({
+            child: row.child_table,
+            foreignKey: row.foreign_key,
+            parent: row.parent_table,
+            childColumns: row.child_columns,
+            parentColumns: row.parent_columns,
+          })),
         runtimeRole: runtimeRole.rows[0],
       }));
     } finally {
