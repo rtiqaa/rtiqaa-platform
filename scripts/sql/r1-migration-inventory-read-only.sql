@@ -38,6 +38,7 @@ WITH expected_migrations(version) AS (VALUES
   ('012_personal_learning_progress'),
   ('013_tenant_relationship_integrity'),
   ('014_academic_core_tenant_relationships'),
+  ('015_identity_sis_tenant_relationships'),
   ('090_personal_learning_progress'),
   ('091_personal_learning_events'),
   ('092_global_feature_interest')
