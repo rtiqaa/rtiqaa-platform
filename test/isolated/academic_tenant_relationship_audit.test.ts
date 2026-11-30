@@ -26,7 +26,11 @@ describe('Academic tenant relationship catalog audit (read-only PostgreSQL)', ()
   it('executes every catalog query in a read-only transaction and returns expected academic evidence', async () => {
     assert.ok(pool);
     const sql = fs.readFileSync('scripts/sql/academic-tenant-relationship-audit.sql', 'utf8');
-    const statements = sql.split(';').map((statement) => statement.trim()).filter(Boolean);
+    const statements = sql
+      .replace(/^\s*--.*$/gm, '')
+      .split(';')
+      .map((statement) => statement.trim())
+      .filter(Boolean);
     assert.equal(statements.length, 3, 'The audit must contain exactly three read-only catalog queries');
 
     const client = await pool.connect();
