@@ -130,6 +130,39 @@ for (const backend of ['memory', 'postgres'] as const) {
       assert.equal(me.body.activeContext.organizationId, fixtureData.other.id);
     });
 
+    it('rejects platform SUPER_ADMIN as an institutional membership role at the persistence boundary', async () => {
+      const f = await fixture();
+      const candidate = await repo.createUser({
+        email: `${key()}@example.test`,
+        fullName: 'Role boundary candidate',
+        role: 'PENDING',
+        isActive: true,
+      });
+      await assert.rejects(
+        async () => repo.addMembership({
+          userId: candidate.id,
+          organizationId: f.org.id,
+          role: 'SUPER_ADMIN',
+          status: 'ACTIVE',
+          isDefault: false,
+        }),
+        (error: unknown) => (error as { message?: string }).message === 'INVALID_TENANT_ROLE',
+      );
+
+      const existing = await repo.addMembership({
+        userId: candidate.id,
+        organizationId: f.org.id,
+        role: 'TEACHER',
+        status: 'ACTIVE',
+        isDefault: false,
+      });
+      await assert.rejects(
+        async () => repo.updateMembership(existing.id, { role: 'SUPER_ADMIN' }, f.org.id),
+        (error: unknown) => (error as { message?: string }).message === 'INVALID_TENANT_ROLE',
+      );
+      assert.equal((await repo.getMembership(candidate.id, f.org.id))?.role, 'TEACHER');
+    });
+
     it('keeps suspension distinct and reuses the revoked row with only newly granted role and context', async () => {
       const f = await fixture();
       await repo.updateMembership(f.member.id, { status: 'SUSPENDED' }, f.org.id);
