@@ -75,6 +75,34 @@ test('core academic tenant migration uses scoped keys and preserves legacy rows 
   assert.match(inventory, /student_enrollment_membership_mismatches/);
 });
 
+test('identity and SIS profile tenant migration binds classroom, parent, student and claim relationships', () => {
+  const migration = readFileSync('src/db/migrations/015_identity_sis_tenant_relationships.sql', 'utf8');
+  const preflight = readFileSync('scripts/sql/015-identity-sis-tenant-preflight.sql', 'utf8');
+  const inventory = readFileSync('scripts/sql/r1-migration-inventory-read-only.sql', 'utf8');
+  for (const constraint of [
+    'fk_users_classroom_tenant',
+    'fk_memberships_classroom_tenant',
+    'fk_parent_student_links_parent_membership',
+    'fk_parent_student_links_student_membership',
+    'fk_student_records_student_membership',
+    'fk_student_profiles_grade_tenant',
+    'fk_student_profiles_classroom_tenant',
+    'fk_student_profiles_claimed_user_membership',
+    'fk_parent_link_tokens_profile_tenant',
+    'fk_parent_link_tokens_used_user_membership',
+    'fk_parent_link_tokens_created_by_membership',
+  ]) assert.ok(migration.includes(constraint), `missing tenant constraint: ${constraint}`);
+  assert.match(migration, /NOT VALID/i);
+  assert.match(migration, /ON DELETE SET NULL \(classroom_id\)/i);
+  assert.match(migration, /ON DELETE SET NULL \(claimed_by_user_id\)/i);
+  assert.match(preflight, /BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;/);
+  assert.match(preflight, /parent_student_membership_mismatches/);
+  assert.match(preflight, /student_profile_relationship_mismatches/);
+  assert.match(preflight, /ROLLBACK;\s*$/);
+  assert.match(inventory, /\('015_identity_sis_tenant_relationships'\)/);
+  assert.ok(REQUIRED_MIGRATIONS.includes('015_identity_sis_tenant_relationships'));
+});
+
 test('PR183 activity-progress and main reading-progress migrations remain separate', () => {
   const activitySql = readFileSync('src/db/migrations/012_personal_learning_progress.sql', 'utf8');
   const readingSql = readFileSync('src/db/migrations/090_personal_learning_progress.sql', 'utf8');
