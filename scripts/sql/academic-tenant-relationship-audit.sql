@@ -80,10 +80,13 @@ JOIN pg_namespace ns ON ns.oid = cls.relnamespace
 JOIN pg_roles owner_role ON owner_role.oid = cls.relowner
 WHERE cls.relkind IN ('r', 'p')
   AND ns.nspname = 'public'
-  AND EXISTS (
-    SELECT 1 FROM pg_attribute
-    WHERE attrelid = cls.oid AND attname = 'organization_id'
-      AND attnum > 0 AND NOT attisdropped
+  AND (
+    cls.relname = 'organizations'
+    OR EXISTS (
+      SELECT 1 FROM pg_attribute
+      WHERE attrelid = cls.oid AND attname = 'organization_id'
+        AND attnum > 0 AND NOT attisdropped
+    )
   )
 ORDER BY cls.relname;
 
@@ -103,10 +106,13 @@ JOIN pg_namespace ns ON ns.oid = cls.relnamespace
 LEFT JOIN pg_class idx ON idx.oid = con.conindid
 WHERE con.contype IN ('p', 'u')
   AND ns.nspname = 'public'
-  AND EXISTS (
-    SELECT 1 FROM pg_attribute
-    WHERE attrelid = cls.oid AND attname = 'organization_id'
-      AND attnum > 0 AND NOT attisdropped
+  AND (
+    cls.relname = 'organizations'
+    OR EXISTS (
+      SELECT 1 FROM pg_attribute
+      WHERE attrelid = cls.oid AND attname = 'organization_id'
+        AND attnum > 0 AND NOT attisdropped
+    )
   )
 ORDER BY cls.relname, con.contype, con.conname;
 
@@ -125,11 +131,14 @@ SELECT
   policy.with_check AS with_check_expression
 FROM pg_policies policy
 WHERE policy.schemaname = 'public'
-  AND EXISTS (
-    SELECT 1 FROM pg_attribute attribute_row
-    WHERE attribute_row.attrelid = to_regclass(format('%I.%I', policy.schemaname, policy.tablename))
-      AND attribute_row.attname = 'organization_id'
-      AND attribute_row.attnum > 0 AND NOT attribute_row.attisdropped
+  AND (
+    policy.tablename = 'organizations'
+    OR EXISTS (
+      SELECT 1 FROM pg_attribute attribute_row
+      WHERE attribute_row.attrelid = to_regclass(format('%I.%I', policy.schemaname, policy.tablename))
+        AND attribute_row.attname = 'organization_id'
+        AND attribute_row.attnum > 0 AND NOT attribute_row.attisdropped
+    )
   )
 ORDER BY policy.tablename, policy.policyname;
 
