@@ -2,7 +2,7 @@
 -- Safe to run against a production database: SELECT-only, no temp objects or writes.
 -- Review output before designing or applying any constraint migration.
 
--- 1) Child -> parent relationships where both tables carry organization_id.
+-- 1) Every foreign-key relationship originating in a tenant-bearing child table.
 -- tenant_scoped_fk=true only when the FK explicitly maps child.organization_id
 -- to parent.organization_id in the same composite constraint.
 SELECT
@@ -90,20 +90,31 @@ WHERE cls.relkind IN ('r', 'p')
   )
 ORDER BY cls.relname;
 
--- 3) Existing unique keys suitable as composite FK targets.
--- A candidate target must have a unique/primary key whose ordered columns
--- include (organization_id, id); uniqueness of id alone is not a substitute
--- for an explicit tenant-scoped referenced key.
+-- 3) Unique keys that can safely serve as tenant-aware FK targets.
+-- Shows ordered key columns so reviewers can distinguish (organization_id,id)
+-- from unrelated uniqueness such as id alone or (user_id,organization_id).
 SELECT
   ns.nspname AS schema_name,
   cls.relname AS table_name,
   idx.relname AS index_name,
   con.conname AS constraint_name,
+  array_agg(key_attribute.attname ORDER BY key_column.ordinality) AS key_columns,
+  (
+    bool_or(key_attribute.attname = 'organization_id')
+    AND bool_or(key_attribute.attname = 'id')
+  ) AS contains_organization_and_id,
+  (array_agg(key_attribute.attname ORDER BY key_column.ordinality))[1:2]
+    = ARRAY['organization_id', 'id']::name[] AS starts_with_organization_id_and_id,
   pg_get_constraintdef(con.oid, true) AS definition
 FROM pg_constraint con
 JOIN pg_class cls ON cls.oid = con.conrelid
 JOIN pg_namespace ns ON ns.oid = cls.relnamespace
 LEFT JOIN pg_class idx ON idx.oid = con.conindid
+JOIN LATERAL unnest(con.conkey) WITH ORDINALITY
+  AS key_column(attnum, ordinality) ON true
+JOIN pg_attribute key_attribute
+  ON key_attribute.attrelid = cls.oid
+ AND key_attribute.attnum = key_column.attnum
 WHERE con.contype IN ('p', 'u')
   AND ns.nspname = 'public'
   AND (
@@ -114,8 +125,8 @@ WHERE con.contype IN ('p', 'u')
         AND attnum > 0 AND NOT attisdropped
     )
   )
+GROUP BY ns.nspname, cls.relname, idx.relname, con.conname, con.oid
 ORDER BY cls.relname, con.contype, con.conname;
-
 
 -- 4) RLS policy definitions for every tenant-bearing table, including policy
 -- command, roles, USING and WITH CHECK expressions. A table can have RLS enabled
