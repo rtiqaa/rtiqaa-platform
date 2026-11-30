@@ -94,6 +94,19 @@ test('tenant-scoped academic year FK preserves legacy rows but rejects new cross
     const valid = await pool.query('SELECT id FROM terms WHERE id = $1 AND organization_id = $2', [validTerm, orgA]);
     assert.equal(valid.rowCount, 1);
 
+    const crossTenantPreflight = await pool.query(`
+      SELECT
+        count(*) FILTER (WHERE year_row.id IS NULL)::integer AS missing_links,
+        count(*) FILTER (
+          WHERE year_row.id IS NOT NULL
+            AND term_row.organization_id <> year_row.organization_id
+        )::integer AS cross_tenant_links
+      FROM terms term_row
+      LEFT JOIN academic_years year_row ON year_row.id = term_row.academic_year_id
+    `);
+    assert.equal(crossTenantPreflight.rows[0].missing_links, 0);
+    assert.equal(crossTenantPreflight.rows[0].cross_tenant_links, 1);
+
     // Deleting tenant B's year must not cascade-delete tenant A's legacy term.
     await pool.query('DELETE FROM academic_years WHERE id = $1 AND organization_id = $2', [yearB, orgB]);
     const preservedLegacy = await pool.query(
@@ -102,6 +115,12 @@ test('tenant-scoped academic year FK preserves legacy rows but rejects new cross
     );
     assert.equal(preservedLegacy.rowCount, 1);
     assert.equal(preservedLegacy.rows[0].academic_year_id, yearB);
+    const orphanPreflight = await pool.query(`
+      SELECT count(*) FILTER (WHERE year_row.id IS NULL)::integer AS missing_links
+      FROM terms term_row
+      LEFT JOIN academic_years year_row ON year_row.id = term_row.academic_year_id
+    `);
+    assert.equal(orphanPreflight.rows[0].missing_links, 1, 'The preflight must expose the orphaned legacy link after its old parent is removed');
     const deletedSameTenantTerm = await pool.query('SELECT id FROM terms WHERE id = $1', [validBTerm]);
     assert.equal(deletedSameTenantTerm.rowCount, 0, 'Same-tenant cascade behavior must remain intact');
   } finally {
