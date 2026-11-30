@@ -154,7 +154,7 @@ test('identity and SIS profile composite foreign keys reject cross-tenant writes
     await assert.rejects(
       pool.query(
         'INSERT INTO organization_memberships (id,user_id,organization_id,role,status,classroom_id) VALUES ($1,$2,$3,$4,$5,$6)',
-        [id('bad_membership'), extraA, orgA, 'STUDENT', 'ACTIVE', classroomB],
+        [id('bad_membership'), newPlatformUser, orgA, 'STUDENT', 'ACTIVE', classroomB],
       ),
       (error: unknown) => (error as { code?: string }).code === '23503',
     );
