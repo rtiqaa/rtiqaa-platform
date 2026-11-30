@@ -5,6 +5,7 @@ SET LOCAL statement_timeout = '15s';
 SET LOCAL lock_timeout = '2s';
 
 SELECT
+  (SELECT count(*) FROM organization_memberships WHERE role='SUPER_ADMIN')::bigint AS legacy_platform_admin_memberships,
   (SELECT count(*) FROM users u LEFT JOIN classrooms c ON c.id=u.classroom_id
     WHERE u.classroom_id IS NOT NULL AND (c.id IS NULL OR u.organization_id IS NULL OR c.organization_id<>u.organization_id))::bigint AS user_classroom_mismatches,
   (SELECT count(*) FROM organization_memberships m LEFT JOIN classrooms c ON c.id=m.classroom_id
