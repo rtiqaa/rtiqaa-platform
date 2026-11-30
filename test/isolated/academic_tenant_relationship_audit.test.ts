@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import pg from 'pg';
+import { after, before, describe, it } from 'node:test';
+
+const databaseUrl = process.env.RTIQA_IDENTITY_TEST_DATABASE_URL;
+let pool: pg.Pool | undefined;
+
+describe('Academic tenant relationship catalog audit (read-only PostgreSQL)', () => {
+  before(async () => {
+    assert.ok(databaseUrl, 'An isolated PostgreSQL test database URL is required');
+    const target = new URL(databaseUrl);
+    assert.ok(
+      ['127.0.0.1', 'localhost', '::1'].includes(target.hostname) &&
+        target.pathname.toLowerCase().includes('test'),
+      `Refusing catalog audit against a non-loopback or non-test database: ${target.hostname}`,
+    );
+    pool = new pg.Pool({ connectionString: databaseUrl, max: 1 });
+    await pool.query('SELECT 1');
+  });
+
+  after(async () => {
+    await pool?.end();
+  });
+
+  it('executes every catalog query in a read-only transaction and returns expected academic evidence', async () => {
+    assert.ok(pool);
+    const sql = fs.readFileSync('scripts/sql/academic-tenant-relationship-audit.sql', 'utf8');
+    const statements = sql.split(';').map((statement) => statement.trim()).filter(Boolean);
+    assert.equal(statements.length, 3, 'The audit must contain exactly three read-only catalog queries');
+
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN READ ONLY');
+      const results = [];
+      for (const statement of statements) {
+        results.push(await client.query(statement));
+      }
+      await client.query('ROLLBACK');
+
+      const [foreignKeys, rlsTables, uniqueKeys] = results;
+      assert.ok(
+        foreignKeys.rows.some(
+          (row) => row.child_table === 'terms' &&
+            row.parent_table === 'academic_years' &&
+            row.tenant_scoped_fk === false &&
+            row.integrity_status === 'ID_ONLY_REVIEW_REQUIRED',
+        ),
+        'The audit must identify the legacy terms-to-academic_years ID-only relationship',
+      );
+      assert.ok(
+        rlsTables.rows.some(
+          (row) => row.table_name === 'academic_years' &&
+            typeof row.rls_enabled === 'boolean' &&
+            typeof row.rls_forced === 'boolean',
+        ),
+        'The audit must report RLS posture for academic_years',
+      );
+      assert.ok(
+        uniqueKeys.rows.some(
+          (row) => row.table_name === 'organization_memberships' &&
+            row.constraint_name === 'uq_memberships_user_org',
+        ),
+        'The audit must expose the composite membership key used for tenant-bound actor references',
+      );
+    } finally {
+      client.release();
+    }
+  });
+});
