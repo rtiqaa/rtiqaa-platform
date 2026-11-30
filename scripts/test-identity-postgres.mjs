@@ -104,6 +104,7 @@ if (args.length === 1 && args[0].startsWith("--")) {
       "test/ai_usage_persistence_postgres.test.ts",
       "test/isolated/tenant_relationship_migration_postgres.test.ts",
       "test/isolated/academic_core_tenant_relationships_postgres.test.ts",
+      "test/isolated/identity_sis_tenant_relationships_postgres.test.ts",
     ];
 }
 
