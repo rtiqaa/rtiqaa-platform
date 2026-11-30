@@ -24,15 +24,19 @@ SELECT
       AND pa.attname = 'organization_id'
   ) AS tenant_scoped_fk,
   CASE
+    WHEN parent.relname = 'organizations' AND EXISTS (
+      SELECT 1
+      FROM unnest(fk.conkey, fk.confkey) AS mapped(child_attnum, parent_attnum)
+      JOIN pg_attribute ca ON ca.attrelid = child.oid AND ca.attnum = mapped.child_attnum
+      JOIN pg_attribute pa ON pa.attrelid = parent.oid AND pa.attnum = mapped.parent_attnum
+      WHERE ca.attname = 'organization_id' AND pa.attname = 'id'
+    ) THEN 'TENANT_ROOT_REFERENCE'
     WHEN EXISTS (
       SELECT 1
-      FROM unnest(fk.conkey, fk.confkey) WITH ORDINALITY AS mapped(child_attnum, parent_attnum, ordinality)
-      JOIN pg_attribute ca
-        ON ca.attrelid = child.oid AND ca.attnum = mapped.child_attnum
-      JOIN pg_attribute pa
-        ON pa.attrelid = parent.oid AND pa.attnum = mapped.parent_attnum
-      WHERE ca.attname = 'organization_id'
-        AND pa.attname = 'organization_id'
+      FROM unnest(fk.conkey, fk.confkey) AS mapped(child_attnum, parent_attnum)
+      JOIN pg_attribute ca ON ca.attrelid = child.oid AND ca.attnum = mapped.child_attnum
+      JOIN pg_attribute pa ON pa.attrelid = parent.oid AND pa.attnum = mapped.parent_attnum
+      WHERE ca.attname = 'organization_id' AND pa.attname = 'organization_id'
     ) THEN 'TENANT_SCOPED'
     ELSE 'ID_ONLY_REVIEW_REQUIRED'
   END AS integrity_status,
@@ -54,11 +58,6 @@ WHERE fk.contype = 'f'
   AND EXISTS (
     SELECT 1 FROM pg_attribute
     WHERE attrelid = child.oid AND attname = 'organization_id'
-      AND attnum > 0 AND NOT attisdropped
-  )
-  AND EXISTS (
-    SELECT 1 FROM pg_attribute
-    WHERE attrelid = parent.oid AND attname = 'organization_id'
       AND attnum > 0 AND NOT attisdropped
   )
 GROUP BY child_ns.nspname, child.relname, fk.conname, parent_ns.nspname,
@@ -110,3 +109,53 @@ WHERE con.contype IN ('p', 'u')
       AND attnum > 0 AND NOT attisdropped
   )
 ORDER BY cls.relname, con.contype, con.conname;
+
+
+-- 4) RLS policy definitions for every tenant-bearing table, including policy
+-- command, roles, USING and WITH CHECK expressions. A table can have RLS enabled
+-- but still be unsafe if its policy is absent or incomplete.
+SELECT
+  policy.schemaname AS schema_name,
+  policy.tablename AS table_name,
+  policy.policyname,
+  policy.permissive,
+  policy.roles,
+  policy.cmd,
+  policy.qual AS using_expression,
+  policy.with_check AS with_check_expression
+FROM pg_policies policy
+WHERE policy.schemaname = 'public'
+  AND EXISTS (
+    SELECT 1 FROM pg_attribute attribute_row
+    WHERE attribute_row.attrelid = to_regclass(format('%I.%I', policy.schemaname, policy.tablename))
+      AND attribute_row.attname = 'organization_id'
+      AND attribute_row.attnum > 0 AND NOT attribute_row.attisdropped
+  )
+ORDER BY policy.tablename, policy.policyname;
+
+-- 5) Effective role identity and table privileges for the CURRENT connection.
+-- This only proves runtime posture when executed using the actual application
+-- database role; running as an owner/superuser is diagnostic, not certification.
+SELECT
+  current_user AS current_role,
+  session_user AS session_role,
+  role_row.rolsuper AS is_superuser,
+  role_row.rolbypassrls AS bypasses_rls,
+  count(*) FILTER (WHERE has_table_privilege(current_user, cls.oid, 'SELECT')) AS tenant_tables_selectable,
+  count(*) FILTER (WHERE has_table_privilege(current_user, cls.oid, 'INSERT')) AS tenant_tables_insertable,
+  count(*) FILTER (WHERE has_table_privilege(current_user, cls.oid, 'UPDATE')) AS tenant_tables_updatable,
+  count(*) FILTER (WHERE has_table_privilege(current_user, cls.oid, 'DELETE')) AS tenant_tables_deletable,
+  count(*) FILTER (WHERE cls.relowner = role_row.oid) AS tenant_tables_owned
+FROM pg_roles role_row
+CROSS JOIN pg_class cls
+JOIN pg_namespace ns ON ns.oid = cls.relnamespace
+WHERE role_row.rolname = current_user
+  AND cls.relkind IN ('r', 'p')
+  AND ns.nspname = 'public'
+  AND EXISTS (
+    SELECT 1 FROM pg_attribute attribute_row
+    WHERE attribute_row.attrelid = cls.oid
+      AND attribute_row.attname = 'organization_id'
+      AND attribute_row.attnum > 0 AND NOT attribute_row.attisdropped
+  )
+GROUP BY role_row.rolname, role_row.rolsuper, role_row.rolbypassrls;
