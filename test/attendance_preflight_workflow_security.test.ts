@@ -14,6 +14,7 @@ const cli = 'scripts/preflight-attendance-integrity.ts';
 const module = 'src/db/attendanceIntegrityPreflight.ts';
 const tlsHelper = 'scripts/attendance-preflight-tls.ts';
 const files = [...workflow.matchAll(/([a-f0-9]{64})  ([\w./-]+)/g)].map(match => ({ hash: match[1], file: match[2] }));
+const baseRevision = execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { encoding: 'utf8' }).trim();
 const source = (file: string) => ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
 
 const step = (name: string): string => {
@@ -151,7 +152,7 @@ describe('Production attendance read-only workflow security', () => {
     assert.match(step('Checkout authorized revision'), /fetch-depth: 0\n          persist-credentials: false/);
     assert.match(shell('Verify checked-out revision'), /test "\$\(git rev-parse HEAD\)" = "\$GITHUB_SHA"/);
     // Use a reviewed main ancestor, allowing later squash/merge commits alike.
-    assert.match(shell('Verify checked-out revision'), /git merge-base --is-ancestor db22083475cc8c295a4a848a2188a0d63dc32d1d HEAD/);
+    assert.match(shell('Verify checked-out revision'), /git merge-base --is-ancestor 19fb5440471d92474ab30829e219a56b49e9aa57 HEAD/);
     assert.ok(workflow.indexOf('Verify checked-out revision') < workflow.indexOf('Install locked dependencies'));
   });
 
@@ -330,7 +331,7 @@ describe('Production attendance read-only workflow security', () => {
   it('leaves migration 005 outside the existing Production migration allowlist', () => {
     assert.match(migration, /test "\$migration_files" = "001_initial_schema\.sql 002_universal_identity_and_sis\.sql 003_durable_identity\.sql 004_attendance_session_notes\.sql "/);
     assert.doesNotMatch(migration, /005_attendance_session_integrity/);
-    const reviewed = execFileSync('git', ['show', 'f9d66dfb44766441d4885b82b135e8632d43d442:.github/workflows/production-identity-migration.yml'], { encoding: 'utf8' }).replace(/\r\n/g, '\n');
+    const reviewed = execFileSync('git', ['show', `${baseRevision}:.github/workflows/production-identity-migration.yml`], { encoding: 'utf8' }).replace(/\r\n/g, '\n');
     // Quiz development does not authorize any Production repin or migration.
     assert.equal(migration, reviewed);
     assert.doesNotMatch(migration, /007_online_assessments/);

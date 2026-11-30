@@ -44,10 +44,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git merge-base --is-ancestor db22083475cc8c295a4a848a2188a0d63dc32d1d HEAD
+          git merge-base --is-ancestor 19fb5440471d92474ab30829e219a56b49e9aa57 HEAD
           printf '%s\n' \
-            'ce0f9f38ff322663aedd07d22983b9a63f1ab985ef9ea77b1a2f16d75e9215f0  package.json' \
-            '5b987c2517709e663009d29366f23d6e1733ccdc0b23922a7ed9bcffb261b633  package-lock.json' \
+            '4682933e41655721ce4304b356f6149f4b96ea01d62017d8f0ad23196cec4107  package.json' \
+            '87a810dce6aec38d323c5c17bcd48c730fd33f2cc86df74d6171e9fb0ca0af66  package-lock.json' \
             '13074b825e7713db417e4f8fe698e7f82376022e9d63ed6b9216ffda543e5eca  tsconfig.json' \
             'edac24ebfc02f594a8b7e3eb81e7e295d343eb84d8d5b4afe9fcae02edb64968  scripts/preflight-attendance-integrity.ts' \
             'c749cf5e78484a6aa83bc1a2e1dbe191d56fca620a6c853cdf9c11e09d9a6df2  src/db/attendanceIntegrityPreflight.ts' \

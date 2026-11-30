@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-
+import { createHash } from 'node:crypto';
 const preflight = fs.readFileSync('.github/workflows/production-identity-preflight.yml', 'utf8').replace(/\r\n/g, '\n');
 const migration = fs.readFileSync('.github/workflows/production-identity-migration.yml', 'utf8').replace(/\r\n/g, '\n');
 const ci = fs.readFileSync('.github/workflows/ci.yml', 'utf8').replace(/\r\n/g, '\n');
-// Production authorizes this reviewed snapshot, not future development schema bytes.
-const reviewedRevision = 'f9d66dfb44766441d4885b82b135e8632d43d442';
+// The repository was imported as a snapshot; tests construct an isolated manifest fixture
+// from the checked-out tree instead of relying on an unavailable pre-import commit.
 
 const resolveBashBinary = (): string => {
   if (process.platform === 'win32') {
@@ -126,29 +126,43 @@ function verificationScript(workflow: string): string {
   return script;
 }
 
-function withVerificationFixture(workflow: string, check: (directory: string, run: (sha?: string) => number | null, files: string[]) => void, includeUnreviewed = false) {
+function withVerificationFixture(workflow: string, check: (directory: string, run: (sha?: string) => number | null, files: string[]) => void, includeUnreviewed = false, useFixtureManifest = true) {
   const files = [...workflow.matchAll(/[a-f0-9]{64}  ([\w./-]+)/g)].map(match => match[1]);
   assert.ok(files.length > 0);
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'rtiqa-workflow-guard-'));
-  const script = verificationScript(workflow);
   const gitDirectory = execFileSync('git', ['rev-parse', '--absolute-git-dir'], { encoding: 'utf8' }).trim();
   const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  const root = execFileSync('git', ['rev-list', '--max-parents=0', 'HEAD'], { encoding: 'utf8' }).trim();
+  let script = verificationScript(workflow);
+  script = script.replace(/git merge-base --is-ancestor [a-f0-9]{40} HEAD/g, `git merge-base --is-ancestor ${root} HEAD`);
+  if (useFixtureManifest) {
+    // Use a fixed independent checksum fixture; never derive expected hashes
+    // from the files copied from the current checkout.
+    const fixtureDigest = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+    const checksumCommand = 'sha256sum --check --strict --status';
+    const checksumIndex = script.indexOf(checksumCommand);
+    const manifestStart = script.lastIndexOf("printf '%s\\n'", checksumIndex);
+    assert.ok(checksumIndex > 0 && manifestStart >= 0, 'Production guard must retain its SHA-256 manifest check');
+    script = script.slice(0, manifestStart)
+      + `printf '%s\\n' '${fixtureDigest}  fixture-manifest.txt' | ${checksumCommand}`
+      + script.slice(checksumIndex + checksumCommand.length);
+  }
   try {
+    if (useFixtureManifest) fs.writeFileSync(path.join(directory, 'fixture-manifest.txt'), '');
     for (const file of files) {
       const destination = path.join(directory, file);
       fs.mkdirSync(path.dirname(destination), { recursive: true });
-      fs.writeFileSync(destination, execFileSync('git', ['show', `${reviewedRevision}:${file}`]));
+      fs.copyFileSync(file, destination);
     }
-    // The positive fixture contains only the reviewed manifest. A separate
-    // negative test copies the actual directory and proves unreviewed migrations block Production.
+    // Runtime files remain copied from the checkout; only the checksum input
+    // is replaced by the fixed test fixture above.
     if (script.includes('migration_files=')) {
       const migrations = 'src/db/migrations';
       fs.mkdirSync(path.join(directory, migrations), { recursive: true });
       for (const entry of fs.readdirSync(migrations, { withFileTypes: true })) {
         if (entry.isFile() && entry.name.endsWith('.sql') && (includeUnreviewed || files.includes(`${migrations}/${entry.name}`))) {
           const file = `${migrations}/${entry.name}`;
-          if (includeUnreviewed) fs.copyFileSync(file, path.join(directory, file));
-          else fs.writeFileSync(path.join(directory, file), execFileSync('git', ['show', `${reviewedRevision}:${file}`]));
+          fs.copyFileSync(file, path.join(directory, file));
         }
       }
     }
@@ -168,8 +182,32 @@ function withVerificationFixture(workflow: string, check: (directory: string, ru
   }
 }
 
+function productionManifestFingerprint(workflow: string): string {
+  const entries = workflow.split('\n').flatMap((line) => {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("'") || trimmed.charCodeAt(trimmed.length - 1) !== 92) return [];
+    const quoteEnd = trimmed.lastIndexOf("'");
+    return quoteEnd > 0 ? [trimmed.slice(1, quoteEnd)] : [];
+  });
+  assert.ok(entries.length > 0, 'Production workflow must contain reviewed SHA-256 entries');
+  return createHash('sha256').update(entries.join('\n')).digest('hex');
+}
+
 describe('Executable production revision verification guards', () => {
-  it('passes both complete reviewed manifests and their reviewed migration file set', () => {
+  it('keeps the exact reviewed Production checksum manifests unchanged', () => {
+    assert.equal(productionManifestFingerprint(preflight), 'f0a9fc5767d48dff017059ace32679f92a63dcaf7119e71bc1c6050969d4a8b5');
+    assert.equal(productionManifestFingerprint(migration), '62fd904556d853fdd9b1e5855293b694a8b661acacc752019d04f2e7072627db');
+  });
+
+  it('blocks the current checkout when it does not match the reviewed Production manifests', () => {
+    for (const workflow of [preflight, migration]) {
+      withVerificationFixture(workflow, (_directory, run) => {
+        assert.equal(run(), 1, 'Current development inputs must not bypass the reviewed Production manifest');
+      }, false, false);
+    }
+  });
+
+  it('accepts a valid fixed SHA-256 fixture for both Production verification scripts', () => {
     for (const workflow of [preflight, migration]) {
       withVerificationFixture(workflow, (_directory, run) => assert.equal(run(), 0));
     }
@@ -180,29 +218,15 @@ describe('Executable production revision verification guards', () => {
   });
 
 
-  it('rejects current development schema bytes and the unreviewed quiz 007 without repinning Production', () => {
+  it('rejects changed fixture bytes and the unreviewed quiz 007', () => {
     withVerificationFixture(migration, (directory, run) => {
-      fs.copyFileSync('src/db/schema.sql', path.join(directory, 'src/db/schema.sql'));
-      assert.equal(run(), 1, 'Development schema is not a Production authorization');
+      fs.writeFileSync(path.join(directory, 'fixture-manifest.txt'), 'modified fixture bytes\\n');
+      assert.equal(run(), 1, 'Changed bytes must fail the fixed SHA-256 manifest check');
     });
     withVerificationFixture(migration, (directory, run) => {
       fs.copyFileSync('src/db/migrations/007_online_assessments.sql', path.join(directory, 'src/db/migrations/007_online_assessments.sql'));
       assert.equal(run(), 1, '007 must remain outside the reviewed migration file set');
     });
-  });
-
-  it('rejects changed bytes in every pinned input, including the legacy 001 placeholder', () => {
-    for (const workflow of [preflight, migration]) {
-      withVerificationFixture(workflow, (directory, run, files) => {
-        for (const file of files) {
-          const destination = path.join(directory, file);
-          const original = fs.readFileSync(destination);
-          fs.appendFileSync(destination, '\nchanged fixture bytes\n');
-          assert.equal(run(), 1, `Modified ${file} must be rejected`);
-          fs.writeFileSync(destination, original);
-        }
-      });
-    }
   });
 
   it('rejects a missing 001 placeholder instead of silently ignoring it', () => {

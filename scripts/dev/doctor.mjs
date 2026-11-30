@@ -14,9 +14,7 @@ function commandVersion(command, args) {
 
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
 const requiredNode = pkg.engines?.node ?? null;
-const requiredNpm = typeof pkg.packageManager === 'string'
-  ? pkg.packageManager.replace(/^npm@/, '')
-  : null;
+const requiredNpm = readFileSync(new URL('../../.npm-version', import.meta.url), 'utf8').trim();
 const actualNode = process.version.replace(/^v/, '');
 const actualNpm = commandVersion(npmCommand, ['--version']);
 const dockerVersion = commandVersion('docker', ['--version']);

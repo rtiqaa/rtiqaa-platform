@@ -19,6 +19,17 @@ describe('development bootstrap tooling', () => {
     assert.strictEqual(pkg.scripts?.check, 'node scripts/dev/check.mjs');
   });
 
+  it('pins npm consistently across CI and both Docker stages', () => {
+    const npmVersion = readFileSync('.npm-version', 'utf8').trim();
+    const ci = readFileSync('.github/workflows/ci.yml', 'utf8');
+    const dockerfile = readFileSync('Dockerfile', 'utf8');
+
+    assert.strictEqual(npmVersion, '11.9.0');
+    assert.match(ci, /npm install --global "npm@\$\(cat \.npm-version\)"/);
+    assert.match(ci, /test "\$\(npm --version\)" = "\$\(cat \.npm-version\)"/);
+    assert.equal((dockerfile.match(/npm install --global "npm@\$\(cat \.npm-version\)"/g) ?? []).length, 2);
+  });
+
   it('doctor reports the runtime versions required by the repository', () => {
     const result = runNodeScript('scripts/dev/doctor.mjs', ['--json']);
 

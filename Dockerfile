@@ -9,6 +9,10 @@ FROM node:22-alpine AS builder
 
 WORKDIR /app
 
+# Keep dependency installation aligned with the repository toolchain.
+COPY .npm-version ./
+RUN npm install --global "npm@$(cat .npm-version)"
+
 # Install dependencies required for build
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -32,7 +36,9 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 
-# Install production dependencies only
+# Install the same pinned npm toolchain and production dependencies only
+COPY .npm-version ./
+RUN npm install --global "npm@$(cat .npm-version)"
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
