@@ -1169,6 +1169,6 @@ BEGIN
       ADD CONSTRAINT fk_terms_academic_year_tenant
       FOREIGN KEY (organization_id, academic_year_id)
       REFERENCES academic_years (organization_id, id)
-      ON DELETE RESTRICT;
+      ON DELETE CASCADE;
   END IF;
 END $$;
