@@ -49,13 +49,15 @@ test('identity and SIS profile composite foreign keys reject cross-tenant writes
          ($4,$2,$5,'Student A','STUDENT',true),
          ($6,$7,$8,'Parent B','PARENT',true),
          ($9,$7,$10,'Student B','STUDENT',true),
-         ($11,$2,$12,'Extra A','STUDENT',true)`,
+         ($11,$2,$12,'Extra A','STUDENT',true),
+         ($13,$2,$14,'Legacy platform role','SUPER_ADMIN',true)`,
       [
         parentA, orgA, `${parentA}@example.test`,
         studentA, `${studentA}@example.test`,
         parentB, orgB, `${parentB}@example.test`,
         studentB, `${studentB}@example.test`,
         extraA, `${extraA}@example.test`,
+        platformRoleUser, `${platformRoleUser}@example.test`,
       ],
     );
     await pool.query(
@@ -116,6 +118,7 @@ test('identity and SIS profile composite foreign keys reject cross-tenant writes
       'fk_parent_link_tokens_profile_tenant',
       'fk_parent_link_tokens_used_user_membership',
       'fk_parent_link_tokens_created_by_membership',
+      'ck_memberships_no_platform_super_admin',
     ];
     const constraints = await pool.query(
       `SELECT conname,convalidated FROM pg_constraint
@@ -125,6 +128,13 @@ test('identity and SIS profile composite foreign keys reject cross-tenant writes
     assert.equal(constraints.rowCount, expectedConstraints.length);
     assert.ok(constraints.rows.every(row => row.convalidated === false), 'Legacy rows must remain unvalidated for explicit remediation');
 
+    await assert.rejects(
+      pool.query(
+        'INSERT INTO organization_memberships (id,user_id,organization_id,role,status) VALUES ($1,$2,$3,$4,$5)',
+        [id('bad_platform_role'), platformRoleUser, orgA, 'SUPER_ADMIN', 'ACTIVE'],
+      ),
+      (error: unknown) => (error as { code?: string }).code === '23514',
+    );
     await assert.rejects(
       pool.query(
         'INSERT INTO parent_student_links (id,organization_id,parent_id,student_id) VALUES ($1,$2,$3,$4)',
