@@ -17,6 +17,16 @@ describe('Academic tenant relationship catalog audit (read-only PostgreSQL)', ()
     );
     pool = new pg.Pool({ connectionString: databaseUrl, max: 1 });
     await pool.query('SELECT 1');
+
+    // Build the catalog fixture only inside the disposable loopback test database.
+    await pool.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public');
+    for (const file of [
+      'src/db/schema.sql',
+      'src/db/migrations/002_universal_identity_and_sis.sql',
+      'src/db/migrations/003_durable_identity.sql',
+    ]) {
+      await pool.query(fs.readFileSync(file, 'utf8'));
+    }
   });
 
   after(async () => {
