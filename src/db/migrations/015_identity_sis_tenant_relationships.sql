@@ -38,6 +38,10 @@ BEGIN
     ALTER TABLE users ADD CONSTRAINT ck_users_classroom_requires_org
       CHECK (classroom_id IS NULL OR organization_id IS NOT NULL) NOT VALID;
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='organization_memberships'::regclass AND conname='ck_memberships_no_platform_super_admin') THEN
+    ALTER TABLE organization_memberships ADD CONSTRAINT ck_memberships_no_platform_super_admin
+      CHECK (role <> 'SUPER_ADMIN') NOT VALID;
+  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='organization_memberships'::regclass AND conname='fk_memberships_classroom_tenant') THEN
     ALTER TABLE organization_memberships ADD CONSTRAINT fk_memberships_classroom_tenant
       FOREIGN KEY (organization_id, classroom_id)
