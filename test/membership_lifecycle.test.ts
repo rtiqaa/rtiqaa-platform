@@ -139,6 +139,16 @@ for (const backend of ['memory', 'postgres'] as const) {
         isActive: true,
       });
       await assert.rejects(
+        async () => repo.createUser({
+          email: `${key()}@example.test`,
+          fullName: 'Invalid tenant platform admin',
+          role: 'SUPER_ADMIN',
+          organizationId: f.org.id,
+          isActive: true,
+        }),
+        (error: unknown) => (error as { message?: string }).message === 'INVALID_TENANT_ROLE',
+      );
+      await assert.rejects(
         async () => repo.addMembership({
           userId: candidate.id,
           organizationId: f.org.id,
@@ -158,6 +168,10 @@ for (const backend of ['memory', 'postgres'] as const) {
       });
       await assert.rejects(
         async () => repo.updateMembership(existing.id, { role: 'SUPER_ADMIN' }, f.org.id),
+        (error: unknown) => (error as { message?: string }).message === 'INVALID_TENANT_ROLE',
+      );
+      await assert.rejects(
+        async () => repo.updateUser(candidate.id, f.org.id, { role: 'SUPER_ADMIN' }),
         (error: unknown) => (error as { message?: string }).message === 'INVALID_TENANT_ROLE',
       );
       assert.equal((await repo.getMembership(candidate.id, f.org.id))?.role, 'TEACHER');
