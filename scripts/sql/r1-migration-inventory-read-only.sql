@@ -102,7 +102,9 @@ WHERE n.nspname='public' AND c.relname IN (
   'ai_usage','organization_memberships','assessment_quizzes','quiz_questions',
   'quiz_attempts','quiz_attempt_answers','question_bank_items',
   'personal_learning_activity_progress','personal_learning_attempts',
-  'personal_learning_progress','personal_learning_events'
+  'personal_learning_progress','personal_learning_events',
+  'grade_levels','classrooms','courses','teacher_assignments','student_enrollments',
+  'subjects','academic_years'
 )
 ORDER BY c.relname,a.attnum;
 
@@ -116,7 +118,9 @@ WHERE n.nspname='public' AND c.relname IN (
   'quiz_questions','quiz_attempts','quiz_attempt_answers','question_bank_items',
   'terms',
   'personal_learning_activity_progress','personal_learning_attempts',
-  'personal_learning_progress','personal_learning_events'
+  'personal_learning_progress','personal_learning_events',
+  'grade_levels','classrooms','courses','teacher_assignments','student_enrollments',
+  'subjects','academic_years'
 )
 ORDER BY c.relname,co.conname;
 
@@ -126,7 +130,9 @@ WHERE schemaname='public' AND tablename IN (
   'assessment_quizzes','quiz_questions','quiz_attempts',
   'quiz_attempt_answers','question_bank_items','notifications',
   'personal_learning_activity_progress','personal_learning_attempts',
-  'personal_learning_progress','personal_learning_events','global_feature_interest'
+  'personal_learning_progress','personal_learning_events',
+  'grade_levels','classrooms','courses','teacher_assignments','student_enrollments',
+  'subjects','academic_years','global_feature_interest'
 )
 ORDER BY tablename,policyname;
 
