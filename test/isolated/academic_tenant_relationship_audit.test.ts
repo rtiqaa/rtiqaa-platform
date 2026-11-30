@@ -31,7 +31,7 @@ describe('Academic tenant relationship catalog audit (read-only PostgreSQL)', ()
       .split(';')
       .map((statement) => statement.trim())
       .filter(Boolean);
-    assert.equal(statements.length, 3, 'The audit must contain exactly three read-only catalog queries');
+    assert.equal(statements.length, 5, 'The audit must contain five read-only catalog queries');
 
     const client = await pool.connect();
     try {
@@ -41,7 +41,7 @@ describe('Academic tenant relationship catalog audit (read-only PostgreSQL)', ()
         results.push(await client.query(statement));
       }
 
-      const [foreignKeys, rlsTables, uniqueKeys] = results;
+      const [foreignKeys, rlsTables, uniqueKeys, policies, runtimeRole] = results;
       assert.ok(
         foreignKeys.rows.some(
           (row) => row.child_table === 'terms' &&
@@ -66,6 +66,27 @@ describe('Academic tenant relationship catalog audit (read-only PostgreSQL)', ()
         ),
         'The audit must expose the composite membership key used for tenant-bound actor references',
       );
+
+      assert.ok(
+        foreignKeys.rows.some(
+          (row) => row.child_table === 'terms' &&
+            row.parent_table === 'organizations' &&
+            row.integrity_status === 'TENANT_ROOT_REFERENCE',
+        ),
+        'The audit must distinguish organization-root references from tenant-scoped entity references',
+      );
+      assert.ok(
+        policies.rows.some(
+          (row) => row.table_name === 'academic_years' &&
+            row.cmd === 'ALL' &&
+            Boolean(row.using_expression) &&
+            Boolean(row.with_check_expression),
+        ),
+        'The audit must expose both USING and WITH CHECK policy expressions',
+      );
+      assert.equal(runtimeRole.rows.length, 1, 'The audit must report the effective database role');
+      assert.equal(typeof runtimeRole.rows[0].is_superuser, 'boolean');
+      assert.equal(typeof runtimeRole.rows[0].bypasses_rls, 'boolean');
     } finally {
       await client.query('ROLLBACK').catch(() => undefined);
       client.release();
