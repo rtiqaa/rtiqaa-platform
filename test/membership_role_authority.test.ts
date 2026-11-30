@@ -106,6 +106,30 @@ describe('organization membership role authority', () => {
     }
   });
 
+  it('never treats SUPER_ADMIN stored on a tenant membership as platform authority', () => {
+    const user = {
+      id: 'usr_tenant_super_admin', email: 'tenant-admin@example.test', fullName: 'Tenant Fixture',
+      role: 'PENDING', globalRole: 'USER', isActive: true,
+    } as User;
+    const membership = {
+      id: 'mem_tenant_super_admin', userId: user.id, organizationId: 'org_authority',
+      role: 'SUPER_ADMIN', status: 'ACTIVE', isDefault: true,
+    } as OrganizationMembership;
+    const req = {
+      user: personalUser(user),
+      organization: undefined,
+      membership,
+      activeContext: personalContext(user),
+    } as PlatformRequest;
+
+    assert.equal(organizationRoleOf(req), undefined);
+    let allowed = false;
+    const denied = responseRecorder();
+    requireRoles(['SUPER_ADMIN'])(req, denied.response, () => { allowed = true; });
+    assert.equal(allowed, false);
+    assert.equal(denied.status(), 403);
+  });
+
   it('rejects a membership role outside its active organization context', () => {
     const membership = {
       id: 'mem_scoped', userId: 'usr_scoped', organizationId: 'org_one',
