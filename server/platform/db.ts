@@ -353,6 +353,7 @@ class PlatformDatabase {
   }
 
   createUser(data: Omit<User, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }): User {
+    if (data.organizationId && data.role === 'SUPER_ADMIN') throw new Error('INVALID_TENANT_ROLE');
     const id = data.id || `usr_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
     const now = new Date().toISOString();
     const user: User = {
@@ -387,6 +388,7 @@ class PlatformDatabase {
   }
 
   updateUser(id: string, organizationId?: string, updates: Partial<User> = {}): User | undefined {
+    if (organizationId && updates.role === 'SUPER_ADMIN') throw new Error('INVALID_TENANT_ROLE');
     const user = organizationId ? this.getUserById(id, organizationId) : this.users.get(id);
     if (!user) return undefined;
     const updated: User = { ...user, ...updates, updatedAt: new Date().toISOString() };
