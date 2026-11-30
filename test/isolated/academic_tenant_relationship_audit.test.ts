@@ -40,7 +40,6 @@ describe('Academic tenant relationship catalog audit (read-only PostgreSQL)', ()
       for (const statement of statements) {
         results.push(await client.query(statement));
       }
-      await client.query('ROLLBACK');
 
       const [foreignKeys, rlsTables, uniqueKeys] = results;
       assert.ok(
@@ -68,6 +67,7 @@ describe('Academic tenant relationship catalog audit (read-only PostgreSQL)', ()
         'The audit must expose the composite membership key used for tenant-bound actor references',
       );
     } finally {
+      await client.query('ROLLBACK').catch(() => undefined);
       client.release();
     }
   });
