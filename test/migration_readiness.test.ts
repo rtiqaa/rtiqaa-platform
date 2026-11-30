@@ -50,6 +50,9 @@ test('tenant academic relationship migration protects new term writes without va
   assert.match(migration, /NOT VALID/i);
   assert.match(schema, /fk_terms_academic_year_tenant/i);
   assert.match(schema, /FOREIGN KEY \(organization_id, academic_year_id\)/i);
+  const inventory = readFileSync('scripts/sql/r1-migration-inventory-read-only.sql', 'utf8');
+  assert.match(inventory, /cross_tenant_term_year_links/);
+  assert.match(inventory, /WHERE term_row\.organization_id <> year_row\.organization_id/);
 });
 
 test('PR183 activity-progress and main reading-progress migrations remain separate', () => {
