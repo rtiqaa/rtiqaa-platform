@@ -51,8 +51,7 @@ if (args.length === 1 && args[0].startsWith("--")) {
       : args[0] === "--identity"
       ? ["test/membership_lifecycle.test.ts", "test/durable_identity.test.ts", "test/rbac_integrity_postgres.test.ts"]
       : args[0] === "--ai-usage"
-      ? ["test/ai_usage_persistence_postgres.test.ts",
-      "test/isolated/tenant_relationship_migration_postgres.test.ts", "test/ai_usage_persistence.test.ts"]
+      ? ["test/ai_usage_persistence_postgres.test.ts", "test/ai_usage_persistence.test.ts"]
       : args[0] === "--ai-persistence"
       ? ["test/ai_conversation_api_postgres.test.ts", "test/ai_conversation_persistence_postgres.test.ts", "test/ai_conversation_persistence.test.ts"]
       : args[0] === "--ai-context"
@@ -103,6 +102,7 @@ if (args.length === 1 && args[0].startsWith("--")) {
       "test/ai_conversation_persistence_postgres.test.ts",
       "test/ai_conversation_api_postgres.test.ts",
       "test/ai_usage_persistence_postgres.test.ts",
+      "test/isolated/tenant_relationship_migration_postgres.test.ts",
     ];
 }
 
