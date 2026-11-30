@@ -27,6 +27,18 @@ These are source-level findings, not a claim that invalid cross-tenant rows curr
 ## Existing stronger pattern
 Migration `007_online_assessments.sql` demonstrates the intended PostgreSQL pattern for quiz data: composite references carrying `organization_id` alongside the referenced ID. Its pattern should be reused only after checking historical data, uniqueness, delete semantics, and compatibility for each relationship.
 
+## Global identity versus tenant membership — required classification
+
+Migration `003_durable_identity.sql` makes `users.organization_id` nullable so a person identity can outlive an organization and retain memberships elsewhere. This changes the correct target for academic actor relationships:
+
+- Do **not** mechanically replace academic `users(id)` foreign keys with composite references to `users(organization_id,id)`. A universal user may have a NULL/default organization context while being a valid member of several organizations.
+- For tenant-bound academic participation (for example teacher, student, parent, creator, grader, or recorder acting within an organization), the integrity target should normally be `organization_memberships(user_id, organization_id)`, whose existing unique key is `(user_id, organization_id)`. A child row can reference it as `(teacher_id, organization_id)` or `(student_id, organization_id)`.
+- For genuinely global identity references (for example `student_profiles.claimed_by_user_id`, where the user is the claimant identity rather than an academic actor scoped to the profile's tenant), retain a global identity reference and enforce the authorization/membership transition in the owning workflow.
+- Membership-owned contextual fields such as `organization_memberships.classroom_id` and SIS profile placement fields (`grade_level_id`, `classroom_id`) are tenant-bound and need separate relationship checks; their nullable/set-null behavior must be preserved.
+- The distinction must be made per relationship, not inferred solely from the presence of an `organization_id` column.
+
+This is an architectural classification, not a migration instruction. Before adding a constraint, verify that every affected row has the required membership, decide how historical/offboarded users are represented, and preserve audit/history and deletion semantics. A membership FK may intentionally block membership removal while academic records still depend on it; if that lifecycle is not acceptable, model a durable actor snapshot or explicit historical reference rather than silently cascading academic history.
+
 ## Important RLS qualification
 The schema and tests enable RLS and exercise a non-owner application role. The RLS test also explicitly demonstrates that a table-owner connection can bypass RLS when FORCE ROW LEVEL SECURITY is absent. This is a documented PostgreSQL behavior, not proof that the deployed application role is unsafe. The actual production runtime role, grants, ownership, and BYPASSRLS attribute remain unverified from repository source.
 
