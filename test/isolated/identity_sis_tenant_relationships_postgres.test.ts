@@ -50,7 +50,8 @@ test('identity and SIS profile composite foreign keys reject cross-tenant writes
          ($6,$7,$8,'Parent B','PARENT',true),
          ($9,$7,$10,'Student B','STUDENT',true),
          ($11,$2,$12,'Extra A','STUDENT',true),
-         ($13,$2,$14,'Legacy platform role','SUPER_ADMIN',true)`,
+         ($13,$2,$14,'Legacy platform role','SUPER_ADMIN',true),
+         ($15,$2,$16,'New platform role','SUPER_ADMIN',true)`,
       [
         parentA, orgA, `${parentA}@example.test`,
         studentA, `${studentA}@example.test`,
@@ -58,6 +59,7 @@ test('identity and SIS profile composite foreign keys reject cross-tenant writes
         studentB, `${studentB}@example.test`,
         extraA, `${extraA}@example.test`,
         platformRoleUser, `${platformRoleUser}@example.test`,
+        newPlatformUser, `${newPlatformUser}@example.test`,
       ],
     );
     await pool.query(
@@ -67,10 +69,12 @@ test('identity and SIS profile composite foreign keys reject cross-tenant writes
          ($4,$5,$3,'STUDENT','ACTIVE'),
          ($6,$7,$8,'PARENT','ACTIVE'),
          ($9,$10,$8,'STUDENT','ACTIVE'),
-         ($11,$12,$3,'STUDENT','ACTIVE')`,
+         ($11,$12,$3,'STUDENT','ACTIVE'),
+         ($13,$14,$3,'SUPER_ADMIN','ACTIVE')`,
       [
         id('mem_pa'), parentA, orgA, id('mem_sa'), studentA,
         id('mem_pb'), parentB, orgB, id('mem_sb'), studentB, id('mem_ea'), extraA,
+        id('mem_legacy_admin'), platformRoleUser,
       ],
     );
     await pool.query(
@@ -128,10 +132,15 @@ test('identity and SIS profile composite foreign keys reject cross-tenant writes
     assert.equal(constraints.rowCount, expectedConstraints.length);
     assert.ok(constraints.rows.every(row => row.convalidated === false), 'Legacy rows must remain unvalidated for explicit remediation');
 
+    const legacyPlatformRole = await pool.query(
+      'SELECT role FROM organization_memberships WHERE user_id=$1 AND organization_id=$2',
+      [platformRoleUser, orgA],
+    );
+    assert.equal(legacyPlatformRole.rows[0]?.role, 'SUPER_ADMIN', 'NOT VALID must preserve legacy platform-role memberships for explicit remediation');
     await assert.rejects(
       pool.query(
         'INSERT INTO organization_memberships (id,user_id,organization_id,role,status) VALUES ($1,$2,$3,$4,$5)',
-        [id('bad_platform_role'), platformRoleUser, orgA, 'SUPER_ADMIN', 'ACTIVE'],
+        [id('bad_platform_role'), newPlatformUser, orgA, 'SUPER_ADMIN', 'ACTIVE'],
       ),
       (error: unknown) => (error as { code?: string }).code === '23514',
     );
