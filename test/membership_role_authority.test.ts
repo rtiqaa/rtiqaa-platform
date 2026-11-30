@@ -116,10 +116,15 @@ describe('organization membership role authority', () => {
       role: 'SUPER_ADMIN', status: 'ACTIVE', isDefault: true,
     } as OrganizationMembership;
     const req = {
-      user: personalUser(user),
-      organization: undefined,
+      user: { ...user, organizationId: membership.organizationId, role: 'PENDING' },
+      organization: { id: membership.organizationId },
       membership,
-      activeContext: personalContext(user),
+      activeContext: {
+        type: 'ORGANIZATION',
+        organizationId: membership.organizationId,
+        role: 'SUPER_ADMIN',
+        isPersonal: false,
+      },
     } as PlatformRequest;
 
     assert.equal(organizationRoleOf(req), undefined);
