@@ -21,6 +21,7 @@ test('identity and SIS profile composite foreign keys reject cross-tenant writes
   const orgA = id('org_a'), orgB = id('org_b');
   const parentA = id('parent_a'), studentA = id('student_a');
   const parentB = id('parent_b'), studentB = id('student_b'), extraA = id('extra_a');
+  const platformRoleUser = id('platform_role_user'), newPlatformUser = id('new_platform_user');
   const gradeA = id('grade_a'), gradeB = id('grade_b');
   const classroomA = id('class_a'), classroomB = id('class_b');
   const profileA = id('profile_a'), profileB = id('profile_b');
