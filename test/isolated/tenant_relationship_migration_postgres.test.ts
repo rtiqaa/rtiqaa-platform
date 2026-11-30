@@ -29,8 +29,12 @@ test('tenant-scoped academic year FK preserves legacy rows but rejects new cross
     await pool.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public');
     await pool.query(fs.readFileSync('src/db/schema.sql', 'utf8'));
 
-    // Simulate the pre-013 schema, then retain one legacy cross-tenant row.
+    // Simulate the pre-013 schema, including its unsafe ID-only cascade,
+    // then retain one legacy cross-tenant row.
     await pool.query('ALTER TABLE terms DROP CONSTRAINT fk_terms_academic_year_tenant');
+    await pool.query(
+      'ALTER TABLE terms ADD CONSTRAINT terms_academic_year_id_fkey FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE CASCADE',
+    );
     await pool.query(
       'INSERT INTO organizations (id, slug, name) VALUES ($1,$2,$3),($4,$5,$6)',
       [orgA, `slug-a-${suffix}`, 'Tenant A', orgB, `slug-b-${suffix}`, 'Tenant B'],
@@ -57,6 +61,12 @@ test('tenant-scoped academic year FK preserves legacy rows but rejects new cross
     );
     assert.equal(constraint.rows.length, 1);
     assert.equal(constraint.rows[0].convalidated, false, 'Legacy rows must not be silently validated during rollout');
+    const oldCascade = await pool.query(
+      `SELECT 1 FROM pg_constraint
+       WHERE conrelid = 'terms'::regclass
+         AND conname = 'terms_academic_year_id_fkey'`,
+    );
+    assert.equal(oldCascade.rowCount, 0, 'The ID-only cascading foreign key must be removed');
 
     await assert.rejects(
       pool.query(
@@ -77,6 +87,15 @@ test('tenant-scoped academic year FK preserves legacy rows but rejects new cross
     assert.equal(legacy.rowCount, 1, 'The NOT VALID rollout must preserve existing rows for explicit remediation');
     const valid = await pool.query('SELECT id FROM terms WHERE id = $1 AND organization_id = $2', [validTerm, orgA]);
     assert.equal(valid.rowCount, 1);
+
+    // Deleting tenant B's year must not cascade-delete tenant A's legacy term.
+    await pool.query('DELETE FROM academic_years WHERE id = $1 AND organization_id = $2', [yearB, orgB]);
+    const preservedLegacy = await pool.query(
+      'SELECT academic_year_id FROM terms WHERE id = $1 AND organization_id = $2',
+      [legacyTerm, orgA],
+    );
+    assert.equal(preservedLegacy.rowCount, 1);
+    assert.equal(preservedLegacy.rows[0].academic_year_id, yearB);
   } finally {
     await pool.query('DELETE FROM organizations WHERE id = ANY($1::varchar[])', [[orgA, orgB]]).catch(() => undefined);
     await pool.end();
