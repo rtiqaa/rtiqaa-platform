@@ -19,7 +19,11 @@ export function organizationRoleOf(req: PlatformRequest): UserRole | undefined {
   if (!organizationId || req.activeContext?.type !== 'ORGANIZATION' || req.activeContext.organizationId !== organizationId) {
     return undefined;
   }
-  if (req.membership?.organizationId === organizationId && req.membership.status === 'ACTIVE') {
+  if (
+    req.membership?.organizationId === organizationId &&
+    req.membership.status === 'ACTIVE' &&
+    req.membership.role !== 'SUPER_ADMIN'
+  ) {
     return req.membership.role;
   }
   if (req.activeContext.role === 'SUPER_ADMIN' && req.user?.globalRole === 'SUPER_ADMIN') {
@@ -170,12 +174,14 @@ const setPersonalAuthContext = (req: PlatformRequest, user: User): void => {
 };
 
 const isActiveTokenMembership = (membership: OrganizationMembership, user: User): boolean =>
-  membership.userId === user.id && membership.status === 'ACTIVE';
+  membership.userId === user.id &&
+  membership.status === 'ACTIVE' &&
+  membership.role !== 'SUPER_ADMIN';
 
 const resolveLegacyTokenMembership = async (verified: TokenPayload, user: User): Promise<OrganizationMembership | undefined> => {
   if (!verified.oid) return undefined;
   const membership = await identity.getMembership(user.id, verified.oid);
-  return membership?.status === 'ACTIVE' ? membership : undefined;
+  return membership && isActiveTokenMembership(membership, user) ? membership : undefined;
 };
 
 const resolveTokenMembership = async (verified: TokenPayload, user: User): Promise<OrganizationMembership | undefined> => {
