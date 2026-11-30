@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url';
 import { platformApiRouter } from './server/platform/index.ts';
 import { assertProductionPostgres } from './src/db/postgres.ts';
 import { assertProductionAuthSecret } from './server/platform/auth.ts';
+import { isAllowedApiOrigin } from './server/platform/security/originPolicy.ts';
 
 const developmentFrontends = new WeakMap<express.Express, RsbuildDevServer>();
 const serverPort = () => Number(process.env.PORT) || 3000;
@@ -57,28 +58,25 @@ export async function createApp(options: { identityRepository?: IdentityReposito
     next();
   });
 
-  // SEC-03: Production CORS Restriction for /api routes
+  // SEC-03: Explicit, application-scoped CORS policy for API routes.
+  // Same-origin requests do not require CORS headers. Cross-origin access is
+  // granted only to explicitly configured origins; never reflect a fallback.
   app.use('/api', (req, res, next) => {
-    const isProd = process.env.NODE_ENV === 'production';
     const origin = req.headers.origin;
-    const appUrl = process.env.APP_URL;
+    res.vary('Origin');
 
-    const allowedOrigins = [
-      appUrl,
-      'https://rtiqa.com',
-      'https://www.rtiqa.com',
-    ].filter(Boolean) as string[];
+    if (!isAllowedApiOrigin(
+      origin,
+      process.env.APP_URL,
+      process.env.APP_ALLOWED_ORIGINS,
+      process.env.NODE_ENV === 'production',
+      process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+    )) {
+      return res.status(403).json({ success: false, error: 'ORIGIN_NOT_ALLOWED' });
+    }
 
-    if (isProd) {
-      if (origin && allowedOrigins.includes(origin)) {
-        res.setHeader('Access-Control-Allow-Origin', origin);
-      } else if (!origin) {
-        // Same-origin request
-      } else if (allowedOrigins.length > 0) {
-        res.setHeader('Access-Control-Allow-Origin', allowedOrigins[0]);
-      }
-    } else {
-      res.setHeader('Access-Control-Allow-Origin', origin || '*');
+    if (origin) {
+      res.setHeader('Access-Control-Allow-Origin', new URL(origin).origin);
     }
 
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
@@ -163,11 +161,13 @@ export async function createApp(options: { identityRepository?: IdentityReposito
         },
         storage: storageHealth,
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
+      // Keep infrastructure details in server logs, not in the public response.
+      console.error('Health check failed');
       res.status(500).json({
         status: 'error',
         service: 'rtiqa-api-gateway',
-        error: err.message,
+        error: process.env.NODE_ENV === 'production' ? 'HEALTH_CHECK_FAILED' : (err instanceof Error ? err.message : 'UNKNOWN_ERROR'),
         timestamp: new Date().toISOString(),
       });
     }
