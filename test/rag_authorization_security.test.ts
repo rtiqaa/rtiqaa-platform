@@ -13,14 +13,14 @@ test('RAG Authorization & Security', async (t) => {
   const teacherA = db.createUser({ email: `teacherA-${Date.now()}@a.com`, fullName: 'Teacher A', role: 'TEACHER', isActive: true });
   const studentB = db.createUser({ email: `studentB-${Date.now()}@b.com`, fullName: 'Student B', role: 'STUDENT', isActive: true });
   const dualUser = db.createUser({ email: `dual-${Date.now()}@x.com`, fullName: 'Dual User', role: 'STUDENT', isActive: true });
-  const superAdmin = db.createUser({ email: `super-${Date.now()}@admin.com`, fullName: 'Super Admin', role: 'SUPER_ADMIN', isActive: true });
+  const orgAdmin = db.createUser({ email: `org-admin-${Date.now()}@admin.com`, fullName: 'Organization Admin', role: 'ORG_ADMIN', isActive: true });
 
   const memStudentA = db.createMembership({ userId: studentA.id, organizationId: orgA.id, role: 'STUDENT', isDefault: true, status: 'ACTIVE' });
   const memTeacherA = db.createMembership({ userId: teacherA.id, organizationId: orgA.id, role: 'TEACHER', isDefault: true, status: 'ACTIVE' });
   const memStudentB = db.createMembership({ userId: studentB.id, organizationId: orgB.id, role: 'STUDENT', isDefault: true, status: 'ACTIVE' });
   const memDualA = db.createMembership({ userId: dualUser.id, organizationId: orgA.id, role: 'STUDENT', isDefault: true, status: 'ACTIVE' });
   const memDualB = db.createMembership({ userId: dualUser.id, organizationId: orgB.id, role: 'STUDENT', isDefault: false, status: 'ACTIVE' });
-  const memSuperA = db.createMembership({ userId: superAdmin.id, organizationId: orgA.id, role: 'SUPER_ADMIN', isDefault: true, status: 'ACTIVE' });
+  const memOrgAdminA = db.createMembership({ userId: orgAdmin.id, organizationId: orgA.id, role: 'ORG_ADMIN', isDefault: true, status: 'ACTIVE' });
 
   // 2. Index Test Documents
 
@@ -151,10 +151,9 @@ test('RAG Authorization & Security', async (t) => {
     assert.ok(resultsB.some(r => r.chunk.documentId === globalLesson.id), 'School B sees Global Lesson');
   });
 
-  await t.test('6. Super Admin Respects Context Boundaries', async () => {
-    // Super Admin acting in School A context should NOT see School B documents
-    // (They would need to switch membership context to School B first)
-    const results = await RAGService.secureSearch(superAdmin, memSuperA, { query: 'School' });
+  await t.test('6. Organization Admin Respects Context Boundaries', async () => {
+    // An organization admin acting in School A context must NOT see School B documents.
+    const results = await RAGService.secureSearch(orgAdmin, memOrgAdminA, { query: 'School' });
     assert.ok(results.some(r => r.chunk.documentId === 'doc_a_pub'));
     assert.ok(!results.some(r => r.chunk.documentId === 'doc_b_pub'));
   });
