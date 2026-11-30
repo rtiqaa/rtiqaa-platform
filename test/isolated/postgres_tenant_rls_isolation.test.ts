@@ -195,6 +195,80 @@ describe('PostgreSQL Tenant Isolation, RLS Policies, and Connection Pool Scope',
       });
     });
 
+    it('enforces RLS and a policy on every tenant-bearing table in the installed schema', async () => {
+      const currentPool = getPostgresPool();
+      assert.ok(currentPool);
+      const client = await currentPool.connect();
+      try {
+        const result = await client.query(`
+          SELECT
+            cls.relname AS table_name,
+            cls.relrowsecurity AS rls_enabled,
+            cls.relforcerowsecurity AS rls_forced,
+            count(policy.policyname)::integer AS policy_count
+          FROM pg_class cls
+          JOIN pg_namespace ns ON ns.oid = cls.relnamespace
+          LEFT JOIN pg_policies policy
+            ON policy.schemaname = ns.nspname
+           AND policy.tablename = cls.relname
+          WHERE cls.relkind IN ('r', 'p')
+            AND ns.nspname = 'public'
+            AND (
+              cls.relname = 'organizations'
+              OR EXISTS (
+                SELECT 1 FROM pg_attribute attribute_row
+                WHERE attribute_row.attrelid = cls.oid
+                  AND attribute_row.attname = 'organization_id'
+                  AND attribute_row.attnum > 0
+                  AND NOT attribute_row.attisdropped
+              )
+            )
+          GROUP BY cls.relname, cls.relrowsecurity, cls.relforcerowsecurity
+          ORDER BY cls.relname
+        `);
+        assert.ok(result.rows.length >= 30, 'The tenant RLS catalog must cover the full platform schema');
+        const unsafe = result.rows.filter(
+          (row) => row.rls_enabled !== true || Number(row.policy_count) < 1,
+        );
+        assert.deepEqual(
+          unsafe,
+          [],
+          `Every tenant-bearing table must enable RLS and define a policy: ${JSON.stringify(unsafe)}`,
+        );
+      } finally {
+        client.release();
+      }
+    });
+
+    it('runs the application pool as a non-owner role without superuser or BYPASSRLS privileges', async () => {
+      const currentPool = getPostgresPool();
+      assert.ok(currentPool);
+      const result = await currentPool.query(`
+        SELECT
+          current_user AS role_name,
+          role_row.rolsuper AS is_superuser,
+          role_row.rolbypassrls AS bypasses_rls,
+          count(cls.oid) FILTER (WHERE cls.relowner = role_row.oid)::integer AS owned_tenant_tables
+        FROM pg_roles role_row
+        LEFT JOIN pg_class cls
+          ON cls.relkind IN ('r', 'p')
+         AND cls.relnamespace = 'public'::regnamespace
+         AND EXISTS (
+           SELECT 1 FROM pg_attribute attribute_row
+           WHERE attribute_row.attrelid = cls.oid
+             AND attribute_row.attname = 'organization_id'
+             AND attribute_row.attnum > 0
+             AND NOT attribute_row.attisdropped
+         )
+        WHERE role_row.rolname = current_user
+        GROUP BY role_row.rolname, role_row.rolsuper, role_row.rolbypassrls
+      `);
+      assert.equal(result.rows.length, 1);
+      assert.equal(result.rows[0].is_superuser, false);
+      assert.equal(result.rows[0].bypasses_rls, false);
+      assert.equal(Number(result.rows[0].owned_tenant_tables), 0);
+    });
+
     it('clears tenant context on connection reuse after COMMIT', async () => {
       // 1. Transaction A sets Org Alpha and commits using withTenantClient
       await withTenantClient(orgAlpha, async (client) => {

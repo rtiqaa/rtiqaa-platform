@@ -39,7 +39,7 @@ if (args.length === 1 && args[0].startsWith("--")) {
   }
   testFiles =
     args[0] === "--rls"
-      ? ["test/isolated/postgres_tenant_rls_isolation.test.ts"]
+      ? ["test/isolated/postgres_tenant_rls_isolation.test.ts", "test/isolated/academic_tenant_relationship_audit.test.ts"]
       : args[0] === "--quiz-guards"
       ? ["test/quiz_gradebook_guards_postgres.test.ts"]
       : args[0] === "--quizzes"
