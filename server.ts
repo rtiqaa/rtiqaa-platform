@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url';
 import { platformApiRouter } from './server/platform/index.ts';
 import { assertProductionPostgres } from './src/db/postgres.ts';
 import { assertProductionAuthSecret } from './server/platform/auth.ts';
+import { isAllowedApiOrigin } from './server/platform/security/originPolicy.ts';
 
 const developmentFrontends = new WeakMap<express.Express, RsbuildDevServer>();
 const serverPort = () => Number(process.env.PORT) || 3000;
@@ -61,43 +62,15 @@ export async function createApp(options: { identityRepository?: IdentityReposito
   // Same-origin requests do not require CORS headers. Cross-origin access is
   // granted only to explicitly configured origins; never reflect a fallback.
   app.use('/api', (req, res, next) => {
-    const isProd = process.env.NODE_ENV === 'production';
     const origin = req.headers.origin;
-
-    const configuredOrigins = [
-      process.env.APP_URL,
-      ...(process.env.APP_ALLOWED_ORIGINS || '').split(','),
-    ]
-      .map((value) => value?.trim())
-      .filter((value): value is string => Boolean(value))
-      .flatMap((value) => {
-        try {
-          const parsed = new URL(value);
-          return parsed.protocol === 'https:' || (!isProd && parsed.protocol === 'http:')
-            ? [parsed.origin]
-            : [];
-        } catch {
-          return [];
-        }
-      });
-
-    const allowedOrigins = new Set(configuredOrigins);
-
     res.vary('Origin');
 
+    if (!isAllowedApiOrigin(origin, process.env.APP_URL, process.env.APP_ALLOWED_ORIGINS, process.env.NODE_ENV === 'production')) {
+      return res.status(403).json({ success: false, error: 'ORIGIN_NOT_ALLOWED' });
+    }
+
     if (origin) {
-      let normalizedOrigin: string;
-      try {
-        normalizedOrigin = new URL(origin).origin;
-      } catch {
-        return res.status(403).json({ success: false, error: 'ORIGIN_NOT_ALLOWED' });
-      }
-
-      if (!allowedOrigins.has(normalizedOrigin)) {
-        return res.status(403).json({ success: false, error: 'ORIGIN_NOT_ALLOWED' });
-      }
-
-      res.setHeader('Access-Control-Allow-Origin', normalizedOrigin);
+      res.setHeader('Access-Control-Allow-Origin', new URL(origin).origin);
     }
 
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
