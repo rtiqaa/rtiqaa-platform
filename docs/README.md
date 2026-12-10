@@ -2,6 +2,10 @@
 
 This directory contains current-state operational references, engineering governance, architecture/design material, and historical task records. Documents do not all carry the same authority.
 
+## GitHub repository security and intellectual property
+
+See [`GITHUB_REPOSITORY_SECURITY_BASELINE.md`](GITHUB_REPOSITORY_SECURITY_BASELINE.md) for the repository Settings baseline, branch protection requirements, secret/dependency scanning controls, Actions permissions, and the current source-availability/IP posture.
+
 ## Engineering handoff — current entry point
 
 [`ENGINEERING_HANDOFF.md`](ENGINEERING_HANDOFF.md) gives the reading order, source map, setup boundaries and HD01 preparation task. [`product/PRD_R1.md`](product/PRD_R1.md) consolidates what/why and proposed R1 acceptance; [`adr/README.md`](adr/README.md) records technical decisions with authority/status; [`handoff/decision-register.json`](handoff/decision-register.json) keeps influential open decisions explicit. [`handoff/REVIEW_2026-11-07.md`](handoff/REVIEW_2026-11-07.md) states the scoped handoff verdict and its limits. These complement the existing documents, not duplicate code or claim release approval.

@@ -1,0 +1,7 @@
+# The repository maintainer owns all source and policy changes.
+* @rtiqa
+
+# Sensitive surfaces receive explicit owner review.
+.github/** @rtiqa
+src/db/** @rtiqa
+server/platform/** @rtiqa

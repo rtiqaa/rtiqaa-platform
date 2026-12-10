@@ -1,59 +1,41 @@
 ## Objective
-
-<!-- One user/business outcome. -->
+What user or engineering outcome does this PR deliver?
 
 ## Scope
+- Included:
+- Explicitly excluded:
 
-<!-- What this PR changes and what it intentionally does not change. -->
+## Verification evidence
+- [ ] Focused tests run (commands and results below)
+- [ ] Full required CI run passed on this exact head SHA
+- [ ] No tests were silently skipped; all skips are explained
+- [ ] Build and type-check passed
+- [ ] Dependency/security checks passed
+- [ ] Browser, accessibility, and performance checks included when relevant
 
-## Baseline
+Commands and results:
 
-- Base SHA:
-- Head SHA:
-- Related issue/task:
-- Existing/overlapping PRs checked:
+## Security, privacy, and tenancy
+- Authentication/authorization impact:
+- Cross-tenant access and negative-path coverage:
+- Student/parent/child data impact:
+- Secrets/logging/PII review:
+- External provider/data-transfer impact:
 
-## Changes
-
-<!-- List the important files/contracts changed and why. -->
-
-## Verification
-
-### Focused evidence
-
-<!-- Regression/TDD evidence and exact commands/results. -->
-
-### Full gates
-
-- [ ] `npm run lint`
-- [ ] `npm test`
-- [ ] `npm run build`
-- [ ] Required PostgreSQL/preflight checks passed or marked N/A with reason
-- [ ] Preview/browser acceptance completed or marked N/A with reason
-
-## Security / tenant / data review
-
-- [ ] Same-tenant authorized path considered
-- [ ] Wrong-role denial considered
-- [ ] Cross-tenant denial considered
-- [ ] Revoked/stale relationship considered where applicable
-- [ ] No secrets or personal student data added to source/logs/fixtures/PR
-- [ ] Transaction/integrity/destructive behavior reviewed where applicable
-
-## Migration / provider impact
-
+## Data and operations
 - Schema/migration impact:
-- External provider impact:
-- Rollback/compatibility notes:
+- Production data touched: No / Yes (explain)
+- Deployment performed: No / Yes (explain)
+- Rollback/recovery:
 
-## Release state
+## Intellectual property and third-party material
+- [ ] No secrets, private data, or unlicensed third-party assets added
+- [ ] Third-party code/assets have their license and attribution recorded
+- [ ] New original assets/code have a clear rights holder
 
-- Production touched: **No** / Yes (details)
-- Deployment performed: **No** / Yes (details)
-- Migration executed: **No** / Yes (details)
-
-> A green PR does not authorize merge, deployment, Production changes, or migration execution. Owner approval remains required.
-
-## Known limitations / follow-up
-
-<!-- State anything not proven or intentionally deferred. -->
+## Release status
+- [ ] Implemented
+- [ ] Tested
+- [ ] CI verified
+- [ ] Not merged
+- [ ] Not deployed

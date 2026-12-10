@@ -10,7 +10,7 @@ The audit below is retained as historical evidence for its stated 2026-10-30 bas
 
 ## Purpose
 
-This document is the engineering inventory for `rtiqa/rtiqa-website`. It records what exists in the repository, what each major area is responsible for, the evidence required before a capability may be called complete, and the principal gaps or risks visible at the audit baseline.
+This document is the engineering inventory for `rtiqaa/rtiqaa-platform`. The historical audit baseline below is retained as dated evidence and must not be treated as a current repository snapshot. It records what exists in the repository, what each major area is responsible for, the evidence required before a capability may be called complete, and the principal gaps or risks visible at the audit baseline.
 
 A file, route, migration, page or roadmap entry is **not** completion evidence by itself. A capability is considered verified only when its UI/API/persistence/authorization path is connected, tested, and—where production readiness is claimed—its required schema and external dependencies are actually deployed and verified.
 

@@ -119,14 +119,38 @@ jobs:
       - name: Verify digital library parity with isolated PostgreSQL
         run: node scripts/test-identity-postgres.mjs test/isolated/library_read_models_postgres.test.ts
 
+      - name: Verify academic read models with isolated PostgreSQL
+        run: node scripts/test-identity-postgres.mjs test/isolated/academic_read_models_postgres.test.ts
+
+      - name: Verify curriculum unit domain with isolated PostgreSQL
+        run: node scripts/test-identity-postgres.mjs test/isolated/curriculum_unit_domain_postgres.test.ts
+
       - name: Verify Task 3 quiz gradebook guards with isolated PostgreSQL
         run: node scripts/test-identity-postgres.mjs --quiz-guards
 
       - name: Verify PostgreSQL tenant RLS isolation with isolated container
-        run: node scripts/test-identity-postgres.mjs --rls
+        run: node scripts/test-identity-postgres.mjs test/isolated/postgres_tenant_rls_isolation.test.ts
+
+      - name: Enforce complete dependency security audit
+        run: npm audit --audit-level=high
 
       - name: Enforce production dependency security audit
         run: npm audit --omit=dev --audit-level=high
+
+  dependency-review:
+    name: Dependency and license review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Review added dependencies
+        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
+        with:
+          fail-on-severity: moderate
+          vulnerability-check: true
+          license-check: true
+          # New strong-copyleft or source-available dependencies require a separate rights review.
+          deny-licenses: GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, AGPL-3.0-only, AGPL-3.0-or-later, SSPL-1.0
 
   supabase-preview-reachability:
     name: Supabase Preview API reachability

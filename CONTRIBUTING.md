@@ -57,6 +57,14 @@ Database-sensitive work may require additional isolated PostgreSQL/preflight che
 
 Never remove meaningful tests or weaken security controls merely to make CI pass.
 
+## Intellectual property and third-party material
+
+- This repository is publicly viewable but currently has no outbound open-source license; read `COPYRIGHT.md` before copying or reusing material.
+- Submit only code, documentation, designs, and assets that you created or are authorized to contribute.
+- Record third-party licenses, notices, and attribution. Do not paste code, images, fonts, datasets, or other assets from sources with incompatible or unknown terms.
+- Do not assume that opening or merging a PR transfers copyright or grants a commercial license. No CLA/DCO contribution agreement is currently established; ownership and contribution terms must be resolved before accepting external contributions that require special rights.
+- Do not use Rtiqa names, logos, domains, or product identity in a way that implies endorsement or affiliation.
+
 ## Pull requests
 
 A PR should contain one coherent task. Include:

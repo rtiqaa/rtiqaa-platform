@@ -76,8 +76,8 @@ Use the repository-declared runtime:
 ### Setup
 
 ```bash
-git clone https://github.com/rtiqa/rtiqa-website.git
-cd rtiqa-website
+git clone https://github.com/rtiqaa/rtiqaa-platform.git
+cd rtiqaa-platform
 npm ci
 cp .env.example .env
 npm run doctor
@@ -149,6 +149,10 @@ Use precise completion language:
 - **Production verified** — post-deploy runtime/user checks passed.
 
 Do not collapse these states into a single claim of completion.
+
+## Intellectual property and source availability
+
+This repository is publicly viewable. It currently has no open-source license; see [`COPYRIGHT.md`](COPYRIGHT.md). Public visibility must not be described as an open-source license or permission for general reuse. Third-party dependencies and assets remain subject to their own licenses.
 
 ## Security and privacy
 

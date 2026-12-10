@@ -19,10 +19,8 @@ export class PgVectorStore implements VectorStore {
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
-      await client.query("SET LOCAL app.current_tenant_id = $1", [chunk.organizationId]);
-      if (chunk.userId) {
-         await client.query("SET LOCAL app.current_user_id = $1", [chunk.userId]);
-      }
+      await client.query("SELECT set_config('app.current_tenant_id', $1, true)", [chunk.organizationId]);
+      await client.query("SELECT set_config('app.current_user_id', $1, true)", [chunk.userId ?? '']);
       
       const sql = `
         INSERT INTO ai_document_chunks
@@ -59,7 +57,7 @@ export class PgVectorStore implements VectorStore {
       await client.query(sql, params);
       await client.query('COMMIT');
     } catch (e) {
-      await client.query('ROLLBACK');
+      await client.query('ROLLBACK').catch(() => undefined);
       throw e;
     } finally {
       client.release();
@@ -75,7 +73,8 @@ export class PgVectorStore implements VectorStore {
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
-      await client.query("SET LOCAL app.current_tenant_id = $1", [organizationId]);
+      await client.query("SELECT set_config('app.current_tenant_id', $1, true)", [organizationId]);
+      await client.query("SELECT set_config('app.current_user_id', '', true)");
       
       await client.query(`
         DELETE FROM ai_document_chunks
@@ -84,7 +83,7 @@ export class PgVectorStore implements VectorStore {
       
       await client.query('COMMIT');
     } catch (e) {
-      await client.query('ROLLBACK');
+      await client.query('ROLLBACK').catch(() => undefined);
       throw e;
     } finally {
       client.release();
@@ -109,10 +108,8 @@ export class PgVectorStore implements VectorStore {
     try {
       await client.query('BEGIN');
       
-      await client.query("SET LOCAL app.current_tenant_id = $1", [orgId]);
-      if (params.filter.userId) {
-        await client.query("SET LOCAL app.current_user_id = $1", [params.filter.userId]);
-      }
+      await client.query("SELECT set_config('app.current_tenant_id', $1, true)", [orgId]);
+      await client.query("SELECT set_config('app.current_user_id', $1, true)", [params.filter.userId ?? '']);
       
       let sql = `
         SELECT
@@ -132,11 +129,12 @@ export class PgVectorStore implements VectorStore {
           created_at as "createdAt",
           1 - (embedding <=> $1::vector) as similarity
         FROM ai_document_chunks
-        WHERE 1=1
+        WHERE organization_id = ANY($2::varchar[])
+          AND embedding IS NOT NULL
       `;
       
-      const queryParams: any[] = [JSON.stringify(params.queryEmbedding)];
-      let paramIdx = 2;
+      const queryParams: any[] = [JSON.stringify(params.queryEmbedding), params.filter.organizationIds];
+      let paramIdx = 3;
 
       if (params.filter.embeddingModel) {
         sql += ` AND embedding_model = $${paramIdx}`;
@@ -156,7 +154,7 @@ export class PgVectorStore implements VectorStore {
         paramIdx++;
       }
       
-      sql += ` AND (source_type != 'AI_CONVERSATION' OR user_id = $${paramIdx})`;
+      sql += ` AND (source_type IS DISTINCT FROM 'AI_CONVERSATION' OR user_id = $${paramIdx})`;
       queryParams.push(params.filter.userId || null);
       paramIdx++;
 
@@ -178,7 +176,7 @@ export class PgVectorStore implements VectorStore {
          };
       });
     } catch (e) {
-      await client.query('ROLLBACK');
+      await client.query('ROLLBACK').catch(() => undefined);
       throw e;
     } finally {
       client.release();
