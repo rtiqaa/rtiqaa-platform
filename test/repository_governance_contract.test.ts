@@ -70,3 +70,33 @@ test('public source availability does not silently grant an outbound license', (
   const rights = readFileSync('COPYRIGHT.md', 'utf8');
   assert.match(rights, /No open-source or other outbound license is granted/);
 });
+
+
+test('unpublished package metadata preserves the reserved-rights distribution boundary', () => {
+  const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
+  const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
+  assert.equal(manifest.private, true);
+  assert.equal(manifest.license, 'UNLICENSED');
+  assert.equal(lock.packages[''].license, manifest.license);
+});
+
+test('dependency license metadata is available for review', () => {
+  const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
+  assert.equal(lock.lockfileVersion, 3);
+  const packages = Object.entries(lock.packages) as [string, { license?: unknown }][];
+  const dependencies = packages.filter(([name]) => name !== '');
+  assert.ok(dependencies.length > 0, 'Expected dependency inventory');
+  const missing = dependencies
+    .filter(([, pkg]) => typeof pkg.license !== 'string' || !pkg.license.trim())
+    .map(([name]) => name);
+  assert.deepEqual(missing, [], 'Review missing dependency license declarations');
+});
+
+test('dependency review enforces vulnerability and license checks', () => {
+  assert.match(ci, /actions\/dependency-review-action@[a-f0-9]{40}/);
+  assert.match(ci, /fail-on-severity: moderate/);
+  assert.match(ci, /vulnerability-check: true/);
+  assert.match(ci, /license-check: true/);
+  assert.match(ci, /deny-licenses:.*AGPL-3\.0-only/);
+  assert.doesNotMatch(ci, /warn-only: true/);
+});
